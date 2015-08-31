@@ -1,3 +1,5 @@
+## Entity Converter
+
 Esse é um conversor genérico para entidades JPA, seguindo sua especificação. A conversão não limita apenas a essas entidades, sendo possível converter outros objetos, onde seja criado algum identificador e seu atributo/método seja anotado com _@ConverterId_ do pacote **com.xpert.faces.conversion.ConverterId**.
 É importante destacar que para seu funcionamento a classe deve possuir seu devido método equals sendo feito pelo identificador da entidade.
 Abaixo um exemplo de sua utilização:
