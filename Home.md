@@ -12,5 +12,5 @@ The following wiki pages are available:
  - [Introdução](https://github.com/xpert-framework/xpert-framework/wiki/Utilit%C3%A1rios)
  - [Conversores](https://github.com/xpert-framework/xpert-framework/wiki/Conversores)
     - [Entity Converter](https://github.com/xpert-framework/xpert-framework/wiki/Conversores#entity-converter)
-    - [Entity Converter](https://github.com/xpert-framework/xpert-framework/wiki/Conversores#entity-converter-list)
+    - [Entity Converter List](https://github.com/xpert-framework/xpert-framework/wiki/Conversores#entity-converter-list)
  - [Validadores](https://github.com/xpert-framework/xpert-framework/wiki/Utilit%C3%A1rios)
