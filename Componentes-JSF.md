@@ -391,7 +391,7 @@ public class Country {
 
 Considerando as classe `Person.java`, (que possui name e city) e `City.java` (que possui name), o exemplo abaixo mostra o uma lista de pessoa agrupada por Cidade:
 
-```xml 
+```xml
 <x:group value="#{groupComponentMB.people}" var="personGroup"   
          groupBy="city" rowIndexVar="index"  sortField="name"  
          itemSortField="name" itemSortField="descending" >  
