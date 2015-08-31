@@ -23,7 +23,7 @@ Abaixo, são listados os métodos da classe:
 
 Método | Retorno | Descrição
 ----------|-----------|------------------|
-orderAsc | void	| Ordena o sentido crescente (ASC) a lista passada por parâmetro. Considerando que o bean Pessoa.java, possui o atributo nome, para fazer a ordenação por nome seria: ```java CollectionsUtils.orderAsc(pessoas, "nome");``` O segundo parâmetro é a ordenação do campo. 
+orderAsc | void	| Ordena o sentido crescente (ASC) a lista passada por parâmetro. Considerando que o bean Pessoa.java, possui o atributo nome, para fazer a ordenação por nome seria: ```CollectionsUtils.orderAsc(pessoas, "nome");``` O segundo parâmetro é a ordenação do campo. 
 orderDesc | void | Ordena o sentido decrescente (DESC) a lista passada por parâmetro. Considerando que o bean Pessoa.java, possui o atributo nome, para fazer a ordenação por nome seria: ``` CollectionsUtils.orderDesc(pessoas, "nome");``` O segundo parâmetro é a ordenação do campo.
 order | void | Ordena o sentido ASC ou DESC a lista passada por parâmetro. Esse método é útil quando se quer utilizar ordenação por mais de um campo. Considerando que o bean Pessoa.java, possui o atributo nome e id, para fazer a ordenação por nome e id (desc) seria: ```CollectionsUtils.order(pessoas, "nome ASC, id DESC");``` O segundo parâmetro é a ordenação do campo, quando não se passar ASC ou DESC, o ASC por padrão será definido.
 
