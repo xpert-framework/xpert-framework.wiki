@@ -1,3 +1,9 @@
+- [BooleanSelectItens](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF#booleanselectitens)
+- [Confirmation](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF#confirmation)
+- [CPF e CNPJ](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF#cpf-e-cnpj)
+- [DataTableActions](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF#datatableactions)
+- [DataTableExporter](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF#datatableexporter)
+
 <h2 id="bool-select-itens">BooleanSelectItens</h2>
 Esse managed bean é um útilitário para se recuperar os valores boleanos quando necessários em uma página.
 
