@@ -1,3 +1,10 @@
+- [Entity Converter](https://github.com/xpert-framework/xpert-framework/wiki/Conversores#entity-converter)
+- [Entity Converter List](https://github.com/xpert-framework/xpert-framework/wiki/Conversores#entity-converter-list)
+- [CPF Converter](https://github.com/xpert-framework/xpert-framework/wiki/Conversores#cpf-converter)
+- [CNPJ Converter](https://github.com/xpert-framework/xpert-framework/wiki/Conversores#cnpj-converter)
+- [YesNoConverter](https://github.com/xpert-framework/xpert-framework/wiki/Conversores#yesnoconverter)
+- [ActiveInactiveConverter](https://github.com/xpert-framework/xpert-framework/wiki/Conversores#activeinactiveconverter)
+
 <h2 id="entity-converter">Entity Converter</h2>
 
 Esse é um conversor genérico para entidades JPA, seguindo sua especificação. A conversão não limita apenas a essas entidades, sendo possível converter outros objetos, onde seja criado algum identificador e seu atributo/método seja anotado com `@ConverterId` do pacote `com.xpert.faces.conversion.ConverterId`.
