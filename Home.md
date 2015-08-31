@@ -15,4 +15,6 @@ The following wiki pages are available:
     - [Entity Converter List](https://github.com/xpert-framework/xpert-framework/wiki/Conversores#entity-converter-list)
     - [CPF Converter](https://github.com/xpert-framework/xpert-framework/wiki/Conversores#cpf-converter)
     - [CNPJ Converter](https://github.com/xpert-framework/xpert-framework/wiki/Conversores#cnpj-converter)
+    - [YesNoConverter](https://github.com/xpert-framework/xpert-framework/wiki/Conversores#yesnoconverter)
+    - [ActiveInactiveConverter](https://github.com/xpert-framework/xpert-framework/wiki/Conversores#activeinactiveconverter)
  - [Validadores](https://github.com/xpert-framework/xpert-framework/wiki/Utilit%C3%A1rios)
