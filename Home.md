@@ -17,4 +17,5 @@ The following wiki pages are available:
     - [CNPJ Converter](https://github.com/xpert-framework/xpert-framework/wiki/Conversores#cnpj-converter)
     - [YesNoConverter](https://github.com/xpert-framework/xpert-framework/wiki/Conversores#yesnoconverter)
     - [ActiveInactiveConverter](https://github.com/xpert-framework/xpert-framework/wiki/Conversores#activeinactiveconverter)
+ - [Componentes JSF](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF)
  - [Validadores](https://github.com/xpert-framework/xpert-framework/wiki/Utilit%C3%A1rios)
