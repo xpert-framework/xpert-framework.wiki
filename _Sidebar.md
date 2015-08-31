@@ -1,1 +1,1 @@
-**Documentação (em português)**
+**Documentação (pt-BR)**
