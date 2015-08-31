@@ -46,5 +46,17 @@ Exibir CNPJ com a máscara e submeter sem a máscara (apenas números):
 ```xml
 <h:inputText value="#{bean.entity.cnpj}" converter="cnpjConverter"   />  
 ```
+<h2 id="yes-no-inactive-converter">YesNoConverter</h2>
 
+Converte valores booleans nas Strings “sim”(true) ou “não”(false), sendo internacionalizado:
+```xml
+<h:outputText value="#{bean.entity.booleanValue}" converter="yesNoConverter"   />  
+```
+
+<h2 id="active-inactive-converter">ActiveInactiveConverter</h2>
+
+Converte valores booleans nas Strings “Ativo”(true) ou “Inativo”(false), sendo internacionalizado:
+```xml
+<h:outputText value="#{bean.entity.booleanValue}" converter="activeInactiveConverter"   />  
+```
 
