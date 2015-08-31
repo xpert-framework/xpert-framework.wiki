@@ -6,7 +6,7 @@
 - [Download](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF#download)
 - [FilterOnEnter](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF#filter-on-enter)
 - [Find All Bean](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF#find-all-bean)
-
+- [Group](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF#group)
 <h2 id="bool-select-itens">BooleanSelectItens</h2>
 Esse managed bean é um útilitário para se recuperar os valores boleanos quando necessários em uma página.
 
