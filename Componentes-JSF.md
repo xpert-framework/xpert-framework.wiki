@@ -3,6 +3,9 @@
 - [CPF e CNPJ](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF#cpf-e-cnpj)
 - [DataTableActions](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF#datatableactions)
 - [DataTableExporter](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF#datatableexporter)
+- [Download](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF#download)
+- [FilterOnEnter](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF#filteronenter)
+
 
 <h2 id="bool-select-itens">BooleanSelectItens</h2>
 Esse managed bean é um útilitário para se recuperar os valores boleanos quando necessários em uma página.
@@ -242,6 +245,28 @@ public class DownloadMB {
     }
 }
 ```
+<h2 id="filteronenter">Filter On Enter</h2>
+Componente para limitar a consulta do componente dataTable do primefaces quando se utiliza a opção `filterBy` da coluna a ser realizada apenas quando se aperta o _Enter_.
+
+**Atributos**
+
+Nome | Valor Padrão | Tipo | Descrição
+----------|-----------|-------|-----------|
+target	| | String | Id da tabela a ser utilizado o filterOnEnter.
+selector | | String | Seletor jQuery para retornar as tabelas a serem utilizadas.
+
+Utilização
+Quando os atributos target e selector não são definidos, por padrão todas as tabelas serão aplicadas a regra.
+```xml
+<p:dataTable id="dataTablePerson" var="person" value="#{personMB.dataModel}">  
+       <p:column headerText="#{msg['person.name']}" sortBy="#{person.name}" 
+                 filterBy="#{person.name}">  
+            <h:outputText value="#{person.name}"/>  
+       </p:column> 
+</p:dataTable>  
+<x:filterOnEnter/>  
+``` 
+
 
  
 
