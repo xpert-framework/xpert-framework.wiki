@@ -24,3 +24,27 @@ Exemplo de utilização:
 </h:inputHidden>
 ```
 
+<h2 id="cpf-converter">CPF Converter</h2>
+
+Conversor que remove os caracteres especiais(“-”,”.”) do campo e coloca a máscara do CPF.
+Exibir CPF com a máscara:
+```xml
+<h:outputText value="#{bean.entity.cpf}" converter="cpfConverter"   />  
+```
+Exibir CPF com a máscara e submeter sem a máscara (apenas números):
+```xml
+<h:inputText value="#{bean.entity.cpf}" converter="cpfConverter"   />  
+```
+
+<h2 id="cnpj-converter">CNPJ Converter</h2>
+Conversor que remove os caracteres especiais(“-”,”.”,”/”) do campo e coloca a máscara do CNPJ.
+Exibir CNPJ com a máscara:
+```xml
+<h:outputText value="#{bean.entity.cnpj}" converter="cnpjConverter"   />  
+```
+Exibir CNPJ com a máscara e submeter sem a máscara (apenas números):
+```xml
+<h:inputText value="#{bean.entity.cnpj}" converter="cnpjConverter"   />  
+```
+
+
