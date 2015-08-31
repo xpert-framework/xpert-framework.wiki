@@ -395,7 +395,6 @@ Considerando as classe `Person.java`, (que possui name e city) e `City.java` (qu
 <x:group value="#{groupComponentMB.people}" var="personGroup"   
          groupBy="city" rowIndexVar="index"  sortField="name"  
          itemSortField="name" itemSortField="descending" >  
-  
     <h:outputText style="font-weight: bold" value="#{index+1} - #{personGroup.key.name}"/>  
     <p:separator/>  
     <p:dataTable value="#{personGroup.value}" var="person" rowIndexVar="indexPerson" >  
@@ -419,32 +418,26 @@ O resultado o agrupamento acima, seria algo parecido com o mostrado na imagem ab
 Nesse exemplo, serão usados 2 vezes o componente group o primero irá agrupar por país e o segundo irá pegar o resultado do primeiro e agrupar por estado:
 ```xml
 <x:group value="#{groupComponentMB.people}" var="personGroupCountry" 
-		 groupBy="city.state.country" rowIndexVar="indexCountry"   
-		 itemSortField="name" >   
-    <h:outputText style="font-weight: bold;font-size: 18px;font-size: 15px;" 
-	                        value="#{indexCountry+1} - #{personGroupCountry.key}"/>  	
+         groupBy="city.state.country" rowIndexVar="indexCountry" itemSortField="name" >   
+    <h:outputText style="font-weight: bold;font-size: 18px;font-size: 15px;" value="#{indexCountry+1} - #{personGroupCountry.key}"/>  	
     <p:separator/>  
-  
-    <x:group value="#{personGroupCountry.value}" var="personGroupState"   
-	      groupBy="city.state" rowIndexVar="indexState"   
-	      itemSortField="name">  
-	<h:outputText style="font-style: italic;" 
-                                    value="#{indexCountry+1}.#{indexState+1} - #{personGroupState.key}"/>  
-	<p:separator/>  
-	<p:dataTable value="#{personGroupState.value}" var="person"                   
-                                   rowIndexVar="indexPerson" >       
-	      <p:column>  
-		<h:outputText value="#{indexCountry+1}.#{indexState+1}.#{indexPerson+1}"/>  
-	     </p:column>  
-	     <p:column headerText="Name" >  
-		<h:outputText value="#{person.name}"/>  
-	     </p:column>                  
-	     <p:column headerText="City" >  
-		<h:outputText value="#{person.city.name}"/>  
-	     </p:column>        
-	</p:dataTable>  
-	<br/>  
-     </x:group>  
+    <x:group value="#{personGroupCountry.value}" var="personGroupState" 
+             groupBy="city.state" rowIndexVar="indexState"  itemSortField="name">  
+        <h:outputText style="font-style: italic;"  value="#{indexCountry+1}.#{indexState+1} - #{personGroupState.key}"/>  
+        <p:separator/>  
+        <p:dataTable value="#{personGroupState.value}" var="person" rowIndexVar="indexPerson" >
+            <p:column>  
+                 <h:outputText value="#{indexCountry+1}.#{indexState+1}.#{indexPerson+1}"/>  
+            </p:column>  
+            <p:column headerText="Name" >  
+                 <h:outputText value="#{person.name}"/>  
+            </p:column>                  
+            <p:column headerText="City" >  
+                 <h:outputText value="#{person.city.name}"/>  
+	    </p:column>        
+        </p:dataTable>  
+        <br/>  
+    </x:group>  
     <br/>  
 </x:group>
 ```
@@ -467,9 +460,9 @@ Na página, é necessário via EL o método de ordenação no atributo `sortFunc
 
 ```xml
 <x:group value="#{groupComponentMB.people}" var="personGroupCountry" 
-		groupBy="city.state.country" rowIndexVar="indexCountry"   
-                          sortFunction="#{countryMB.sortByCustom}"
-		 itemSortField="name" >   
+          groupBy="city.state.country" rowIndexVar="indexCountry"   
+          sortFunction="#{countryMB.sortByCustom}"
+          itemSortField="name" >   
  (..) 
 </x:group>   
 ```
