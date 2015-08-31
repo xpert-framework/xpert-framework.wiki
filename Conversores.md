@@ -53,7 +53,7 @@ Converte valores booleans nas Strings “sim”(true) ou “não”(false), send
 <h:outputText value="#{bean.entity.booleanValue}" converter="yesNoConverter"   />  
 ```
 
-<h2 id="active-inactive-converter">ActiveInactiveConverter</h2>
+<h2 id="activeInactiveConverter">ActiveInactiveConverter</h2>
 
 Converte valores booleans nas Strings “Ativo”(true) ou “Inativo”(false), sendo internacionalizado:
 ```xml
