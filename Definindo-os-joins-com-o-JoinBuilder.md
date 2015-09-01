@@ -1,3 +1,8 @@
+- [Introdução](https://github.com/xpert-framework/xpert-framework/wiki/Definindo-os-joins-com-o-JoinBuilder#introdu%C3%A7%C3%A3o)
+- [Entendendo o problema dos joins](https://github.com/xpert-framework/xpert-framework/wiki/Definindo-os-joins-com-o-JoinBuilder#entendendo-o-problema-dos-joins)
+- [Utilizando os joins no LazyDataModelImpl](https://github.com/xpert-framework/xpert-framework/wiki/Definindo-os-joins-com-o-JoinBuilder#utilizando-os-joins-no-lazydatamodelimpl)
+- [Utilizando o JoinBuilder no AbstractBaseBean](https://github.com/xpert-framework/xpert-framework/wiki/Definindo-os-joins-com-o-JoinBuilder#utilizando-o-joinbuilder-no-abstractbasebean)
+
 ## Introdução
 
 O **JoinBuilder** é uma classe que permite fazer a definição dos joins a serem utilizados em algumas partes do framework, como por exemplo o `LazyDataModelImpl`. Através dele podemos definir quais relacionamentos serão carregados através da utilização de "joins" e do "fetch" (seguindo a especificação do JPA para JPQL).
