@@ -1,6 +1,14 @@
 - [Getting Started with xpert-framework](https://github.com/xpert-framework/xpert-framework/wiki/Getting-Started)
 - [Xpert-framework Showcase](http://showcase.xpertsistemas.com.br/)
 
+**O que é o xpert-framework?**
+
+O **xpert-framework** surgiu com o objetivo de facilitar o desenvolvimento com **JavaEE**. Ao longo da experiência prática de desenvolvimento de projetos grandes surgiram problemas e a necessidade de alguns incrementos que a especificação do JavaEE e suas implementações não fornecem.
+
+Além de JavaEE, o xpert-framework é fortemente ligado ao framework **hibernate** e ao **primefaces**, por isso ele também provê utilitários nessas tecnologias.
+
+Esse framework pode ser considerado como um conjunto de componentes e utilitários, pois o núcleo do desenvolvimento nos projetos que utilizam ele continua sendo a linguagem java e especificações da tecnologia JavaEE.
+
 **Documentação em Português**
 
 - [Dependências](https://github.com/xpert-framework/xpert-framework/wiki/Depend%C3%AAncias)
