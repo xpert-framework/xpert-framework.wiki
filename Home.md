@@ -35,6 +35,4 @@ The following wiki pages are available:
     - [PDFPrinter](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF#pdfprinter)
     - [RestorableFilter](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF#restorablefilter)
     - [Spread Checkbox/Radio](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF#spread-checkboxradio)
-- [Sum, Avg, Min e Max](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF#sum-avg-min-e-max)
-
- - [Validadores](https://github.com/xpert-framework/xpert-framework/wiki/Utilit%C3%A1rios)
+    - [Sum, Avg, Min e Max](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF#sum-avg-min-e-max)
