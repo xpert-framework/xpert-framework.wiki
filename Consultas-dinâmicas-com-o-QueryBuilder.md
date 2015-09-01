@@ -1,3 +1,10 @@
+- [Introdução](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder#introdu%C3%A7%C3%A3o)
+- [Criando um QueryBuilder](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder#criando-um-querybuilder)
+- [Criando um QueryBuilder](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder#criando-um-querybuilder)
+- [Criando um QueryBuilder](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder#criando-um-querybuilder)
+- [Criando um QueryBuilder](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder#criando-um-querybuilder)
+- [Criando um QueryBuilder](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder#criando-um-querybuilder)
+
 ## Introdução
 
 A classe **QueryBuilder** é um utilitário para facilitar a criação de query dinâmica, ela facilita desde comandos mais simples, como um "count", ou "sum", como consultas mais complexas, que utilizem "restrições" e cláusulas "or".
