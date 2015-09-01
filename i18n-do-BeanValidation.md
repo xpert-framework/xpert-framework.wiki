@@ -1,3 +1,10 @@
+- [Introdução](https://github.com/xpert-framework/xpert-framework/wiki/i18n-do-BeanValidation#introdu%C3%A7%C3%A3o)
+- [Configuração](https://github.com/xpert-framework/xpert-framework/wiki/i18n-do-BeanValidation#configura%C3%A7%C3%A3o)
+- [Como é feita a internacionalização](https://github.com/xpert-framework/xpert-framework/wiki/i18n-do-BeanValidation#como-%C3%A9-feita-a-internacionaliza%C3%A7%C3%A3o)
+- [Tipos de validações suportadas](https://github.com/xpert-framework/xpert-framework/wiki/i18n-do-BeanValidation#tipos-de-valida%C3%A7%C3%B5es-suportadas)
+
+
+
 ## Introdução
 
 A api 2.0 do jsf trouxe integração automática com a especificação **BeanValidation** (**JSR 303**). Essa integração facilitou muito a utilização das anotaçãoes do bean validation em projetos que utilizam JSF.
