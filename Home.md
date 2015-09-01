@@ -21,7 +21,7 @@ O **xpert-framework** surgiu com o objetivo de facilitar o desenvolvimento com *
 
 Além de JavaEE, o xpert-framework é fortemente ligado ao framework **hibernate** e ao **primefaces**, por isso ele também provê utilitários nessas tecnologias.
 
-**Xpert-framework Showcase**
+## Demo
 
 http://showcase.xpertsistemas.com.br/
 
