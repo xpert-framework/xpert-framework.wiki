@@ -36,3 +36,5 @@ The following wiki pages are available:
     - [RestorableFilter](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF#restorablefilter)
     - [Spread Checkbox/Radio](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF#spread-checkboxradio)
     - [Sum, Avg, Min e Max](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF#sum-avg-min-e-max)
+
+- [I18N do Bean validation](https://github.com/xpert-framework/xpert-framework/wiki/i18n-do-BeanValidation)
