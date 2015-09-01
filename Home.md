@@ -2,7 +2,9 @@
 
 **Download**
 
-Download xpert-framework [here](https://code.google.com/p/xpert-framework/wiki/Download?tm=2)
+[xpert-framework 1.8.2](https://github.com/xpert-framework/xpert-framework/releases/download/1.8.2/xpert-framework-1.8.2.jar)
+[xpert-framework 1.8.1](https://github.com/xpert-framework/xpert-framework/releases/download/1.8.1/xpert-framework-1.8.1.jar)
+[xpert-framework 1.8](https://github.com/xpert-framework/xpert-framework/releases/download/1.8/xpert-framework-1.8.jar)
 
 **Maven**
 
