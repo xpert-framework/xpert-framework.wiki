@@ -1,3 +1,24 @@
+- [Introdução](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO#introdu%C3%A7%C3%A3o)
+- [Métodos do BaseDAO](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO#m%C3%A9todos-do-basedao)
+ - [save](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO#save)
+ - [merge](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO#merge)
+ - [saveOrMerge](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO#saveormerge)
+ - [update (Implementação do Hibernate)](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO#update-implementa%C3%A7%C3%A3o-do-hibernate)
+ - [saveOrUpdate (Implementação do Hibernate)](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO#saveorupdate-implementa%C3%A7%C3%A3o-do-hibernate)
+ - [find](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO#find)
+ - [listAll](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO#listall)
+ - [list](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO#list)
+ - [unique](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO#unique)
+ - [count](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO#count)
+ - [listAttributes](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO#listattributes)
+ - [findAttribute](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO#findattribute)
+ - [findList](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO#findlist)
+ - [getInitialized](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO#getinitialized)
+ - [delete](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO#delete)
+ - [remove](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO#remove)
+ - [Query personalizada](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO#query-personalizada)
+- [Passando Parâmetros nos métodos do BaseDAO](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO#passando-par%C3%A2metros-nos-m%C3%A9todos-do-basedao)
+
 ## Introdução
 O **xpert-framework** possui um conjunto de classes para a parte de Persistência, dentre eles o DAO genérico chamado BaseDAO, sendo que sua implementação é o `BaseDAOImpl` (ambos do pacote `com.xpert.persistence.dao`).
 Os principais métodos do BaseDAO são:
@@ -264,7 +285,7 @@ A principal função deste tópico foi mostrar que o _entityManager_, e entidade
 Nos métodos do BaseDAO (count, list, etc...) pode-se passar 2 tipos de parâmetros: `Map` e `Restrictions`. Restrictions são mais aconselháveis, pois podem determinar o tipo (like, equals, in, etc...).
 
 
-**Usando Map<String, Object>**
+### Usando Map<String, Object>
 
 String: nome do campo, Object: valor do campo.
 Recuperar pessoas com o nome Maria:
@@ -293,7 +314,7 @@ SELECT FROM Pessoa WHERE nome = 'Maria' and cargaHoraria = 8
 
 É importante destacar que o `HashMap` não guarda a ordem de adição dos atributos, então a ordem dos campos após a cláusula _WHERE_ pode não ser preservada. Para preservar a ordem pode-se usar `LinkedHashMap`.
 
-**Restriction e Restrictions**
+### Restriction e Restrictions
 
 É possível adicionar restrições nos métodos do `BaseDAO` através das Restritions para mais detalhes da sua utilização visualizar o capítulo [Restrictions](https://github.com/xpert-framework/xpert-framework/wiki/Restrictions)
  
