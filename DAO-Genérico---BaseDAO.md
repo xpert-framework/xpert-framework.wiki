@@ -11,62 +11,64 @@ Os principais métodos do BaseDAO são:
 
 ## Métodos do BaseDAO
 
-**save**
+### save
 
 Salva uma entidade no banco de dados através do `entityManager.persist()`. Nesse método é possível passar um parâmetro indicando se deve ser feita ou não a auditoria.
 
-Exemplo de utilização:
+**Exemplo de utilização**
 
 ```java
 pessoaDAO.save(pessoa);
 ```
 
-**merge**
+### merge
 
 Salva uma entidade no banco de dados através do `entityManager.merge()` e retorna uma instância dessa entidade fornecida pelo entity manager. Nesse método é possível passar um parâmetro indicando se deve ser feita ou não a auditoria.
 
-Exemplo de utilização:
+**Exemplo de utilização**
 
 ```java
 pessoaDAO.merge(pessoa);
 ```
 
-**saveOrMerge**
+### saveOrMerge
 
 Salva uma entidade no banco de dados através do `entityManager.persist()` caso o id da entidade esteja nulo (inserção), ou o `entityManager.merge()` caso esteja preenchido (atualização). Nesse método é possível passar um parâmetro indicando se deve ser feita ou não a auditoria.
 
-Exemplo de utilização:
+**Exemplo de utilização**
 
 ```java
 pessoaDAO.saveOrMerge(pessoa);
 ```
 
-**update (Implementação do Hibernate)**
+### update (Implementação do Hibernate)
 
 Atualiza uma entidade no banco de dados através do `session.update()`. Nesse método é possível passar um parâmetro indicando se deve ser feita ou não a auditoria.
 Observação: na especificação do JPA, não existe o método update, ele é específico do Hibernate e é chamado através do objeto `Session` e não do `EntityManager`.
-Exemplo de utilização:
+
+**Exemplo de utilização**
 
 ```java
 pessoaDAO. update(pessoa);
 ```
 
-**saveOrUpdate (Implementação do Hibernate)**
+### saveOrUpdate (Implementação do Hibernate)
 
 Atualiza uma entidade no banco de dados através do `session.saveOrUpdate()`. Nesse método é possível passar um parâmetro indicando se deve ser feita ou não a auditoria.
 Observação: na especificação do JPA, não existe o método saveOrUpdate, ele é específico do Hibernate e é chamado através do objeto Session e não do EntityManager.
 
-Exemplo de utilização:
+**Exemplo de utilização**
 
 ```java
 pessoaDAO. saveOrUpdate(pessoa);
 ```
 
-**find**
+### find
 
 Seleciona do banco uma entidade a partir do seu id.
 
-Exemplo de utilização:
+**Exemplo de utilização**
+
 Recuperar a Pessoa do id 100 (tipo Long):
 
 ```java
@@ -79,11 +81,12 @@ Pode ser utilizado passando a classe:
 Pessoa pessoa = dao.find(100L, Pessoa.class);
 ```
 
-**listAll**
+### listAll
 
 Seleciona do banco todos os registros de uma entidade.
 
-Exemplo de utilização:
+**Exemplo de utilização**
+
 ```java
 List<Pessoa> pessoas = pessoaDAO.listAll();
 ```
@@ -92,11 +95,12 @@ Trazendo o resultado ordenado por nome:
 List<Pessoa> pessoas = pessoaDAO.listAll("nome");
 ```
 
-**list**
+### list
 
 Retorna uma lista de registros a partir dos parâmetro informados.
 
-Exemplo de utilização:
+**Exemplo de utilização**
+
 Recuperar pessoas com carga horária de 8h, ordenados por id:
 
 ```java
@@ -110,10 +114,13 @@ O método ainda pode ser chamado da seguinte maneira e possuirá o mesmo resulta
 ```java
 pessoas = pessoaDAO.list("cargaHoraria", 8, "id");
 ```
-14.2.9. unique
-Semelhante ao list(), porém esse retorna apenas um único resultado.
 
-Exemplo de utilização:
+### unique
+
+Semelhante ao `list()`, porém esse retorna apenas um único resultado.
+
+**Exemplo de utilização**
+
 Recuperar a pessoa de nome “JOHN”.
 
 ```java
@@ -128,12 +135,14 @@ O método ainda pode ser chamado da seguinte maneira e possuirá o mesmo resulta
 pessoas = pessoaDAO.unique("nome", "JOHN");
 ```
 
-O método unique() deve ser usado com cuidado, pois caso existam 2 resultados, ele limitará apenas a 1.
+O método `unique()` deve ser usado com cuidado, pois caso existam 2 resultados, ele limitará apenas a 1.
 
-**count**
+### count
 
 Retorna o total (`java.lang.Long`) de registros a partir dos parâmetro informados.
-Exemplo de utilização
+
+**Exemplo de utilização**
+
 Recuperar total de pessoas com o nome carga horária de 8h, ordenados por id:
 
 ```java
@@ -148,7 +157,7 @@ O método ainda pode ser chamado da seguinte maneira e possuirá o mesmo resulta
 Long total = pessoaDAO.count("cargaHoraria", 8);
 ```
 
-**listAttributes**
+### listAttributes
 
 Recupera o objeto por demanda, informando apenas os campos a serem recuperados.
 Exemplo de utilização
@@ -158,11 +167,11 @@ pessoas = pessoaDAO.listAttributes("id, nome");
 ```
 Assim como os métodos citados anteriormente, é possível passar Map ou Restrictions, para filtrar a consulta.
 
-**findAttribute**
+### findAttribute
 
 Recupera algum atributo de um dado registro.
 
-Exemplo de utilização:
+**Exemplo de utilização**
 
 Supondo que você tenha em mãos o id de uma Pessoa e quer recuperar o perfil. Para evitar recuperar o objeto pessoa e depois fazer o `getPerfil()`, por questão de desempenho pode-se utilizar dessa maneira:
 ```java
@@ -175,7 +184,7 @@ Também é possível, passar o objeto no lugar do id:
 perfil = pessoaDAO.findAttribute("perfil", pessoa);
 ```
 
-**findList**
+### findList
 
 Semelhante ao `findAttribute`, porém este retorna uma lista.
 Exemplo de utilização
@@ -189,7 +198,7 @@ Também é possível, passar o objeto no lugar do id:
 ```java
 perfil = pessoaDAO.findList("permissoes", pessoa);
 ```
-**getInitialized**
+### getInitialized
 
 Força recuperar um objeto _LAZY_ carregado. Supondo que Pessoa possua o atributo perfil, se em um dado momento, perfil esteja lazy, acessar esse objeto causaria um `LazyInitializationException`, para pegar esse atributo, uma das soluções seria usar o método `findAttribute()`, citado anteriormente, a outra seria usar `getInitialized()`, da seguinte maneira:
 
@@ -197,11 +206,12 @@ Força recuperar um objeto _LAZY_ carregado. Supondo que Pessoa possua o atribut
 perfil = pessoaDAO. getInitialized(pessoa.getPerfil());
 ```
 
-**delete**
+### delete
 
 Deleta a entidade a partir do id. Esse exclusão é feita a partir de HQL, montando uma Query que ficarica algo como : “DELETE FROM Entidade WHERE id = ?1 ”.
 
-Exemplo de utilização:
+**Exemplo de utilização**
+
 Deletar a pessoa de id 11
 
 ```java
@@ -209,14 +219,22 @@ pessoaDAO. delete(11L);
 ```
 
 O método delete(), não considera o cascade mapeado no JPA.
-14.2.16. remove
-Deleta a entidade a partir do objeto. Essa exclusão é feita a partir do método remove() do EntityManager.
-Exemplo de utilização
+
+### remove
+
+Deleta a entidade a partir do objeto. Essa exclusão é feita a partir do método `remove()` do EntityManager.
+
+**Exemplo de utilização**
+
 Deletar uma determinada pessoa:
+```java
 pessoaDAO. remove(pessoa);
-O método remove() faz chamada ao entityManager.remove() do JPA, sendo assim, ele considera o cascade.
+```
+O método `remove()` faz chamada ao `entityManager.remove()` do JPA, sendo assim, ele considera o cascade.
 Possui um pior desempenho, pois caso um objeto passado não esteja associado a sessão, é feito um merge, antes da remoção para inserir este objeto na sessão.
-14.2.17. Query personalizada
+
+### Query personalizada
+
 Algumas vezes é necessário fazer consultas personalizadas, onde os métodos genéricos citados não abrangem.
 Exemplo de utilização
 Consultar pessoas com nome “Maria” ou nome “Joao” e que possuam carga horaria de 6h.
@@ -236,24 +254,43 @@ query.setParameter(3, 6);
 List<Pessoa> pessoas = query.getResultList();
 ```
 
-A principal função deste tópico foi mostrar que o entityManager, e entidade (Pessoa.class) é acessível nas classes que implementam o BaseDAO e algumas boas práticas para criação de Query. Na verdade o trecho acima se refere basicamente a criação de um JPQL.
-14.3. Passando Parâmetros nos métodos do BaseDAO
-Nos métodos do BaseDAO (count, list, etc...) pode-se passar 2 tipos de parâmetros: Map e Restrictions. Restrictions são mais aconselháveis, pois podem determinar o tipo (like, equals, in, etc...).
-14.3.1. Map<String, Object> 
+A principal função deste tópico foi mostrar que o _entityManager_, e entidade (`Pessoa.class`) é acessível nas classes que implementam o BaseDAO e algumas boas práticas para criação de Query. Na verdade o trecho acima se refere basicamente a criação de um JPQL.
+
+## Passando Parâmetros nos métodos do BaseDAO
+
+Nos métodos do BaseDAO (count, list, etc...) pode-se passar 2 tipos de parâmetros: `Map` e `Restrictions`. Restrictions são mais aconselháveis, pois podem determinar o tipo (like, equals, in, etc...).
+
+
+**Usando Map<String, Object>**
+
 String: nome do campo, Object: valor do campo.
 Recuperar pessoas com o nome Maria:
+
+```java
 Map<String, Object> parameters = new HashMap<String, Object>();
 parameters.put("nome", "Maria");
 List<Pessoa> pessoas = pessoaDAO.list(parameters);
+```
+
 Podem ser inseridos vários objetos no Map, e pode-se passar a ordenação. O exemplo abaixo lista as pessoas de nome Maria e de carga horária 8h ordenados por id.
+
+```java
 Map<String, Object> parameters = new HashMap<String, Object>();
 parameters.put("nome", "Maria");
 parameters.put("cargaHoraria", 8);
 
 List<Pessoa> pessoas = pessoaDAO.list(parameters, "id");
+```
+
 A query gerada seria:
+
+```sql
 SELECT FROM Pessoa WHERE nome = 'Maria' and cargaHoraria = 8
-É importante destacar que o HashMap não guarda a ordem de adição dos atributos, então a ordem dos campos após a cláusula WHERE pode não ser preservada. Para preservar a ordem pode-se usar LinkedHashMap.
-14.3.2. Restriction e Restrictions
-É possível adicionar restrições nos métodos do BaseDAO através das Restritions para mais detalhes da sua utilização visualizar o capítulo Restrictions
+```
+
+É importante destacar que o `HashMap` não guarda a ordem de adição dos atributos, então a ordem dos campos após a cláusula _WHERE_ pode não ser preservada. Para preservar a ordem pode-se usar `LinkedHashMap`.
+
+**Restriction e Restrictions**
+
+É possível adicionar restrições nos métodos do `BaseDAO` através das Restritions para mais detalhes da sua utilização visualizar o capítulo [Restrictions](https://github.com/xpert-framework/xpert-framework/wiki/Restrictions)
  
