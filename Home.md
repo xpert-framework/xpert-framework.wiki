@@ -22,6 +22,17 @@ Add this dependency to your `pom.xml`.
 ```
 <sub>_* Xpert-framework is not in maven central, so you need to manually install_</sub>
 
+**Archetypes**
+
+Archetype | Zip | Jar | Release Date
+----------|-----|----|-----------|
+war-archetype-1.3 | [xpert-framework-war-archetype-1.3.zip](https://github.com/xpert-framework/download/raw/master/archetypes/archetypes-1.3/xpert-framework-war-archetype-1.3.zip) | [xpert-framework-war-archetype-1.3.jar](https://github.com/xpert-framework/download/raw/master/archetypes/archetypes-1.3/xpert-framework-war-archetype-1.3.jar) | 13/08/2015
+ear-archetype-1.3 | [xpert-framework-ear-archetype-1.3.zip](https://github.com/xpert-framework/download/raw/master/archetypes/archetypes-1.3/xpert-framework-ear-archetype-1.3.zip) | [xpert-framework-ear-archetype-1.3.jar](https://github.com/xpert-framework/download/raw/master/archetypes/archetypes-1.3/xpert-framework-ear-archetype-1.3.jar) | 13/08/2015
+war-archetype-1.2 | [xpert-framework-war-archetype-1.2.zip](https://github.com/xpert-framework/download/raw/master/archetypes/archetypes-1.2/xpert-framework-war-archetype-1.2.zip) | [xpert-framework-war-archetype-1.2.jar](https://github.com/xpert-framework/download/raw/master/archetypes/archetypes-1.2/xpert-framework-war-archetype-1.2.jar) | 08/05/2015
+ear-archetype-1.2 | [xpert-framework-ear-archetype-1.2.zip](https://github.com/xpert-framework/download/raw/master/archetypes/archetypes-1.2/xpert-framework-ear-archetype-1.2.zip) | [xpert-framework-ear-archetype-1.2.jar](https://github.com/xpert-framework/download/raw/master/archetypes/archetypes-1.2/xpert-framework-ear-archetype-1.2.jar) | 08/05/2015
+
+
+
 ## O que é o xpert-framework?
 
 O **xpert-framework** surgiu com o objetivo de facilitar o desenvolvimento com **JavaEE**. Ao longo da experiência prática de desenvolvimento de projetos grandes surgiram problemas e a necessidade de alguns incrementos que a especificação do JavaEE e suas implementações não fornecem.
