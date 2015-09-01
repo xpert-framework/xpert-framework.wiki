@@ -17,7 +17,7 @@
 
 **Useful links**
 
-- [Primefaces](http://www.primefaces.org)
-- [Primefaces showcase](http://www.primefaces.org/showcase/)
-- [Omnifaces](http://omnifaces.org/)
-
+- <a href="http://showcase.xpertsistemas.com.br/" target="_blank">Xpert-framework Showcase</a>
+- <a href="http://www.primefaces.org" target="_blank">Primefaces</a>
+- <a href="http://www.primefaces.org/showcase/" target="_blank">Primefaces Showcase</a>
+- <a href="http://omnifaces.org/" target="_blank">Omnifaces</a>
