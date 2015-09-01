@@ -38,7 +38,7 @@ Tipo de Campo | Descrição
 --------------|----------
 **String**	| Utiliza consulta "like" (que contenha a String seja no inicio, meio ou fim).
 **Long**, **Integer**, **BigDecimal** | Utiliza consulta "igual a"
-Boolean | Utiliza consulta "igual a". Para evitar que tenha que ser digitado "true" ou "false" pode ser utilizado o filterOptions com o `booleanSelectItensEmptyOptions`. Exemplo: `filterOptions="#{booleanSelectItensEmptyOption}"`.
+**Boolean** | Utiliza consulta "igual a". Para evitar que tenha que ser digitado "true" ou "false" pode ser utilizado o filterOptions com o `booleanSelectItensEmptyOptions`. Exemplo: `filterOptions="#{booleanSelectItensEmptyOption}"`.
 **Date** e **Calendar**	| Tenta consultar pela data convertida em String, a data deve seguir o padrão java `SimpleDateFormat.MEDIUM` do Locale Atual. E caso sejam passados 2 valores separados por hífen “-” é feita uma consulta de intervalos e as 2 datas. Exemplo(pt_BR): "01/01/13 - 01/02/13" traria os registros entre essas 2 datas. O uso do componente DateFilter facilita essa filtragem.
  
 ## Recuperar todos os registros de maneira não pagina
