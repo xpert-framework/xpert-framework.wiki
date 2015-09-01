@@ -1,3 +1,11 @@
+- [Classe de negócio - AbstractBusinessObject](https://github.com/xpert-framework/xpert-framework/wiki/Artefatos-padronizados-para-CRUDs#classe-de-neg%C3%B3cio---abstractbusinessobject)
+ - [Estrutura de um BusinessObject](https://github.com/xpert-framework/xpert-framework/wiki/Artefatos-padronizados-para-CRUDs#estrutura-de-um-businessobject)
+ - [Principais métodos da classe](https://github.com/xpert-framework/xpert-framework/wiki/Artefatos-padronizados-para-CRUDs#principais-m%C3%A9todos-da-classe)
+- [ManagedBean (Controller) - AbstractManagedBean](https://github.com/xpert-framework/xpert-framework/wiki/Artefatos-padronizados-para-CRUDs#managedbean-controller---abstractmanagedbean)
+ - [Estrutura de um ManagedBean](https://github.com/xpert-framework/xpert-framework/wiki/Artefatos-padronizados-para-CRUDs#estrutura-de-um-managedbean)
+ - [Principais métodos da classe](https://github.com/xpert-framework/xpert-framework/wiki/Artefatos-padronizados-para-CRUDs#principais-m%C3%A9todos-da-classe-1)
+
+
 ## Classe de negócio - AbstractBusinessObject
 
 Classe genérica de regra de negócio para facilitar a Criação de CRUDs.
