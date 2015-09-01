@@ -39,10 +39,10 @@ public void validateMultipleException(Pessoa pessoa) throws BusinessException {
 	BusinessException exception = new BusinessException();
    
 	if (pessoa.getCargaHoraria() > 9) {
-		exception.add("pessoa.business.cargaHorarioAcima");
+		exception.add("business.cargaHorarioAcima");
 	}
 	if (pessoa.getDataNascimento().after(new Date())) {
-		exception.add("pessoa.business.datanascimentoNaoPodeSerFutura");
+		exception.add("business.datanascimentoNaoPodeSerFutura");
 	}
 	exception.check();        
 }
@@ -65,7 +65,7 @@ Algumas mensagem possuem paramêtros dinâmicas. Exemplo:
 	 * 
 	 */
 	if (pessoa.getCargaHoraria() > 9) {
-		throw new BusinessException("pessoa.business.cargaHorariaNaoPermitida", pessoa.getCargaHoraria()+"h");
+		throw new BusinessException("business.cargaHorariaNaoPermitida", pessoa.getCargaHoraria()+"h");
 	}
 	
    /*
