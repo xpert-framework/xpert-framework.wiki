@@ -10,6 +10,7 @@ O **JoinBuilder** é uma classe que permite fazer a definição dos joins a sere
 ## Entendendo o problema dos joins
 
 Ao se realizar um select em uma entidade que possui relacionamento, podemos enfrentar o problema do n+1 (onde para cada registro talvez seja necessário mais um select para carregar seu relacionamento).
+
 Para descrever melhor, considere o seguinte cenário:
 
 Classe `Pessoa.java`:
@@ -77,7 +78,7 @@ Basicamente ao se usar o "join fetch" é indicado para o JPA que a consulta deve
 ## Utilizando os joins no LazyDataModelImpl
 
 O `LazyDataModelImpl` do xpert-framework é uma implementação do LazyDataModel do primefaces, a idéia é trazer os registros de maneira paginada. Como o LazyDataModelImpl utiliza consultas JQPL, o mesmo problema do n+1 pode acontecer.
-Mas como adicionar join fetchs no LazyDataModelImpl?
+
 Para indicar os joins, é possível usar o JoinBuilder, e assim é possível definir o comportamento dos joins no construtor do LazyDataModelImpl:
 
 ```java
