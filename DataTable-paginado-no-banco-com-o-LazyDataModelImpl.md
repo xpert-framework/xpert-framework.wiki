@@ -55,8 +55,11 @@ Tipo de Campo | Descrição
 ## Recuperar todos os registros de maneira não pagina
 
 O LazyDataModelImpl, realiza a consulta por demanda, pois o dataTable do primefaces chama o método `load()` sempre que o dataTable é chamado.
+
 Existem casos onde é necessário exibir na tela paginado, mas em um dado momento essa lista precisa ser recuperada por completo, para isso existe o método `getAllResults()`.
+
 Supondo o seguinte dataModel para cidades:
+
 ```java
 LazyDataModelImpl<Cidade> cidadesLazy = new LazyDataModelImpl<Cidade>("descricao", cidadeDAO);
 ```
@@ -70,6 +73,7 @@ List<Cidade> cidades = cidadesLazy.getAllResults();
 ## Manipulando a Ordenação com o OrderByHandler
 
 Ao definir o sortBy no componente `p:column` podemos definir a ordenação da coluna com um atributo específico do objeto. Para manipular essa ordenação podemos setar o `OrderByHandler` no LazyDataModelImpl. 
+
 Como o **OrderByHandler** é uma interface, devemos instanciá-lo sobrescrevendo o método `getOrderBy(String orderBy)`, que retorna String, o código da interface é descrito abaixo:
 
 ```java
@@ -129,6 +133,7 @@ public OrderByHandler getOrderByHandler() {
 ## Manipulando as restrições com o FilterByHandler
 
 Ao definir o `filterBy` no componente `p:column` podemos definir o filtro da coluna com um atributo específico do objeto. Para manipular esse filtro, podemos definir um `FilterByHandler` no LazyDataModel.
+
 Como o FilterByHandler é uma interface, devemos instanciá-lo sobrescrevendo o método getFilterBy(String property, Object value), que retorna o tipo Restrictions (lista de restrições a ser aplicada na consulta),o código da interface é descrito abaixo:
 ```java
 public interface FilterByHandler {
