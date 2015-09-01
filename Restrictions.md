@@ -1,8 +1,7 @@
 - [Introdução](https://github.com/xpert-framework/xpert-framework/wiki/Restrictions#introdu%C3%A7%C3%A3o)
 - [Tipos de Restrictions](https://github.com/xpert-framework/xpert-framework/wiki/Restrictions#tipos-de-restrictions)
 - [Utilizando métodos em cadeia](https://github.com/xpert-framework/xpert-framework/wiki/Restrictions#utilizando-m%C3%A9todos-em-cadeia)
-- [Restrictions - Utilizando a cláusula “OR”](https://github.com/xpert-framework/xpert-framework/wiki/Restrictions#introdu%C3%A7%C3%A3o)
-- [Introdução](https://github.com/xpert-framework/xpert-framework/wiki/Restrictions#introdu%C3%A7%C3%A3o)
+- [Utilizando a cláusula "OR"](https://github.com/xpert-framework/xpert-framework/wiki/Restrictions#utilizando-a-cl%C3%A1usula-or)
 
 ## Introdução
 
