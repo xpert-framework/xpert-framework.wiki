@@ -17,6 +17,7 @@
 - [Tratamento de Regra de Negócio com o Business Exception](https://github.com/xpert-framework/xpert-framework/wiki/Tratamento-de-Regra-de-Neg%C3%B3cio-com-o-Business-Exception)
 - [Exibindo mensagem com o FacesMessageUtils](https://github.com/xpert-framework/xpert-framework/wiki/Exibindo-mensagem-com-o-FacesMessageUtils)
 - [Restrictions](https://github.com/xpert-framework/xpert-framework/wiki/Restrictions)
+- [Consultas dinâmicas com o QueryBuilder](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder)
 
 **Useful links**
 
