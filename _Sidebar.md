@@ -7,22 +7,22 @@
 **Documentação em Português**
 
 - [Dependências](https://github.com/xpert-framework/xpert-framework/wiki/Depend%C3%AAncias)
-- [Configurando o xpert-config.xml](https://github.com/xpert-framework/xpert-framework/wiki/Arquivo-xpert-config.xml)
+- [Configurando o **xpert-config.xml**](https://github.com/xpert-framework/xpert-framework/wiki/Arquivo-xpert-config.xml)
 - [Classes Utilitárias](https://github.com/xpert-framework/xpert-framework/wiki/Utilit%C3%A1rios)
 - [Xpert-Faces](https://github.com/xpert-framework/xpert-framework/wiki/xpert-faces)
  - [Introdução](https://github.com/xpert-framework/xpert-framework/wiki/xpert-faces#introducao)
  - [Conversores](https://github.com/xpert-framework/xpert-framework/wiki/Conversores)
  - [Componentes JSF](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF)   
 - [I18N do Bean validation](https://github.com/xpert-framework/xpert-framework/wiki/i18n-do-BeanValidation)
-- [Tratamento de Regra de Negócio com o Business Exception](https://github.com/xpert-framework/xpert-framework/wiki/Tratamento-de-Regra-de-Neg%C3%B3cio-com-o-Business-Exception)
-- [Exibindo mensagem com o FacesMessageUtils](https://github.com/xpert-framework/xpert-framework/wiki/Exibindo-mensagem-com-o-FacesMessageUtils)
+- [Tratamento de Regra de Negócio com o **BusinessException**](https://github.com/xpert-framework/xpert-framework/wiki/Tratamento-de-Regra-de-Neg%C3%B3cio-com-o-Business-Exception)
+- [Exibindo mensagem com o **FacesMessageUtils**](https://github.com/xpert-framework/xpert-framework/wiki/Exibindo-mensagem-com-o-FacesMessageUtils)
 - [Restrictions](https://github.com/xpert-framework/xpert-framework/wiki/Restrictions)
-- [Consultas dinâmicas com o QueryBuilder](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder)
-- [DAO Genérico - BaseDAO](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO)
-- [DataTable paginado no banco com o LazyDataModelImpl](https://github.com/xpert-framework/xpert-framework/wiki/DataTable-paginado-no-banco-com-o-LazyDataModelImpl)
-- [Definindo os joins com o JoinBuilder](https://github.com/xpert-framework/xpert-framework/wiki/Definindo-os-joins-com-o-JoinBuilder)
-- [Unicidade dos campos com UniqueField](https://github.com/xpert-framework/xpert-framework/wiki/Unicidade-dos-campos-com-UniqueField)
-- [Criação de relatórios com o FacesJasper](https://github.com/xpert-framework/xpert-framework/wiki/Cria%C3%A7%C3%A3o-de-relat%C3%B3rios-com-o-FacesJasper)
+- [Consultas dinâmicas com o **QueryBuilder**](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder)
+- [DAO Genérico - **BaseDAO**](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO)
+- [DataTable paginado no banco com o **LazyDataModelImpl**](https://github.com/xpert-framework/xpert-framework/wiki/DataTable-paginado-no-banco-com-o-LazyDataModelImpl)
+- [Definindo os joins com o **JoinBuilder**](https://github.com/xpert-framework/xpert-framework/wiki/Definindo-os-joins-com-o-JoinBuilder)
+- [Unicidade dos campos com **UniqueField**](https://github.com/xpert-framework/xpert-framework/wiki/Unicidade-dos-campos-com-UniqueField)
+- [Criação de relatórios com o **FacesJasper**](https://github.com/xpert-framework/xpert-framework/wiki/Cria%C3%A7%C3%A3o-de-relat%C3%B3rios-com-o-FacesJasper)
 
 **Useful links**
 
