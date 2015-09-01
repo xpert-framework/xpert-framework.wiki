@@ -146,13 +146,16 @@ restrictions.startGroup()
                   .equals("code", "123");
 ```
 A utilização dos métodos `startGroup()` e `endGroup()` torna legível consultas complexas, como essa mostrada abaixo:
+
 ```sql
 FROM person 
 WHERE (nome = 'MARIA' OR nome = 'JOSE') 
               AND (code = '123' OR code = '321') 
 	 AND status IS NOT NULL
-``` 
+```
+
 Ficaria assim:
+
 ```java
 Restrictions restrictions = new Restrictions();
 restrictions.startGroup()
