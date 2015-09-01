@@ -14,3 +14,10 @@
 - [Tratamento de Regra de Negócio com o Business Exception](https://github.com/xpert-framework/xpert-framework/wiki/Tratamento-de-Regra-de-Neg%C3%B3cio-com-o-Business-Exception)
 - [Exibindo mensagem com o FacesMessageUtils](https://github.com/xpert-framework/xpert-framework/wiki/Exibindo-mensagem-com-o-FacesMessageUtils)
 - [Restrictions](https://github.com/xpert-framework/xpert-framework/wiki/Restrictions)
+
+**Useful links**
+
+- [Primefaces](http://www.primefaces.org)
+- [Primefaces showcase](http://www.primefaces.org/showcase/)
+- [Omnifaces](http://omnifaces.org/)
+
