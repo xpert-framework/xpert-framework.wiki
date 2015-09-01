@@ -711,8 +711,11 @@ Exemplo de exportação de um `h:panelGroup`:
     </p>  
 </h:panelGroup>
 ```
-Exportação de gráficos
+
+**Exportação de gráficos**
+
 O pdfPrinter é compatível na exportação de gráficos baseados em **SVG**, como é o caso do **google charts** (que também está presente no **primefaces-extensions**).
+
 Gráficos do próprio primefaces não são compatíveis pois são baseados em canvas.
 Customização de estilos
 A lib **flying-saucer** é compatível com a especificação CSS, sendo assim para adicionar os estilos basta adicionar nos estilos CSS.
