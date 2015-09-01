@@ -158,6 +158,7 @@ Exemplo de uso do facet:
 **Exportação de atributos LAZY em dataTable paginado**
 
 Quando se utiliza o `x:initializer` na tabela, ele irá carregar o objeto na página, porém quando exporta uma tabela (paginada) o initializer não agiu ainda nas páginas não carregadas, com isso um `LazyInitializationException` pode ser lançado.
+
 Para evitar esse problema o ideal é que esses dados já venham carregados na listagem, via join fetch (JPQL/HQL) por exemplo. No caso de um AbstractBaseBean isso pode ser resolvido sobrescrevendo o método `getDataModelJoinBuilder`,  como mostrado abaixo.
 Na tabela abaixo, o atributo person.profile, possui o initializer:
 
@@ -200,6 +201,7 @@ public class PersonMB extends AbstractBaseBean<Person> implements Serializable {
 **Exportação de colunas que possuem um x:dateFilter**
 
 Quando o dataTable possui o componente `x:dataFilter`, ao exportar o primefaces/primefaces-extensions vai reconhecer um componente UIpanel na tabela, esse componente será escrito, ou ainda será desprezado e escrito vazio. Com isso o cabeçalho da coluna pode apresentar um valor não esperado.
+
 Para solucionar esse problema um pequeno “hack” que pode ser feito, é colocar a coluna que possui o dataFilter, como `exportable="false"`  e criar uma nova coluna com `style="display: none"`, assim essa coluna não será exibida na tela, mas sairá na exportação, como no exemplo mostrado abaixo:
 ```xml
 <p:column exportable="false">
