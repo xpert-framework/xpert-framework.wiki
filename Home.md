@@ -42,3 +42,4 @@
 - [DAO Genérico - BaseDAO](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO)
 - [DataTable paginado no banco com o LazyDataModelImpl](https://github.com/xpert-framework/xpert-framework/wiki/DataTable-paginado-no-banco-com-o-LazyDataModelImpl)
 - [Definindo os joins com o JoinBuilder](https://github.com/xpert-framework/xpert-framework/wiki/Definindo-os-joins-com-o-JoinBuilder)
+- [Unicidade dos campos com UniqueField](https://github.com/xpert-framework/xpert-framework/wiki/Unicidade-dos-campos-com-UniqueField)
