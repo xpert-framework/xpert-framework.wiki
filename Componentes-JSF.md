@@ -566,7 +566,7 @@ Aceitando números negativos:
 <x:inputNumber value="#{bean.value}" allowNegative="true"/>
 ```
  
-7.3.13. Legends
+## Legends
 Composite Componente para exibir uma lista de commandos possíveis. Útil por exemplo para colocar um legenda no data table, especificando os botões “detalhar”, “editar” e “exclusão”.
 
 **Atributos**
