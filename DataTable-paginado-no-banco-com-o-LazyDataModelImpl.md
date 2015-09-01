@@ -1,3 +1,13 @@
+- [Introdução](https://github.com/xpert-framework/xpert-framework/wiki/DataTable-paginado-no-banco-com-o-LazyDataModelImpl#introdu%C3%A7%C3%A3o)
+- [Utilização Básica](https://github.com/xpert-framework/xpert-framework/wiki/DataTable-paginado-no-banco-com-o-LazyDataModelImpl#utiliza%C3%A7%C3%A3o-b%C3%A1sica)
+- [Adicionar restrições na consulta do LazyDataModel](https://github.com/xpert-framework/xpert-framework/wiki/DataTable-paginado-…yDataModelImpl#adicionar-restri%C3%A7%C3%B5es-na-consulta-do-lazydatamodel)
+- [Filtros da coluna](https://github.com/xpert-framework/xpert-framework/wiki/DataTable-paginado-no-banco-com-o-LazyDataModelImpl#filtros-da-coluna)
+- [Recuperar todos os registros de maneira não pagina](https://github.com/xpert-framework/xpert-framework/wiki/DataTable-paginado-…-LazyDataModelImpl#recuperar-todos-os-registros-de-maneira-n%C3%A3o-pagina)
+- [Manipulando a Ordenação com o OrderByHandler](https://github.com/xpert-framework/xpert-framework/wiki/DataTable-paginado-…o-LazyDataModelImpl#manipulando-a-ordena%C3%A7%C3%A3o-com-o-orderbyhandler)
+- [Manipulando as restrições com o FilterByHandler](https://github.com/xpert-framework/xpert-framework/wiki/DataTable-paginado-…azyDataModelImpl#manipulando-as-restri%C3%A7%C3%B5es-com-o-filterbyhandler)
+- [Definir se os dados serão ou não carregados](https://github.com/xpert-framework/xpert-framework/wiki/DataTable-paginado-…-o-LazyDataModelImpl#definir-se-os-dados-ser%C3%A3o-ou-n%C3%A3o-carregados)
+- [Definindo quando realizar o count com o LazyCountType](https://github.com/xpert-framework/xpert-framework/wiki/DataTable-paginado-…-o-LazyDataModelImpl#definindo-quando-realizar-o-count-com-o-lazycounttype)
+
 ## Introdução
 
 Para criar um `LazyDataModel` (Primefaces) com paginação real no banco de dados, o **xpert-framework** disponibiliza a classe `LazyDataModelImpl` (`com.xpert.faces.primefaces`).
