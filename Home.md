@@ -41,3 +41,4 @@
 - [Consultas dinâmicas com o QueryBuilder](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder)
 - [DAO Genérico - BaseDAO](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO)
 - [DataTable paginado no banco com o LazyDataModelImpl](https://github.com/xpert-framework/xpert-framework/wiki/DataTable-paginado-no-banco-com-o-LazyDataModelImpl)
+- [Definindo os joins com o JoinBuilder](https://github.com/xpert-framework/xpert-framework/wiki/Definindo-os-joins-com-o-JoinBuilder)
