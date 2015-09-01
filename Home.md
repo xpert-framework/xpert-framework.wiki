@@ -38,3 +38,4 @@ The following wiki pages are available:
     - [Sum, Avg, Min e Max](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF#sum-avg-min-e-max)
 - [I18N do Bean validation](https://github.com/xpert-framework/xpert-framework/wiki/i18n-do-BeanValidation)
 - [Tratamento de Regra de Negócio com o Business Exception](https://github.com/xpert-framework/xpert-framework/wiki/Tratamento-de-Regra-de-Neg%C3%B3cio-com-o-Business-Exception)
+- [Exibindo mensagem com o FacesMessageUtils](https://github.com/xpert-framework/xpert-framework/wiki/Exibindo-mensagem-com-o-FacesMessageUtils)
