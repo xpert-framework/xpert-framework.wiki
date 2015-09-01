@@ -1,3 +1,9 @@
+- [Introdução](https://github.com/xpert-framework/xpert-framework/wiki/Unicidade-dos-campos-com-UniqueField#introdu%C3%A7%C3%A3o)
+- [Definindo campos únicos em um BO genérico](https://github.com/xpert-framework/xpert-framework/wiki/Unicidade-dos-campos-com-UniqueField#definindo-campos-%C3%BAnicos-em-um-bo-gen%C3%A9rico)
+- [Customização de mensagem no UniqueField](https://github.com/xpert-framework/xpert-framework/wiki/Unicidade-dos-campos-com-UniqueField#customiza%C3%A7%C3%A3o-de-mensagem-no-uniquefield)
+- [Validação fora de um BO Genérico](https://github.com/xpert-framework/xpert-framework/wiki/Unicidade-dos-campos-com-UniqueField#valida%C3%A7%C3%A3o-fora-de-um-bo-gen%C3%A9rico)
+- [Utilizando Restrictions com o UniqueFields](https://github.com/xpert-framework/xpert-framework/wiki/Unicidade-dos-campos-com-UniqueField#utilizando-restrictions-com-o-uniquefields)
+
 ## Introdução
 
 Para verificar a unicidade dos campos, pode-se utilizar o objeto **UniqueField**. Com ele é possível definir um campo único, ou combinações de campos.
