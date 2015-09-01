@@ -1,3 +1,9 @@
+- [Introdução](https://github.com/xpert-framework/xpert-framework/wiki/Restrictions#introdu%C3%A7%C3%A3o)
+- [Tipos de Restrictions](https://github.com/xpert-framework/xpert-framework/wiki/Restrictions#tipos-de-restrictions)
+- [Utilizando métodos em cadeia](https://github.com/xpert-framework/xpert-framework/wiki/Restrictions#utilizando-m%C3%A9todos-em-cadeia)
+- [Restrictions - Utilizando a cláusula “OR”](https://github.com/xpert-framework/xpert-framework/wiki/Restrictions#introdu%C3%A7%C3%A3o)
+- [Introdução](https://github.com/xpert-framework/xpert-framework/wiki/Restrictions#introdu%C3%A7%C3%A3o)
+
 ## Introdução
 
 **Restrictions** é maneira de se adicionar restrições nas consulta, são utilizadas em muitos módulos do xpert-framework, como o `QueryBuilder`, `BaseDAO`, `LazyDataModel`.
@@ -110,7 +116,7 @@ restrictions.like("nome", "MARIA")
                  .equals("status", true);
 ```
 
-## Restrictions - Utilizando a cláusula “OR”
+## Utilizando a cláusula “OR”
 
 Para se utilizar a cláusula "or" podemos combiná-la com o `startGroup()` e o `endGroup()` esses métodos indicam respectivamente o início de um grupo e o fim.
 
