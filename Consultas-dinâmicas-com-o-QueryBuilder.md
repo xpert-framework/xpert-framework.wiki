@@ -16,7 +16,7 @@ QueryBuilder queryBuilder = baseDAO.getQueryBuilder();
 
 ## Selecionando todos os registros
 
-O método “from” define a classe que vai ser realizada a consulta. O método “getResultList()” realiza a consulta dos resgistros:
+O método "from" define a classe que vai ser realizada a consulta. O método `getResultList()` realiza a consulta dos resgistros:
 
 ```java
 List<Person> people = queryBuilder.from(Person.class).getResultList();
@@ -49,8 +49,8 @@ Os mesmos métodos utlizados nas restrictions como o "like", "equals", "greaterT
 
 ```java
 List<Person> people = queryBuilder.from(Person.class)
-                                                          .like("name", "Maria")
-                                                          .orderBy("name").getResultList();
+                                  .like("name", "Maria")
+                                  .orderBy("name").getResultList();
 ```
 
 O exemplo acima equivale ao JPQL:
@@ -63,8 +63,8 @@ Outro exemplo, recuperando a pessoa de “code” 20 (retorna apenas um resultad
 
 ```java
 Person> person = queryBuilder.from(Person.class)
-                                                   .equals ("code", 20)
-                                                   . getSingleResult();
+                             .equals ("code", 20)
+                             .getSingleResult();
 ```
 
 O exemplo acima equivale ao JPQL:
@@ -91,10 +91,10 @@ Ao utilizar as restrições pode-se utilizar o alias definido:
 
 ```java
 List<Person> people = queryBuilder.select("p")
-                                                         .from(Person.class, "p")
-                                                         .equals("p.name", "Peter")
-                                                         .orderBy("p.name")
-                                                         .getResultList();
+                                   .from(Person.class, "p")
+                                   .equals("p.name", "Peter")
+                                   .orderBy("p.name")
+                                   .getResultList();
 ```
 
 O exemplo acima equivale ao JPQL:
@@ -109,10 +109,10 @@ Os métodos `innerJoin()`, `innerJoinFetch()`, `rightJoin()`, `rightJoinFetch()`
 
 ```java
 List<Person> people = queryBuilder.select("p")
-                                                          .from(Person.class, "p")
-                                                          .innerJoin("p.group", "g")
-                                                          .orderBy("g.description")
-                                                          .getResultList();
+                                   .from(Person.class, "p")
+                                   .innerJoin("p.group", "g")
+                                   .orderBy("g.description")
+                                   .getResultList();
 ```
 
 O exemplo acima equivale ao JPQL:
@@ -137,59 +137,93 @@ List<Person> people = queryBuilder.selectDistinct("p")
 ## Definindo a quantidade máxima de resultados
 
 Para definir o máximo de resultados na consulta deve-se utilizar o método “setMaxResults”, abaixo a consulta retornará no máximo 10 resultados:
+```java
 List<Person> people = queryBuilder.from(Person.class)
 				      .orderBy("name")
 				      .setMaxResults(10)
 				      .getResultList();
+```
 
 ## Consulta paginada
 
-Assim como no Entity Manager é possível definir o “firstResult” da consulta, através do método “setFirstResult”, combinado com o “setMaxResults”, possibilitando assim a construção de consultas paginadas. O exemplo abaixo mostra uma consulta para os resultado de 0 a 10:
+Assim como no Entity Manager é possível definir o `firstResult `da consulta, através do método `setFirstResult`, combinado com o `setMaxResults`, possibilitando assim a construção de consultas paginadas. O exemplo abaixo mostra uma consulta para os resultado de 0 a 10:
+
+```java
 List<Person> people = queryBuilder.from(Person.class)
-                                                         .orderBy("name")
-                                                         .setFirstResult(0)
-                                                         .setMaxResults(10)
-                                                         .getResultList();
+                                    .orderBy("name")
+                                    .setFirstResult(0)
+                                    .setMaxResults(10)
+                                    .getResultList();
+```
 
 ## Debug da Query
 
-Para visualizar os detalhes da query, como a string gerada e os parâmetros, pode se chamar o método “debug()”:
+Para visualizar os detalhes da query, como a string gerada e os parâmetros, pode se chamar o método `debug()`:
+```java
 List<Person> people = queryBuilder.from(Person.class)
-                                                         .orderBy("name")
-                                                         .debug()
-                                                         .getResultList();
+                                  .orderBy("name")
+                                  .debug()
+                                  .getResultList();
+```
 
 ## Definindo os atributos na query
 
-Para definir quais os atributos serão selecionados na query, pode-se utilizar o método “select”, no exemplo abaixo apenas os atributos “name,code,id” da classe “Person” serão selecionados, note que é necessário passar a class no método “getResultList()”:
+Para definir quais os atributos serão selecionados na query, pode-se utilizar o método "select", no exemplo abaixo apenas os atributos "name,code,id" da classe "Person" serão selecionados, note que é necessário passar a class no método `getResultList()`:
+
+```java
 List<Person> people = queryBuilder.select("name,code,id")
-                                                         .from(Person.class)
-                                                         .orderBy("name")
-                                                         .getResultList(Person.class);
+                                  .from(Person.class)
+                                  .orderBy("name")
+                                  .getResultList(Person.class);
+```
+
 No exemplo acima, apesar de a classe Person.class possuir vários atributos, na consulta apenas serão retornados os atributos informados.
 
-## Realizando o “count” dos registros
+## Realizando o "count" dos registros
 
 O método count retorna o total de registros (Long), como mostrado abaixo:
-Long count = queryBuilder.from(Person.class).count();
-O exemplo acima equivale ao JPQL:
-SELECT COUNT(*) FROM Person.class
 
-## Somatório com o “sum”
+```java
+Long count = queryBuilder.from(Person.class).count();
+```
+
+O exemplo acima equivale ao JPQL:
+
+```sql
+SELECT COUNT(*) FROM Person.class
+```
+
+## Somatório com o "sum"
 
 Para realizar o somatório pode-se utilizar o método “sum()”, é necessário o cast para o tipo esperado:
+
+```java
 BigDecimal sumSalary = (BigDecimal) queryBuilder.from(Person.class).sum("salary");
+```
+
 O exemplo acima equivale ao JPQL:
+
+```sql
 SELECT SUM(salary) FROM Person.class
-Pode ser definido o valor padrão quando o sum retornar “null”, nesse exemplo caso seja null o valor retornado será “BigDecimal.ZERO”:
+```
+
+Pode ser definido o valor padrão quando o sum retornar "null", nesse exemplo caso seja null o valor retornado será `BigDecimal.ZERO`:
+```java
 BigDecimal sumSalary = (BigDecimal) queryBuilder.from(Person.class).sum("salary", BigDecimal.ZERO);
+```
 
 ## Cláusula Max
 
 Para realizar a consulta utilizando o MAX deve-se utilizar o método max():
+
+```java
 BigDecimal maxSalary = (BigDecimal) queryBuilder.from(Person.class).max("salary");
+```
+
 O exemplo acima equivale ao JPQL:
+```sql
 SELECT MAX(salary) FROM Person.class
+```
 
 ## Cláusula Min
 
