@@ -14,8 +14,8 @@
 - [Modal Messages](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF#modal-messages)
 - [PDFPrinter](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF#pdfprinter)
 - [RestorableFilter](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF#restorablefilter)
-
-
+- [Spread Checkbox/Radio](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF#spread-checkboxradio)
+- [Sum, Avg, Min e Max](https://github.com/xpert-framework/xpert-framework/wiki/Componentes-JSF#sum-avg-min-e-max)
 
 <h2 id="bool-select-itens">BooleanSelectItens</h2>
 Esse managed bean é um útilitário para se recuperar os valores boleanos quando necessários em uma página.
