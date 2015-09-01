@@ -26,8 +26,6 @@ import javax.ejb.Stateless;
 import model.Pais;
 import dao.PaisDAO;
 
-
-
 @Stateless
 public class PaisBO extends AbstractBusinessObject<Pais> {
 
@@ -155,7 +153,6 @@ import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import bo.PaisBO; 
 import model.Pais; 
-
 
 @ManagedBean
 @ViewScoped
