@@ -27,7 +27,7 @@ Exemplo de utilização:
 
 ```xml
 <h:inputHidden value="#{personMB.person}" converter="entityConverterList" >
-	<f:attribute name="list" value="#{ personMB.personList}" />
+	<f:attribute name="list" value="#{personMB.personList}" />
 </h:inputHidden>
 ```
 
