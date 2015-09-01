@@ -8,7 +8,7 @@ Version | Release Date
 [xpert-framework 1.8.1](https://github.com/xpert-framework/download/raw/master/xpert-framework-1.8.1.jar) | 08/05/2015
 [xpert-framework 1.8](https://github.com/xpert-framework/download/raw/master/xpert-framework-1.8.jar) | 28/10/2014
 [xpert-framework 1.7.1](https://github.com/xpert-framework/download/raw/master/xpert-framework-1.7.1.jar) | 28/08/2014
-[xpert-framework 1.7](https://github.com/xpert-framework/download/raw/master/xpert-framework-1.7.jar) | 10/06/2014
+[xpert-framework 1.7](https://github.com/xpert-framework/download/raw/master/xpert-framework-1.7.jar) | 10/06/2014]
 
 **Maven**
 
