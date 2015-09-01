@@ -8,8 +8,11 @@
 ## Introdução
 
 A api 2.0 do jsf trouxe integração automática com a especificação **BeanValidation** (**JSR 303**). Essa integração facilitou muito a utilização das anotaçãoes do bean validation em projetos que utilizam JSF.
+
 O problema dessa integração é que as mensagens não são formatadas para um determinado atributo, por exemplo, uma classe Person com o atributo name anotado com `@NotNull`, o jsf exibiria a mensagem “value is required”, ou seja, é uma mensagem genérica.
+
 Nesse exemplo o ideal seria exibir "Name is required" e melhor ainda exibir "Nome é obrigatório" no caso do Locale `pt_BR`.
+
 Diante desse problema o xpert-framework disponibiliza um Interpolator próprio para tratar essas mensagens, sendo que essa classe é uma implementação da classe `javax.validation.MessageInterpolator` da api do java-ee e uma implementação do BeanValidator que é filha de `javax.faces.validator.BeanValidator`.
 
 ## Configuração
@@ -26,7 +29,8 @@ Exemplo:
 ```
   
 Com o interpolator configurado, é necessário indicar o resource bundle a ser utilizado pelo xpert framework, ele pode ser indicado através do xpert-config.xml na seção resource-bundle.
-Para que o jsf reconheça o novo validador é necessário sobrescrever no faces-config.xml o BeanValidator:
+
+Para que o JSF reconheça o novo validador é necessário sobrescrever no faces-config.xml o BeanValidator:
 
 ```xml
 <validator>
