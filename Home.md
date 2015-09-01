@@ -2,9 +2,11 @@
 
 **Download**
 
-- [xpert-framework 1.8.2](https://github.com/xpert-framework/xpert-framework/releases/download/1.8.2/xpert-framework-1.8.2.jar)
-- [xpert-framework 1.8.1](https://github.com/xpert-framework/xpert-framework/releases/download/1.8.1/xpert-framework-1.8.1.jar)
-- [xpert-framework 1.8](https://github.com/xpert-framework/xpert-framework/releases/download/1.8/xpert-framework-1.8.jar)
+Version | Release Date
+--------|-------------
+[xpert-framework 1.8.2](https://github.com/xpert-framework/xpert-framework/releases/download/1.8.2/xpert-framework-1.8.2.jar) | 13/08/2015
+[xpert-framework 1.8.1](https://github.com/xpert-framework/xpert-framework/releases/download/1.8.1/xpert-framework-1.8.1.jar) | 08/05/2015
+[xpert-framework 1.8](https://github.com/xpert-framework/xpert-framework/releases/download/1.8/xpert-framework-1.8.jar) | 28/10/2014
 
 **Maven**
 
