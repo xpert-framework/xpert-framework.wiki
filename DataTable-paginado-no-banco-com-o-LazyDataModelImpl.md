@@ -136,7 +136,9 @@ dataModel.setFilterByHandler(filterByHandler);
 **Exemplo de Utilização**
 
 Considere o seguinte cenário, a classe Atividade.java e nela temos o campo dataPrevista, para saber se a atividade está atrasado devemos comparar a data prevista  com a data atual.
+
 _Atraso = dataPrevista < dataAtual_
+
 Classe `Atividade.java`:
 
 ```java
@@ -177,27 +179,27 @@ Criando um método para retornar o handler:
 ```java
 public FilterByHandler getFilterByHandler() {
 
-        FilterByHandler filterByHandler = new FilterByHandler() {
-	 @Override
-	 public Restrictions getFilterBy(String property, Object value) {
-			
-	        if (property.equals("apenasAtrasados") && value != null && !value.toString().isEmpty()) {
-		boolean atrasada = Boolean.valueOf(value.toString());
-		Restrictions restrictions = new Restrictions();
-		if (atrasada == true) {
-		      //que data prevista seja menor que a data atual
-		      restrictions.lessThan("dataPrevista", new Date(), TemporalType.DATE);
-		} else {
-		      //que data prevista seja maior ou igual a data atual
-		     restrictions.greaterEqualsThan("dataPrevista", new Date(), TemporalType.DATE);
+	FilterByHandler filterByHandler = new FilterByHandler() {
+		 @Override
+		 public Restrictions getFilterBy(String property, Object value) {
+				
+			if (property.equals("apenasAtrasados") && value != null && !value.toString().isEmpty()) {
+				boolean atrasada = Boolean.valueOf(value.toString());
+				Restrictions restrictions = new Restrictions();
+				if (atrasada == true) {
+					  //que data prevista seja menor que a data atual
+					  restrictions.lessThan("dataPrevista", new Date(), TemporalType.DATE);
+				} else {
+					  //que data prevista seja maior ou igual a data atual
+					 restrictions.greaterEqualsThan("dataPrevista", new Date(), TemporalType.DATE);
+				}
+				return restrictions;
+		    }
+			return null;
 		}
-		return restrictions;
-	          }
-	         return null;
-	}
-        };
+	};
 
-       return filterByHandler;
+   return filterByHandler;
 }
 ```
 
