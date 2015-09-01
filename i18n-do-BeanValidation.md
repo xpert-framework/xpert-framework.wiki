@@ -5,7 +5,7 @@
 
 
 
-## Introdução
+<h2 id="introducao">Introdução</h2>
 
 A api 2.0 do jsf trouxe integração automática com a especificação **BeanValidation** (**JSR 303**). Essa integração facilitou muito a utilização das anotaçãoes do bean validation em projetos que utilizam JSF.
 O problema dessa integração é que as mensagens não são formatadas para um determinado atributo, por exemplo, uma classe Person com o atributo name anotado com `@NotNull`, o jsf exibiria a mensagem “value is required”, ou seja, é uma mensagem genérica.
