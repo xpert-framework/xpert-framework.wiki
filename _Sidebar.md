@@ -3,6 +3,8 @@
 
 - [Home](https://github.com/xpert-framework/xpert-framework/wiki)
 - [Getting Started](https://github.com/xpert-framework/xpert-framework/wiki/Getting-Started)
+- <a href="http://showcase.xpertsistemas.com.br/" target="_blank">Demo</a>
+
 
 **Documentação em Português**
 
@@ -26,7 +28,6 @@
 
 **Useful links**
 
-- <a href="http://showcase.xpertsistemas.com.br/" target="_blank">Xpert-framework Showcase</a>
 - <a href="http://www.primefaces.org" target="_blank">Primefaces</a>
 - <a href="http://www.primefaces.org/showcase/" target="_blank">Primefaces Showcase</a>
 - <a href="http://omnifaces.org/" target="_blank">Omnifaces</a>
