@@ -1,5 +1,5 @@
-- [Getting Started](https://github.com/xpert-framework/xpert-framework/wiki/Getting-Started) with xpert-framework.
-
+- [Getting Started with xpert-framework](https://github.com/xpert-framework/xpert-framework/wiki/Getting-Started)
+- [Xpert-framework Showcase](http://showcase.xpertsistemas.com.br/)
 
 **Documentação em Português**
 
