@@ -1,7 +1,21 @@
-- [Getting Started with xpert-framework](https://github.com/xpert-framework/xpert-framework/wiki/Getting-Started)
+## Dependencies
 
+**Download**
 
-**O que é o xpert-framework?**
+Download xpert-framework [here](https://code.google.com/p/xpert-framework/wiki/Download?tm=2)
+
+**Maven**
+
+Add this dependency to your `pom.xml`.
+```xml
+<dependency>
+    <groupId>com.xpert</groupId>
+    <artifactId>xpert-framework</artifactId>
+    <version>1.8.2</version>
+</dependency>
+```
+
+## O que é o xpert-framework?
 
 O **xpert-framework** surgiu com o objetivo de facilitar o desenvolvimento com **JavaEE**. Ao longo da experiência prática de desenvolvimento de projetos grandes surgiram problemas e a necessidade de alguns incrementos que a especificação do JavaEE e suas implementações não fornecem.
 
@@ -13,7 +27,7 @@ Esse framework pode ser considerado como um conjunto de componentes e utilitári
 
 http://showcase.xpertsistemas.com.br/
 
-**Documentação em Português**
+## Documentação em Português
 
 - [Dependências](https://github.com/xpert-framework/xpert-framework/wiki/Depend%C3%AAncias)
 - [Configurando o arquivo **xpert-config.xml**](https://github.com/xpert-framework/xpert-framework/wiki/Arquivo-xpert-config.xml)
