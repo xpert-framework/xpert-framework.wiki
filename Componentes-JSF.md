@@ -331,6 +331,7 @@ Muito da geração de código fornecida pelo `xpert-maker` faz referência a ess
 ## Group
 
 O componente **group** foi desenvolvido para que as listas possam ser agrupadas na view sem muita codificação. O objetivo desse componente é agrupar uma determinada lista por algum campo, de maneira que esses valores possam ser acessíveis via expression language.
+
 Esse componente agrupa listas dos tipos que implementam a interface `java.util.List`. Para agrupar uma lista deve-se indicar o campo que indica o agrupamento através do atributo `groupBy`.
 
 **Atributos**
@@ -419,6 +420,7 @@ Considerando as classe `Person.java`, (que possui name e city) e `City.java` (qu
 </x:group>     
 ```
 Nesse exemplo ao acessar `personGroup.key` vamos obter uma instância de cidade, ou seja a cidade da iteração atual, e ao acessar `personGroup.value` obtemos uma lista de pessoas que pertencem a essa cidade.
+
 O resultado o agrupamento acima, seria algo parecido com o mostrado na imagem abaixo, para cada cidade serão listadas as suas pessoas em um `p:dataTable`, perceba ainda que o atributo itemSortOrder foi definido como descending, assim os items (as pessoas) serão ordenadas de forma descrecente:
 
 [imagem group exemplo 1]
@@ -453,6 +455,7 @@ Nesse exemplo, serão usados 2 vezes o componente group o primero irá agrupar p
 ```
 
 Nesse exemplo ao acessar `personGroupCountry.key` vamos obter uma instância de país, ou seja o páis da iteração atual, e ao acessar `personGroupCountry.value` obtemos uma lista de pessoas que pertencem a esse país.
+
 No segundo agrupamento temos `personGroupState.key` que será uma instância de estado e `personGroupState.value` que será as pessoas daquele estado, sendo assim tem 2 níveis de agrupamento, primeiro por país, depois por estado.
 O resultado do agrupamento acima seria algo parecido com o mostrado abaixo:
 
