@@ -1,3 +1,6 @@
+
+## Introdução
+
 O **BusinessException** (`com.xpert.core.exception`) é uma _Exception_ utilizada para **Regras de Negócio**.  É uma exceção utilizada em muitas partes do framework, como o `FacesMessagesUtils` e `AbstractBusinessObject`.
 Considerando o arquivo de internacionalização:
 
