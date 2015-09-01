@@ -160,7 +160,9 @@ Long total = pessoaDAO.count("cargaHoraria", 8);
 ### listAttributes
 
 Recupera o objeto por demanda, informando apenas os campos a serem recuperados.
-Exemplo de utilização
+
+**Exemplo de utilização**
+
 Supondo que existam 10 atributos no objeto Pessoa, desses atributos é necessário apenas o nome e o id, a chamada do método ficaria assim:
 ```java
 pessoas = pessoaDAO.listAttributes("id, nome");
@@ -187,7 +189,8 @@ perfil = pessoaDAO.findAttribute("perfil", pessoa);
 ### findList
 
 Semelhante ao `findAttribute`, porém este retorna uma lista.
-Exemplo de utilização
+
+**Exemplo de utilização**
 
 ```java
 perfil = pessoaDAO.findList("permissoes", 1L);
@@ -208,7 +211,7 @@ perfil = pessoaDAO. getInitialized(pessoa.getPerfil());
 
 ### delete
 
-Deleta a entidade a partir do id. Esse exclusão é feita a partir de HQL, montando uma Query que ficarica algo como : “DELETE FROM Entidade WHERE id = ?1 ”.
+Deleta a entidade a partir do id. Esse exclusão é feita a partir de HQL, montando uma Query que ficarica algo como : `DELETE FROM Entidade WHERE id = ?1`.
 
 **Exemplo de utilização**
 
