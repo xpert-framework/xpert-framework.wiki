@@ -36,6 +36,11 @@ Versão PDF:
 
 - [xpert-framework-1.8.1](https://github.com/xpert-framework/download/raw/master/docs/xpert_framework_1_8_1.pdf)
 - [xpert-framework-1.8](https://github.com/xpert-framework/download/raw/master/docs/xpert_framework_1_8.pdf)
+- [xpert-framework-1.7](https://github.com/xpert-framework/download/raw/master/docs/xpert_framework_1_7.pdf)
+- [xpert-framework-1.6](https://github.com/xpert-framework/download/raw/master/docs/xpert_framework_1_6.pdf)
+- [xpert-framework-1.5](https://github.com/xpert-framework/download/raw/master/docs/xpert_framework_1_5.pdf)
+- [xpert-framework-1.4](https://github.com/xpert-framework/download/raw/master/docs/xpert_framework_1_4.pdf)
+- [xpert-framework-1.4](https://github.com/xpert-framework/download/raw/master/docs/xpert_framework_1_3.pdf)
 
 Versão web:
 
