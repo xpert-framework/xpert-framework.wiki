@@ -1,5 +1,5 @@
 ## Introdução
-O xpert-framework possui um conjunto de classes para a parte de Persistência, dentre eles o DAO genérico chamado BaseDAO, sendo que sua implementação é o BaseDAOImpl (ambos do pacote com.xpert.persistence.dao).
+O **xpert-framework** possui um conjunto de classes para a parte de Persistência, dentre eles o DAO genérico chamado BaseDAO, sendo que sua implementação é o `BaseDAOImpl` (ambos do pacote `com.xpert.persistence.dao`).
 Os principais métodos do BaseDAO são:
 * find
 * listAll
@@ -13,9 +13,14 @@ Os principais métodos do BaseDAO são:
 
 **save**
 
-Salva uma entidade no banco de dados através do entityManager.persist(). Nesse método é possível passar um parâmetro indicando se deve ser feita ou não a auditoria.
-Exemplo de utilização
+Salva uma entidade no banco de dados através do `entityManager.persist()`. Nesse método é possível passar um parâmetro indicando se deve ser feita ou não a auditoria.
+
+Exemplo de utilização:
+
+```java
 pessoaDAO. save(pessoa);
+```
+
 14.2.2. merge
 Salva uma entidade no banco de dados através do entityManager.merge() e retorna uma instância dessa entidade fornecida pelo entity manager. Nesse método é possível passar um parâmetro indicando se deve ser feita ou não a auditoria.
 Exemplo de utilização
