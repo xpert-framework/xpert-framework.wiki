@@ -1,3 +1,7 @@
+- [Introdução](https://github.com/xpert-framework/xpert-framework/wiki/Tratamento-de-Regra-de-Neg%C3%B3cio-com-o-Business-Exception#introdu%C3%A7%C3%A3o)
+- [Validação Básica](https://github.com/xpert-framework/xpert-framework/wiki/Tratamento-de-Regra-de-Neg%C3%B3cio-com-o-Business-Exception#valida%C3%A7%C3%A3o-b%C3%A1sica)
+- [Validação com Múltiplas regras](https://github.com/xpert-framework/xpert-framework/wiki/Tratamento-de-Regra-de-Neg%C3%B3cio-com-o-Business-Exception#valida%C3%A7%C3%A3o-com-m%C3%BAltiplas-regras)
+- [Passagem de Parâmetros na mensagem](https://github.com/xpert-framework/xpert-framework/wiki/Tratamento-de-Regra-de-Neg%C3%B3cio-com-o-Business-Exception#passagem-de-par%C3%A2metros-na-mensagem)
 
 ## Introdução
 
