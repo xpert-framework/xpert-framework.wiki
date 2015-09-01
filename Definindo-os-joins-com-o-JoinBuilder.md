@@ -33,7 +33,7 @@ public class Empresa{
 }
 ```
 
-Veja que no relacionamento acima, pessoa tem uma empresa representada através do @ManytoOne.
+Veja que no relacionamento acima, pessoa tem uma empresa representada através do `@ManytoOne`.
 Considerando o seguinte JPQL:
 ```sql
 SELECT p FROM Pessoa p
@@ -119,9 +119,11 @@ restrictions.like("p.nome", "Maria");
 * leftJoinFetch(String join, String alias)
 * innerJoinFetch(String join, String alias)
 * rightJoinFetch(String join, String alias)
-16.4. Utilizando o JoinBuilder no AbstractBaseBean
-O AbstractBaseBean é um Managed Bean genérico para criação de CRUD, por padrão ele possui um LazyDataModelImpl que será utilizando na listagem dos registros.
-Podemos definir o JoinBuilder sobrescrevendo o método getDataModelJoinBuilder(), como mostrado abaixo:
+
+## Utilizando o JoinBuilder no AbstractBaseBean
+
+O `AbstractBaseBean` é um Managed Bean genérico para criação de CRUD, por padrão ele possui um LazyDataModelImpl que será utilizando na listagem dos registros.
+Podemos definir o JoinBuilder sobrescrevendo o método `getDataModelJoinBuilder()`, como mostrado abaixo:
 
 ```java
 @ManagedBean
