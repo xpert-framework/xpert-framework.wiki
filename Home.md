@@ -30,6 +30,13 @@ http://showcase.xpertsistemas.com.br/
 
 ## Documentação em Português
 
+Baixar em PDF: 
+
+- [xpert-framework-1.8.1](https://github.com/xpert-framework/download/raw/master/docs/xpert_framework_1_8_1.pdf)
+- [xpert-framework-1.8](https://github.com/xpert-framework/download/raw/master/docs/xpert_framework_1_8.pdf)
+
+Versão web:
+
 - [Dependências](https://github.com/xpert-framework/xpert-framework/wiki/Depend%C3%AAncias)
 - [Configurando o arquivo **xpert-config.xml**](https://github.com/xpert-framework/xpert-framework/wiki/Arquivo-xpert-config.xml)
 - [Classes Utilitárias](https://github.com/xpert-framework/xpert-framework/wiki/Utilit%C3%A1rios)
