@@ -86,8 +86,8 @@ public void save(Pessoa pessoa){
 
 ## Utilizando Restrictions com o UniqueFields
 
-É possível combinar as retrictions diretamente no UniqueField, isso possibilita mais opções para restringir a validação.
-Para isso existe um construtor tanto da classe UniqueField, como a UniqueFields (que é a lista) que recebe como parâmetro as Restrictions.
+É possível combinar as retrictions diretamente no `UniqueField`, isso possibilita mais opções para restringir a validação.
+Para isso existe um construtor tanto da classe `UniqueField`, como a `UniqueFields` (que é a lista) que recebe como parâmetro as Restrictions.
 Adicionando o campo único "nome", apenas os registros ativos:
 
 ```java
