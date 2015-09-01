@@ -1,5 +1,9 @@
 ## Dependencies
 
+<style>
+table td, table th{font-size: 12px;}
+</style>
+
 **Download**
 
 Version | Release Date
