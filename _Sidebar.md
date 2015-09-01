@@ -18,6 +18,8 @@
 - [Exibindo mensagem com o FacesMessageUtils](https://github.com/xpert-framework/xpert-framework/wiki/Exibindo-mensagem-com-o-FacesMessageUtils)
 - [Restrictions](https://github.com/xpert-framework/xpert-framework/wiki/Restrictions)
 - [Consultas dinâmicas com o QueryBuilder](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder)
+- [DAO Genérico - BaseDAO](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO)
+- [DataTable paginado no banco com o LazyDataModelImpl](https://github.com/xpert-framework/xpert-framework/wiki/DataTable-paginado-no-banco-com-o-LazyDataModelImpl)
 
 **Useful links**
 
