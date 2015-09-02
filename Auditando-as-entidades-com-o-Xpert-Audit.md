@@ -3,7 +3,7 @@ O objetivo desse módulo do framework é auditar as entidades na inserção, atu
 
 [imagem 1]
 
-## AbstractAuditng - Classe que representa uma auditoria feita
+## AbstractAuditng - Classe que representa uma auditoria
 
 ### Introdução
 
@@ -33,7 +33,7 @@ A implementação dessa classe deve ser declarada no arquivo **xpert-config.xml*
 
 O exemplo a seguir mostra o básico da classe, sendo adicionado apenas o objeto user, que seria simulado o usuário logado de uma aplicação, mais atributos também podem ser adicionados.
 
-```java 
+```java
 @Entity
 public class Auditing extends AbstractAuditing implements Serializable {
 
@@ -110,7 +110,7 @@ A implementação dessa classe deve ser declarada no arquivo **xpert-config.xml*
 
 O exemplo a seguir mostra o básico da classe onde o atributo auditing é do tipo Auditing, mostrado na seção anterior.
 
-```java 
+```java
 @Entity
 public class Metadata extends AbstractMetadata{
     
@@ -183,7 +183,7 @@ public void save(T object) {
 
 Deve ser chamado antes de o objeto ser persistido. O exemplo abaixo mostra como usar dentro de um método que utiliza o `merge()` do JPA, já verificando se é um objeto novo ou um a ser atualizado:
 
-```
+```java
 public T merge(T object) {
     boolean persisted = object.getId() != null;
     if (persisted == true) {
@@ -257,25 +257,37 @@ O objeto personClass acima deve retornar um `java.lang.Class`.
 ## Internacionalizar valores dos campos na Auditoria
 
 Por padrão ao ser auditado um objeto o seu metadata é igual ao nome do campo no java (pego via reflection). Assim a classe “Person.java” que possui o atributo “name” ao ser auditada criaria uma metadata com o campo nome.
-A regra para exibição desse valor internacionalizado segue o padrão de internacionalização o BeanValidator do xpert-framework. Para o exemplo citado, bastaria colocar no bundle o seguinte valor:
+
+A regra para exibição desse valor internacionalizado segue o padrão de internacionalização do [BeanValidator](https://github.com/xpert-framework/xpert-framework/wiki/i18n-do-BeanValidation) do xpert-framework. Para o exemplo citado, bastaria colocar no bundle o seguinte valor:
+
+```properties
 person.name=Nome
 person.fullName=Nome Completo
+```
+
 É necessário informar no arquivo xpert-config.xml a localização do bundle, conforme visto na sessão de configuração:
+```xml
 <xpert-config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <resource-bundle>bundles.messages</resource-bundle>
 </xpert-config>
-
+```
 
 20.8. Ignorar auditoria de uma classe ou de um atributo
-É possível ignorar auditoria para uma determinada classe ou atributo usando a anotação @NotAudited (com.xpert.audit), por padrão campos anotados com @Transient (javax.persistence) também não são auditados.
+É possível ignorar auditoria para uma determinada classe ou atributo usando a anotação `@NotAudited` (`com.xpert.audit`), por padrão campos anotados com `@Transient` (`javax.persistence`) também não são auditados.
 Exemplo de como ignorar auditoria de uma classe:
+
+```java
 import com.xpert.audit.NotAudited;
 
 @NotAudited
 public class City {
     
 }
+```
+
 Exemplo de como ignorar um atributo específico (nesse caso o atributo code será ignorado na auditoria):
+
+```java
 import com.xpert.audit.NotAudited;
 
 public class City {
@@ -284,16 +296,32 @@ public class City {
     @NotAudited
     private String code;
 }
-20.9. Acessando alterações do objeto com o AuditContext
+```
+
+## Acessando alterações do objeto com o AuditContext
+
 Caso um objeto tenha sido alterado, é possível acessar essas alterações através da classe AuditContext.
-O AuditContext dura apenas a requisição (request-scope), após isso ele é descartado, já que a idéia é ter um acesso rápido nas últimas alterações. Sua instância pode ser acessada da seguinte maneira:
+O **AuditContext** dura apenas a requisição (request-scope), após isso ele é descartado, já que a idéia é ter um acesso rápido nas últimas alterações. Sua instância pode ser acessada da seguinte maneira:
+
+```java
 AuditContext auditContext = AuditContext.getCurrentInstance();
+```
+
 Para acessar a última auditoria:
+
+```java
 AbstractAuditing auditing = AuditContext.getCurrentInstance().getAuditing(object);
+```
+
 Para acessar os metadados da última auditoria:
+
+```java
 List<Metadata> metadatas = AuditContext.getCurrentInstance().getMetadata(person);
+```
  
 O exemplo abaixo mostra como acessar a lista de metadados após realizar um merge no objeto:
+
+```java
 @EJB
 private PersonDAO personDAO;
  
@@ -314,4 +342,5 @@ public void save(Person person){
             }
         }
 }
+```
  
