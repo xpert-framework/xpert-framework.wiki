@@ -37,9 +37,9 @@ ear-1.2 | [ear-archetype-1.2.zip](https://github.com/xpert-framework/download/ra
 
 http://showcase.xpertsistemas.com.br/
 
-## Documentação em Português
+## Documentation
 
-Versão PDF: 
+PDF Version: 
 
 - [xpert-framework-1.8.1](https://github.com/xpert-framework/download/raw/master/docs/xpert_framework_1_8_1.pdf)
 - [xpert-framework-1.8](https://github.com/xpert-framework/download/raw/master/docs/xpert_framework_1_8.pdf)
@@ -49,7 +49,8 @@ Versão PDF:
 - [xpert-framework-1.4](https://github.com/xpert-framework/download/raw/master/docs/xpert_framework_1_4.pdf)
 - [xpert-framework-1.3](https://github.com/xpert-framework/download/raw/master/docs/xpert_framework_1_3.pdf)
 
-Versão web:
+Web Version:
+
 - [O que é o xpert-framework?](https://github.com/xpert-framework/xpert-framework/wiki/O-que-%C3%A9-o-xpert-framework)
 - [Dependências](https://github.com/xpert-framework/xpert-framework/wiki/Depend%C3%AAncias)
 - [Configurando o arquivo **xpert-config.xml**](https://github.com/xpert-framework/xpert-framework/wiki/Arquivo-xpert-config.xml)
