@@ -94,3 +94,4 @@ Web Version:
 - [Unicidade dos campos com **UniqueField**](https://github.com/xpert-framework/xpert-framework/wiki/Unicidade-dos-campos-com-UniqueField)
 - [Criação de relatórios com o **FacesJasper**](https://github.com/xpert-framework/xpert-framework/wiki/Cria%C3%A7%C3%A3o-de-relat%C3%B3rios-com-o-FacesJasper)
 - [Artefatos padronizados para CRUDs](https://github.com/xpert-framework/xpert-framework/wiki/Artefatos-padronizados-para-CRUDs)
+- [Auditando as entidades com o Xpert-Audit](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit)
