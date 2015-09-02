@@ -1,3 +1,8 @@
+- [O glassfish não encontra o Data Source do glassfish-resources.xml](https://github.com/xpert-framework/xpert-framework/wiki/Poss%C3%ADves-problemas-ao-utilizar-o-xpert-framework#o-glassfish-n%C3%A3o-encontra-o-data-source-do-glassfish-resourcesxml)
+- [A aplicação não executa no glassfish 4.x, apenas no 3.x](https://github.com/xpert-framework/xpert-framework/wiki/Poss%C3%ADves-problemas-ao-utilizar-o-xpert-framework#a-aplica%C3%A7%C3%A3o-n%C3%A3o-executa-no-glassfish-4x-apenas-no-3x)
+- [Usando o SQL Server o LazyDataModeImpl não faz a paginação e lança um erro](https://github.com/xpert-framework/xpert-framework/wiki/Poss%C3%ADves-problemas-ao-utilizar-o-xpert-framework#usando-o-sql-server-o-lazydatamodeimpl-n%C3%A3o-faz-a-pagina%C3%A7%C3%A3o-e-lan%C3%A7a-um-erro)
+- [Ao fazer login no projeto do archetype a tela aparece em branco e um erro é lançado no glassfish 4](https://github.com/xpert-framework/xpert-framework/wiki/Poss%C3%ADves-problemas-ao-utilizar-o-xpert-framework#ao-fazer-login-no-projeto-do-archetype-a-tela-aparece-em-branco-e-um-erro-%C3%A9-lan%C3%A7ado-no-glassfish-4)
+
 ## O glassfish não encontra o Data Source do glassfish-resources.xml
 
 Esse problema ocorre no **glassfish 4.x**, que por algum comportamento dele o arquivo **glassfish-resources.xml**, não é reconhecido e assim o DataSource não é criado.
