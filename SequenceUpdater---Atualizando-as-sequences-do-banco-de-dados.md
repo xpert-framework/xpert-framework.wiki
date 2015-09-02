@@ -57,7 +57,7 @@ public void updateSequences(){
 }
 ```
 
-3 - Na classe GeracaoDadosMB criar o seguinte método:
+3 - Na classe `GeracaoDadosMB` criar o seguinte método:
 
 ```java
 public void updateSequences() {
