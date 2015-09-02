@@ -21,6 +21,7 @@ getRoles(request) | List<Role> | Retorna a lista de permissões da sessão atual
 ## Bean para manter usuário e permissões na sessão
 
 Um usuário logado na aplicação e suas permissões devem ser mantidos na sessão, para isso é disponibilizado a classe **AbstractUserSession** (`com.xpert.security.session`), através dela é possível definir esse dados de sessão. Esta classe pode ser utilizada em combinação com o SecurityFilter (próximo tópico) para fazer o controle de acesso a nível de URL.
+
 Segue abaixo um exemplo de uma classe filha de `AbstractUserSession`:
  
 ```java
