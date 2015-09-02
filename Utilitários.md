@@ -1,3 +1,7 @@
+- [DateUtils (Utilitário para operações com data)](https://github.com/xpert-framework/xpert-framework/wiki/Utilit%C3%A1rios#dateutils-utilit%C3%A1rio-para-opera%C3%A7%C3%B5es-com-data)
+- [CollectionsUtils (Utilitário para operações com coleções)](https://github.com/xpert-framework/xpert-framework/wiki/Utilit%C3%A1rios#collectionsutils-utilit%C3%A1rio-para-opera%C3%A7%C3%B5es-com-cole%C3%A7%C3%B5es)
+
+
 ## DateUtils (Utilitário para operações com data)
 
 A classe DateUtils possui alguns métodos utilitários para operações com data, abaixo, são listados os métodos da classe:
