@@ -142,7 +142,7 @@ public class Metadata extends AbstractMetadata{
 
 ### Introdução
 
-Em uma aplicação real uma auditoria deve-se indicar o usuário que realizou a operação, o xpert-framework deixa de maneira genérica essa parte. Para isso é disponibilizado a classe AbstractAuditingListener, através dela o  projeto pode ter uma implementação própria e nela fazer sua lógica.
+Em uma aplicação real uma auditoria deve-se indicar o usuário que realizou a operação, o xpert-framework deixa de maneira genérica essa parte. Para isso é disponibilizado a classe **AbstractAuditingListener**, através dela o  projeto pode ter uma implementação própria e nela fazer sua lógica.
 
 ### Configuração
 
@@ -272,7 +272,8 @@ person.fullName=Nome Completo
 </xpert-config>
 ```
 
-20.8. Ignorar auditoria de uma classe ou de um atributo
+## Ignorar auditoria de uma classe ou de um atributo
+
 É possível ignorar auditoria para uma determinada classe ou atributo usando a anotação `@NotAudited` (`com.xpert.audit`), por padrão campos anotados com `@Transient` (`javax.persistence`) também não são auditados.
 Exemplo de como ignorar auditoria de uma classe:
 
