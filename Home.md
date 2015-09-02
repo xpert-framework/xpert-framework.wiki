@@ -35,14 +35,6 @@ ear-archetype-1.3 | [ear-archetype-1.3.zip](https://github.com/xpert-framework/d
 war-archetype-1.2 | [war-archetype-1.2.zip](https://github.com/xpert-framework/download/raw/master/archetypes/archetypes-1.2/xpert-framework-war-archetype-1.2.zip) | [war-archetype-1.2.jar](https://github.com/xpert-framework/download/raw/master/archetypes/archetypes-1.2/xpert-framework-war-archetype-1.2.jar) | 08/05/2015
 ear-archetype-1.2 | [ear-archetype-1.2.zip](https://github.com/xpert-framework/download/raw/master/archetypes/archetypes-1.2/xpert-framework-ear-archetype-1.2.zip) | [ear-archetype-1.2.jar](https://github.com/xpert-framework/download/raw/master/archetypes/archetypes-1.2/xpert-framework-ear-archetype-1.2.jar) | 08/05/2015
 
-
-
-## O que é o xpert-framework?
-
-O **xpert-framework** surgiu com o objetivo de facilitar o desenvolvimento com **JavaEE**. Ao longo da experiência prática de desenvolvimento de projetos grandes surgiram problemas e a necessidade de alguns incrementos que a especificação do JavaEE e suas implementações não fornecem.
-
-Além de JavaEE, o xpert-framework é fortemente ligado ao framework **hibernate** e ao **primefaces**, por isso ele também provê utilitários nessas tecnologias.
-
 ## Demo
 
 http://showcase.xpertsistemas.com.br/
@@ -60,7 +52,7 @@ Versão PDF:
 - [xpert-framework-1.3](https://github.com/xpert-framework/download/raw/master/docs/xpert_framework_1_3.pdf)
 
 Versão web:
-
+- [O que é o xpert-framework?](https://github.com/xpert-framework/xpert-framework/wiki/O-que-%C3%A9-o-xpert-framework%3F)
 - [Dependências](https://github.com/xpert-framework/xpert-framework/wiki/Depend%C3%AAncias)
 - [Configurando o arquivo **xpert-config.xml**](https://github.com/xpert-framework/xpert-framework/wiki/Arquivo-xpert-config.xml)
 - [Classes Utilitárias](https://github.com/xpert-framework/xpert-framework/wiki/Utilit%C3%A1rios)
