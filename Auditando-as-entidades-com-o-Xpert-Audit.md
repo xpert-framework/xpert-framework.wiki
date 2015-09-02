@@ -1,0 +1,317 @@
+## Introdução
+O objetivo desse módulo do framework é auditar as entidades na inserção, atualização e exclusão. As classes de auditoria seguem o seguinte modelo:
+
+[imagem 1]
+
+## AbstractAuditng - Classe que representa uma auditoria feita
+
+### Introdução
+
+Esta classe representa uma auditoria feita para uma entidade. Caso um evento que gera auditoria ocorra, um objeto deste tipo será criado, por exemplo, cada inserção gera um **Auditing**, assim como atualização e exclusão. Por exemplo, ao se salvar um objeto da classe City.java seria criado um registro da seguinte maneira:
+
+[imagem 2]
+ 
+### Atributos
+
+Atributo/Método | Tipo | Descrição
+----------------|------|----------
+entity | String	| Representa a entidade atual a ser auditada. Caso a anotação `@Table` esteja presente, o valor dela é usado, caso a anotação `@Entity` esteja com valor definido este é usado, caso contrário usa-se o nome simples da classe.
+eventDate | java.util.Date | Data da auditoria.
+identifier | Long | Identificador do objeto auditado.
+auditingType | AuditingType | Enum que representa o tipo de auditoria (insert, update ou delete)
+Ip | String | O ip da máquina que realizou o evento, é obtido através do método `FacesUtils.getIp()`
+getId() | Object | Retorna o id do registro atual de auditoria
+getMetadatas() | java.util.List	| Retorna uma lista de metadados da auditoria atual
+getUserName() | String | Método que retorna o usuário da auditoria, este método é usado no componente de auditoria.
+setMetadatas() | void | Seta uma lista de metadados da auditoria atual.
+
+### Configuração
+
+A implementação dessa classe deve ser declarada no arquivo **xpert-config.xml** (mais detalhes sobre este arquivo na seção [Configurando o xpert-config.xml](https://github.com/xpert-framework/xpert-framework/wiki/Arquivo-xpert-config.xml)) através da tag **auditing-impl**.
+
+### Exemplo de uma implementação
+
+O exemplo a seguir mostra o básico da classe, sendo adicionado apenas o objeto user, que seria simulado o usuário logado de uma aplicação, mais atributos também podem ser adicionados.
+
+```java 
+@Entity
+public class Auditing extends AbstractAuditing implements Serializable {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private Long id;
+    
+    @ManyToOne
+    private Person user;
+    
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "auditing")
+    private List<Metadata> metadatas;
+
+    @Override
+    public Long getId() {
+        return id;
+    }
+    public Person getUser() {
+        return user;
+    }
+    public void setId(Long id) {
+        this.id = id;
+    }
+    public void setUser(Person user) {
+        this.user = user;
+    }
+    @Override
+    public List getMetadatas() {
+        return metadatas;
+    }
+    @Override
+    public void setMetadatas(List metadatas) {
+        this.metadatas = metadatas;
+    }
+    @Override
+    public String getUserName() {
+        if(user != null){
+            return user.getName();
+        }
+        return "";
+    }
+}
+```
+
+## AbstractMetadata - Classe que representa os metadados
+
+### Introdução
+
+Quando um registro de auditoria é criado ele pode está vinculado a metadados, que são basicamente os valores dos campos naquele momento. Por exemplo a classe ao se salvar um objeto da Classe `City.java` será salvo os metadados da seguinte maneira:
+
+[imagem 3]
+ 
+### Atributos
+
+Atributo/Método | Tipo | Descrição
+----------------|------|----------
+field |	String | Representa o campo que foi auditado.
+oldValue | String | Representa o valor original do registro auditado, para inserção esse valor é vazio.
+newValue | String | Representa o valor novo do registro auditado.
+entity | String	| Nome da classe do tipo auditado quando este se refere a um objeto complexo.
+newIdentifier | Long | Novo Identificador da entidade do campo auditado quando este é um objeto complexo.
+oldIdentifier | Long | Identificador original da entidade do campo auditado quando este é um objeto complexo.
+getId()	| Object | Retorna o id do registro atual do metadado.
+getAuditing() | AbstractAuditing | Retorna o registro de auditoria para o metadado.
+getMaxSizeValues() | Integer | Retorna o tamanho máximo que deve ser inserido nos campos `oldValue` e `newValue`. Por padrão retorna null, ou seja, sem tamanho definido.
+
+Lembre-se ao deixa-lo sem tamanho definido é necessário mudar as colunas `oldValue` e `newValue` para um tipo sem limite de tamanho, como o "text" do PostgreSQL e o "clob" do Oracle.
+
+### Configuração
+
+A implementação dessa classe deve ser declarada no arquivo **xpert-config.xml** (mais detalhes sobre este arquivo na seção [Configurando o xpert-config.xml](https://github.com/xpert-framework/xpert-framework/wiki/Arquivo-xpert-config.xml)) através da tag **metadata-impl**.
+
+### Exemplo de uma implementação
+
+O exemplo a seguir mostra o básico da classe onde o atributo auditing é do tipo Auditing, mostrado na seção anterior.
+
+```java 
+@Entity
+public class Metadata extends AbstractMetadata{
+    
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private Long id;
+    
+    @ManyToOne
+    private Auditing auditing;
+
+    @Override
+    public Long getId() {
+       return id;
+    }
+
+    @Override
+    public AbstractAuditing getAuditing() {
+        return auditing;
+    }
+
+    @Override
+    public void setAuditing(AbstractAuditing auditing) {
+        this.auditing = (Auditing) auditing;
+    }
+}
+```
+
+## Listener para a auditar um objeto
+
+### Introdução
+
+Em uma aplicação real uma auditoria deve-se indicar o usuário que realizou a operação, o xpert-framework deixa de maneira genérica essa parte. Para isso é disponibilizado a classe AbstractAuditingListener, através dela o  projeto pode ter uma implementação própria e nela fazer sua lógica.
+
+### Configuração
+
+A implementação dessa classe deve ser declarada no arquivo **xpert-config.xml** (mais detalhes sobre este arquivo na seção [Configurando o xpert-config.xml](https://github.com/xpert-framework/xpert-framework/wiki/Arquivo-xpert-config.xml)) através da **tag auditing-listener**.
+
+### Exemplo de uma implementação
+
+O exemplo a seguir se baseia na implementação do tipo Auditing, mostrado na seção anterior. O método `SessionUtils.getUser()` é apenas um exemplo, nesse trecho deve ser feita a lógica para setar o usuário.
+
+```java
+public class AuditingListenerImpl implements AbstractAuditingListener {
+
+    @Override
+    public void onSave(AbstractAuditing abstractAuditing) {
+        Auditing auditing = (Auditing)abstractAuditing;
+        //example, set here the current user
+        auditing.setUser(SessionUtils.getUser());
+    }
+}
+```
+
+## Auditando uma entidade
+
+Para auditar uma entidade deve-se chamar a classe **Audit** (`com.xpert.audit`). Esta classe possui os métodos para auditar a inserção, atualização e exclusão da entidade.
+
+### Auditar um Insert
+
+Deve ser chamado após o método de salvar objeto.
+
+```java
+public void save(T object) {
+    getEntityManager().persist(object);
+    new Audit(getEntityManager()).insert(object);
+}
+```
+
+### Auditar um Update
+
+Deve ser chamado antes de o objeto ser persistido. O exemplo abaixo mostra como usar dentro de um método que utiliza o `merge()` do JPA, já verificando se é um objeto novo ou um a ser atualizado:
+
+```
+public T merge(T object) {
+    boolean persisted = object.getId() != null;
+    if (persisted == true) {
+        new Audit(getEntityManager()).update(object);
+    }
+    object = (T) getEntityManager().merge(object);
+    if (persisted == false) {
+        new Audit(getEntityManager()).insert(object);
+    }
+    return object;
+}
+```
+
+### Auditar um Delete
+
+Deve ser chamado antes de se deletar a entidade. O exemplo abaixo utiliza o método `remove()` do EntityManager:
+
+```java
+public void remove(Object object){  
+    new Audit(getEntityManager()).delete(object);
+    getEntityManager().remove(object);
+}
+```
+
+### BaseDAOImpl do xpert-framework e sua auditoria
+
+O DAO **BaseDAOImpl** (`com.xpert.persistence.dao`) do xpert-framework por padrão usa auditoria ao salvar ou deletar o objeto e o pode ser chamado a partir dos seguintes métodos:
+
+```java
+public void save(T object);
+public T merge(T object);
+public void saveOrUpdate(T object);
+public void update(T object);
+public void saveOrMerge(T object);
+public void delete(Object id) throws DeleteException;
+public void remove(Object object) throws DeleteException;
+```
+
+Para indicar se a entidade deve ou não ser auditada pode se chamar os métodos (o parâmetro audit indica se deve ser auditado):
+
+```java
+public void save(T object, boolean audit);
+public void saveOrUpdate(T object, boolean audit);
+public void saveOrMerge(T object, boolean audit);
+public void update(T object, boolean audit);
+public void delete(Object id, boolean audit) throws DeleteException;
+public void remove(Object object, boolean audit) throws DeleteException;
+public T merge(T object, boolean audit);
+```
+
+## Exibindo a auditoria de uma determinada entidade
+
+O xpert-framework disponibiliza o componente `audit` e `auditDelete` para que a auditoria seja visualizada na tela através de componentes JSF e Primefaces. 
+
+Para realizar a consulta da auditoria o xpert-framework precisa que seja definido o EntityManagerFactory e que seja devidamente configurado, isso pode ser visto na sessão Configurando o EntityManagerFactory.
+Ambos os componentes estão acessíveis através do seguinte namespace:
+Para exibir a auditoria de um determinado objeto:
+
+```xml
+<x:audit for="#{personMB.person}"/>  
+```
+
+Para exibir as exclusões de uma determinada classe de uma entidade:
+
+```java
+<x:auditDelete for="#{personMB.personClass}"/>  
+```
+
+O objeto personClass acima deve retornar um `java.lang.Class`.
+
+## Internacionalizar valores dos campos na Auditoria
+
+Por padrão ao ser auditado um objeto o seu metadata é igual ao nome do campo no java (pego via reflection). Assim a classe “Person.java” que possui o atributo “name” ao ser auditada criaria uma metadata com o campo nome.
+A regra para exibição desse valor internacionalizado segue o padrão de internacionalização o BeanValidator do xpert-framework. Para o exemplo citado, bastaria colocar no bundle o seguinte valor:
+person.name=Nome
+person.fullName=Nome Completo
+É necessário informar no arquivo xpert-config.xml a localização do bundle, conforme visto na sessão de configuração:
+<xpert-config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <resource-bundle>bundles.messages</resource-bundle>
+</xpert-config>
+
+
+20.8. Ignorar auditoria de uma classe ou de um atributo
+É possível ignorar auditoria para uma determinada classe ou atributo usando a anotação @NotAudited (com.xpert.audit), por padrão campos anotados com @Transient (javax.persistence) também não são auditados.
+Exemplo de como ignorar auditoria de uma classe:
+import com.xpert.audit.NotAudited;
+
+@NotAudited
+public class City {
+    
+}
+Exemplo de como ignorar um atributo específico (nesse caso o atributo code será ignorado na auditoria):
+import com.xpert.audit.NotAudited;
+
+public class City {
+    private Long id;
+    private String name;
+    @NotAudited
+    private String code;
+}
+20.9. Acessando alterações do objeto com o AuditContext
+Caso um objeto tenha sido alterado, é possível acessar essas alterações através da classe AuditContext.
+O AuditContext dura apenas a requisição (request-scope), após isso ele é descartado, já que a idéia é ter um acesso rápido nas últimas alterações. Sua instância pode ser acessada da seguinte maneira:
+AuditContext auditContext = AuditContext.getCurrentInstance();
+Para acessar a última auditoria:
+AbstractAuditing auditing = AuditContext.getCurrentInstance().getAuditing(object);
+Para acessar os metadados da última auditoria:
+List<Metadata> metadatas = AuditContext.getCurrentInstance().getMetadata(person);
+ 
+O exemplo abaixo mostra como acessar a lista de metadados após realizar um merge no objeto:
+@EJB
+private PersonDAO personDAO;
+ 
+public void save(Person person){
+        //salvando
+        personDAO.merge(person);
+ 
+        //acessando o audit context
+        AuditContext auditContext = AuditContext.getCurrentInstance();
+        if(auditContext != null ){
+            List<AbstractMetadata> metadatas = auditContext.getMetadata(person);
+            if(metadatas != null){
+                for(AbstractMetadata metadata : metadatas){
+                    System.out.println("Campo: "+metadata.getFieldName());
+                    System.out.println("Valor Antes: "+metadata.getOldValue());
+                    System.out.println("Valor Depois: "+metadata.getNewValue());
+                }
+            }
+        }
+}
+ 
