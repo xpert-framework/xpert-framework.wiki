@@ -28,7 +28,7 @@ Não. Essa geração deve ser feita através de ferramentas de engenharia revers
 
 ### No primefaces 5.x o dataTable está com um layout estranho, é por causa do xpert-framework?
 
-Não. Na versão **5.0** do primefaces o CSS da tabela foi mudado para “table-layout: fixed”, isso pode causar algumas quebras na tabela, principalmente se utilizar o bootstrap. A solução é sobrescrever essa propriedade via CSS. Exemplo:
+Não. Na versão **5.0** do primefaces o CSS da tabela foi mudado para `table-layout: fixed`, isso pode causar algumas quebras na tabela, principalmente se utilizar o bootstrap. A solução é sobrescrever essa propriedade via CSS. Exemplo:
 ```css
 .ui-datatable table{
 	table-layout: auto;
