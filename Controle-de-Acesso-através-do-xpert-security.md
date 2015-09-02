@@ -9,7 +9,7 @@ Os artefatos que estão presentes no **xpert-security** estão listados abaixo:
 ## Gerenciamento da Sessão a partir da classe SecuritySessionManager
 
 A classe `SecuritySessionManager` (`com.xpert.security`) possui alguns métodos que ajudam no controle de sessão de usuário e permissões. Abaixo a lista dos principais métodos:
- 
+
 Método | Retorno | Descrição
 -------|---------|---------
 clearRoles() | void | Limpa as permissões da sessão atual.
