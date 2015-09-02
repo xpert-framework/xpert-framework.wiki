@@ -121,3 +121,4 @@ Web Version:
  - [Internacionalizar valores dos campos na Auditoria](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#internacionalizar-valores-dos-campos-na-auditoria)
  - [Ignorar auditoria de uma classe ou de um atributo](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#ignorar-auditoria-de-uma-classe-ou-de-um-atributo)
  - [Acessando alterações do objeto com o AuditContext](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#acessando-altera%C3%A7%C3%B5es-do-objeto-com-o-auditcontext)
+- [Possíves problemas ao utilizar o xpert-framework](https://github.com/xpert-framework/xpert-framework/wiki/Poss%C3%ADves-problemas-ao-utilizar-o-xpert-framework)
