@@ -4,6 +4,7 @@
 - [Home](https://github.com/xpert-framework/xpert-framework/wiki)
 - [Downloads](https://github.com/xpert-framework/xpert-framework/wiki#downloads)
 - <a href="http://showcase.xpertsistemas.com.br/" target="_blank">Demo</a>
+- [FAQ](https://github.com/xpert-framework/xpert-framework/wiki/FAQ)
 
 
 **Documentação em Português**
