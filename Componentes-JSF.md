@@ -740,6 +740,7 @@ Lembrando que é possível ainda adicionar o um CSS inline, e indicar o `media=p
 ## RestorableFilter
 
 O componente **restorableFilter **indica que os filtros do `dataTable `que utilizam o `LazyDataModelImpl` serão mantidos na sessão. Assim caso seja realizado a filtragem da tabela (que deve ser um LazyDataModelImpl) esses filtros serão adicionados a sessão Http, e ao entrar na tela com o dataTable, esse já estará filtrado conforme os filtros informados previamente.
+
 Esse componente não guarda os dados que são apresentados na tabela, ele guarda apenas os filtros, assim quando o dataTable for chamado novamente, a consulta será novamente realizada.
 
 **Atributos**
