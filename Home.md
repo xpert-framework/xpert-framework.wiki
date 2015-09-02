@@ -50,7 +50,7 @@ Versão PDF:
 - [xpert-framework-1.3](https://github.com/xpert-framework/download/raw/master/docs/xpert_framework_1_3.pdf)
 
 Versão web:
-- [O que é o xpert-framework?](https://github.com/xpert-framework/xpert-framework/wiki/O-que-%C3%A9-o-xpert-framework%3F)
+- [O que é o xpert-framework?](https://github.com/xpert-framework/xpert-framework/wiki/O-que-%C3%A9-o-xpert-framework)
 - [Dependências](https://github.com/xpert-framework/xpert-framework/wiki/Depend%C3%AAncias)
 - [Configurando o arquivo **xpert-config.xml**](https://github.com/xpert-framework/xpert-framework/wiki/Arquivo-xpert-config.xml)
 - [Classes Utilitárias](https://github.com/xpert-framework/xpert-framework/wiki/Utilit%C3%A1rios)
