@@ -2,7 +2,6 @@
 
 
 - [Home](https://github.com/xpert-framework/xpert-framework/wiki)
-- [Getting Started](https://github.com/xpert-framework/xpert-framework/wiki/Getting-Started)
 - <a href="http://showcase.xpertsistemas.com.br/" target="_blank">Demo</a>
 
 
