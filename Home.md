@@ -124,7 +124,5 @@ Web Version:
 - [SequenceUpdater - Atualizando as sequences do banco de dados](https://github.com/xpert-framework/xpert-framework/wiki/SequenceUpdater---Atualizando-as-sequences-do-banco-de-dados)
  - [Introdução](https://github.com/xpert-framework/xpert-framework/wiki/SequenceUpdater---Atualizando-as-sequences-do-banco-de-dados#introdu%C3%A7%C3%A3o)
  - [Utilização do SequenceUpdater](https://github.com/xpert-framework/xpert-framework/wiki/SequenceUpdater---Atualizando-as-sequences-do-banco-de-dados#utiliza%C3%A7%C3%A3o-do-sequenceupdater)
-  - [OracleSequenceUpdater](https://github.com/xpert-framework/xpert-framework/wiki/SequenceUpdater---Atualizando-as-sequences-do-banco-de-dados#oraclesequenceupdater)
-  - [PostgreSQLSequenceUpdater](https://github.com/xpert-framework/xpert-framework/wiki/SequenceUpdater---Atualizando-as-sequences-do-banco-de-dados#postgresqlsequenceupdater)
  - [Adicionando o atualizador de sequence no projeto base (criado do archetype maven)](https://github.com/xpert-framework/xpert-framework/wiki/SequenceUpdater---Atualizando-as-sequences-do-banco-de-dados#adicionando-o-atualizador-de-sequence-no-projeto-base-criado-do-archetype-maven)
 - [Possíves problemas ao utilizar o xpert-framework](https://github.com/xpert-framework/xpert-framework/wiki/Poss%C3%ADves-problemas-ao-utilizar-o-xpert-framework)
