@@ -49,7 +49,7 @@ PDF Version:
 - [xpert-framework-1.4](https://github.com/xpert-framework/download/raw/master/docs/xpert_framework_1_4.pdf)
 - [xpert-framework-1.3](https://github.com/xpert-framework/download/raw/master/docs/xpert_framework_1_3.pdf)
 
-Web Version:
+[Web Version](https://github.com/xpert-framework/xpert-framework/wiki/Documentation):
 
 - [O que é o xpert-framework?](https://github.com/xpert-framework/xpert-framework/wiki/O-que-%C3%A9-o-xpert-framework)
 - [Dependências](https://github.com/xpert-framework/xpert-framework/wiki/Depend%C3%AAncias)
