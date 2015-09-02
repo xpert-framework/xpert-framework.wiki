@@ -106,7 +106,7 @@ Web Version:
  - [Entendendo o problema dos joins](https://github.com/xpert-framework/xpert-framework/wiki/Definindo-os-joins-com-o-JoinBuilder#entendendo-o-problema-dos-joins)
  - [Utilizando os joins no LazyDataModelImpl](https://github.com/xpert-framework/xpert-framework/wiki/Definindo-os-joins-com-o-JoinBuilder#utilizando-os-joins-no-lazydatamodelimpl)
  - [Utilizando o JoinBuilder no AbstractBaseBean](https://github.com/xpert-framework/xpert-framework/wiki/Definindo-os-joins-com-o-JoinBuilder#utilizando-o-joinbuilder-no-abstractbasebean)
- - [Unicidade dos campos com **UniqueField**](https://github.com/xpert-framework/xpert-framework/wiki/Unicidade-dos-campos-com-UniqueField)
+- [Unicidade dos campos com **UniqueField**](https://github.com/xpert-framework/xpert-framework/wiki/Unicidade-dos-campos-com-UniqueField)
 - [Criação de relatórios com o **FacesJasper**](https://github.com/xpert-framework/xpert-framework/wiki/Cria%C3%A7%C3%A3o-de-relat%C3%B3rios-com-o-FacesJasper)
 - [Artefatos padronizados para CRUDs](https://github.com/xpert-framework/xpert-framework/wiki/Artefatos-padronizados-para-CRUDs)
  - [Classe de negócio - AbstractBusinessObject](https://github.com/xpert-framework/xpert-framework/wiki/Artefatos-padronizados-para-CRUDs#classe-de-neg%C3%B3cio---abstractbusinessobject)
