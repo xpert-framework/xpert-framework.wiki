@@ -12,7 +12,7 @@ Até a presente versão, o framework ainda não está no maven central, assim ta
 
 ## Encontrei um bug no framework, como corrigir?
 
-Cadastre o bug no google codes através do link https://code.google.com/p/xpert-framework/issues/list, é interessante que seja explicado o que aconteceu, e se possível, com  trechos de código, assim facilita as correções.
+Cadastre o bug no google codes através do link https://github.com/xpert-framework/xpert-framework/issues, é interessante que seja explicado o que aconteceu, e se possível, com  trechos de código, assim facilita as correções.
 
 ## MySQL, SQL Sever, Oracle, PostgreSQL, qual é suportado pelo xpert-framework?
 
