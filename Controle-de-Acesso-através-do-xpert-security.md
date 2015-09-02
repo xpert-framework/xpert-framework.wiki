@@ -6,6 +6,15 @@ Dentro da suíte de componentes JSF também são disponibilizados componentes qu
 
 Os artefatos que estão presentes no **xpert-security** estão listados abaixo:
 
+Artefato | Descrição
+---------|----------
+AbstractUserSession | Guarda os dados da sessão do usuário. Pode ser um `@ManagedBean` de Sessão
+AbstractSecurityFilter | Filtro para controle de usuário logado e de permissão por página
+SecurityLoginBean | Bean que gerencia o login e logout no sistema
+securityArea | Componente JSF para fazer controle de acesso a nível de componentes na tela
+
+
+
 ## Gerenciamento da Sessão a partir da classe SecuritySessionManager
 
 A classe `SecuritySessionManager` (`com.xpert.security`) possui alguns métodos que ajudam no controle de sessão de usuário e permissões. Abaixo a lista dos principais métodos:
