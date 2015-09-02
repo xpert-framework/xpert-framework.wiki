@@ -1,3 +1,29 @@
+- [Introdução](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#introdu%C3%A7%C3%A3o)
+- [AbstractAuditng - Classe que representa uma auditoria](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#abstractauditng---classe-que-representa-uma-auditoria)
+ - [Introdução](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#introdu%C3%A7%C3%A3o-1)
+ - [Atributos](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#atributos)
+ - [Configuração](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#configura%C3%A7%C3%A3o)
+ - [Exemplo de uma implementação](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#exemplo-de-uma-implementa%C3%A7%C3%A3o)
+- [AbstractMetadata - Classe que representa os metadados](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#abstractmetadata---classe-que-representa-os-metadados)
+ - [Introdução](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#introdu%C3%A7%C3%A3o-2)
+ - [Atributos](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#atributos-1)
+ - [Configuração](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#configura%C3%A7%C3%A3o-1)
+ - [Exemplo de uma implementação](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#exemplo-de-uma-implementa%C3%A7%C3%A3o-1)
+- [Listener para a auditar um objeto](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#listener-para-a-auditar-um-objeto)
+ - [Introdução](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#introdu%C3%A7%C3%A3o-3)
+ - [Configuração](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#configura%C3%A7%C3%A3o-2)
+ - [Exemplo de uma implementação](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#exemplo-de-uma-implementa%C3%A7%C3%A3o-2)
+- [Auditando uma entidade](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#auditando-uma-entidade)
+ - [Auditar um Insert](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#auditar-um-insert)
+ - [Auditar um Update](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#auditar-um-update)
+ - [Auditar um Delete](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#auditar-um-delete)
+ - [BaseDAOImpl do xpert-framework e sua auditoria](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#basedaoimpl-do-xpert-framework-e-sua-auditoria)
+- [Exibindo a auditoria de uma determinada entidade](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#exibindo-a-auditoria-de-uma-determinada-entidade)
+- [Internacionalizar valores dos campos na Auditoria](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#internacionalizar-valores-dos-campos-na-auditoria)
+- [Ignorar auditoria de uma classe ou de um atributo](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#ignorar-auditoria-de-uma-classe-ou-de-um-atributo)
+- [Acessando alterações do objeto com o AuditContext](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#acessando-altera%C3%A7%C3%B5es-do-objeto-com-o-auditcontext)
+
+
 ## Introdução
 O objetivo desse módulo do framework é auditar as entidades na inserção, atualização e exclusão. As classes de auditoria seguem o seguinte modelo:
 
