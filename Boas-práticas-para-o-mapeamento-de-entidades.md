@@ -1,5 +1,20 @@
 Aqui serão listadas algumas dicas e boas práticas para o mapeamento de entidades JPA. Uma vez que o modelo esteja bem definido, se torna mais fácil criar regras de negócio com ele, além de facilitar a geração de CRUD com o xpert-maker.
 
+- [Ao mapear uma entidade implemente Serializable](https://github.com/xpert-framework/xpert-framework/wiki/Boas-pr%C3%A1ticas-para-o-mapeamento-de-entidades#ao-mapear-uma-entidade-implemente-serializable)
+- [Ao fazer o mapeamento dê preferência para o pacote javax.persistence](https://github.com/xpert-framework/xpert-framework/wiki/Boas-pr%C3%A1ticas-para-o-mapeamento-de-entidades#ao-fazer-o-mapeamento-d%C3%AA-prefer%C3%AAncia-para-o-pacote-javaxpersistence)
+- [Chave primária? Utilize o tipo Long!](https://github.com/xpert-framework/xpert-framework/wiki/Boas-pr%C3%A1ticas-para-o-mapeamento-de-entidades#chave-prim%C3%A1ria-utilize-o-tipo-long)
+- [Valor numérico com casas decimais? Utilize o tipo BigDecimal!](https://github.com/xpert-framework/xpert-framework/wiki/Boas-pr%C3%A1ticas-para-o-mapeamento-de-entidades#valor-num%C3%A9rico-com-casas-decimais-utilize-o-tipo-bigdecimal)
+- [Chave primária? Prefira não usar chave composta](https://github.com/xpert-framework/xpert-framework/wiki/Boas-pr%C3%A1ticas-para-o-mapeamento-de-entidades#chave-prim%C3%A1ria-prefira-n%C3%A3o-usar-chave-composta)
+- [Para validação de dados considere usar o BeanValidation](https://github.com/xpert-framework/xpert-framework/wiki/Boas-pr%C3%A1ticas-para-o-mapeamento-de-entidades#para-valida%C3%A7%C3%A3o-de-dados-considere-usar-o-beanvalidation)
+- [Cada Bean Validation em seu lugar](https://github.com/xpert-framework/xpert-framework/wiki/Boas-pr%C3%A1ticas-para-o-mapeamento-de-entidades#cada-bean-validation-em-seu-lugar)
+- [Use o @Size nas strings para delimitar o seu tamanho](https://github.com/xpert-framework/xpert-framework/wiki/Boas-pr%C3%A1ticas-para-o-mapeamento-de-entidades#use-o-size-nas-strings-para-delimitar-o-seu-tamanho)
+- [Para tipos Date utilize o @Temporal](https://github.com/xpert-framework/xpert-framework/wiki/Boas-pr%C3%A1ticas-para-o-mapeamento-de-entidades#para-tipos-date-utilize-o-temporal)
+- [Evite usar EAGER em mapeamentos @OneToMany ou @ManyToMany](https://github.com/xpert-framework/xpert-framework/wiki/Boas-pr%C3%A1ticas-para-o-mapeamento-de-entidades#evite-usar-eager-em-mapeamentos-onetomany-ou-manytomany)
+- [Para forçar uma String ser maiúscula ou minúscula, altere o setter](https://github.com/xpert-framework/xpert-framework/wiki/Boas-pr%C3%A1ticas-para-o-mapeamento-de-entidades#para-for%C3%A7ar-uma-string-ser-mai%C3%BAscula-ou-min%C3%BAscula-altere-o-setter)
+- [Sobrescreva o equals das entidades](https://github.com/xpert-framework/xpert-framework/wiki/Boas-pr%C3%A1ticas-para-o-mapeamento-de-entidades#sobrescreva-o-equals-das-entidades)
+- [Sobrescreva o toString das entidades](https://github.com/xpert-framework/xpert-framework/wiki/Boas-pr%C3%A1ticas-para-o-mapeamento-de-entidades#sobrescreva-o-tostring-das-entidades)
+- [Utilize @Max ou @Min para limitar valores numéricos](https://github.com/xpert-framework/xpert-framework/wiki/Boas-pr%C3%A1ticas-para-o-mapeamento-de-entidades#utilize-max-ou-min-para-limitar-valores-num%C3%A9ricos)
+
 ### Ao mapear uma entidade implemente Serializable
 
 É considerado uma boa prática implementar a classe `Serializable` para o mapeamento do JPA, as próprias IDEs já sugerem que você faça isso, veja como é simples:
