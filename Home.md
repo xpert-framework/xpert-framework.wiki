@@ -6,11 +6,11 @@ Xpert-Framework is a component suite for JSF 2, EJB and JPA/Hibernate, integrate
 
 Version | Release Date
 --------|-------------
-[xpert-framework 1.8.2](https://github.com/xpert-framework/download/raw/master/xpert-framework-1.8.2.jar) | 13/08/2015
-[xpert-framework 1.8.1](https://github.com/xpert-framework/download/raw/master/xpert-framework-1.8.1.jar) | 08/05/2015
-[xpert-framework 1.8](https://github.com/xpert-framework/download/raw/master/xpert-framework-1.8.jar) | 28/10/2014
-[xpert-framework 1.7.1](https://github.com/xpert-framework/download/raw/master/xpert-framework-1.7.1.jar) | 28/08/2014
-[xpert-framework 1.7](https://github.com/xpert-framework/download/raw/master/xpert-framework-1.7.jar) | 10/06/2014
+[xpert-framework-1.8.2](https://github.com/xpert-framework/download/raw/master/xpert-framework-1.8.2.jar) | 13/08/2015
+[xpert-framework-1.8.1](https://github.com/xpert-framework/download/raw/master/xpert-framework-1.8.1.jar) | 08/05/2015
+[xpert-framework-1.8](https://github.com/xpert-framework/download/raw/master/xpert-framework-1.8.jar) | 28/10/2014
+[xpert-framework-1.7.1](https://github.com/xpert-framework/download/raw/master/xpert-framework-1.7.1.jar) | 28/08/2014
+[xpert-framework-1.7](https://github.com/xpert-framework/download/raw/master/xpert-framework-1.7.jar) | 10/06/2014
 
 **Maven**
 
@@ -28,10 +28,10 @@ Add this dependency to your `pom.xml`.
 
 Archetype | Zip | Jar | Release Date
 ----------|-----|----|-----------|
-war-archetype-1.3 | [war-archetype-1.3.zip](https://github.com/xpert-framework/download/raw/master/archetypes/archetypes-1.3/xpert-framework-war-archetype-1.3.zip) | [war-archetype-1.3.jar](https://github.com/xpert-framework/download/raw/master/archetypes/archetypes-1.3/xpert-framework-war-archetype-1.3.jar) | 13/08/2015
-ear-archetype-1.3 | [ear-archetype-1.3.zip](https://github.com/xpert-framework/download/raw/master/archetypes/archetypes-1.3/xpert-framework-ear-archetype-1.3.zip) | [ear-archetype-1.3.jar](https://github.com/xpert-framework/download/raw/master/archetypes/archetypes-1.3/xpert-framework-ear-archetype-1.3.jar) | 13/08/2015
-war-archetype-1.2 | [war-archetype-1.2.zip](https://github.com/xpert-framework/download/raw/master/archetypes/archetypes-1.2/xpert-framework-war-archetype-1.2.zip) | [war-archetype-1.2.jar](https://github.com/xpert-framework/download/raw/master/archetypes/archetypes-1.2/xpert-framework-war-archetype-1.2.jar) | 08/05/2015
-ear-archetype-1.2 | [ear-archetype-1.2.zip](https://github.com/xpert-framework/download/raw/master/archetypes/archetypes-1.2/xpert-framework-ear-archetype-1.2.zip) | [ear-archetype-1.2.jar](https://github.com/xpert-framework/download/raw/master/archetypes/archetypes-1.2/xpert-framework-ear-archetype-1.2.jar) | 08/05/2015
+war-1.3 | [war-archetype-1.3.zip](https://github.com/xpert-framework/download/raw/master/archetypes/archetypes-1.3/xpert-framework-war-archetype-1.3.zip) | [war-archetype-1.3.jar](https://github.com/xpert-framework/download/raw/master/archetypes/archetypes-1.3/xpert-framework-war-archetype-1.3.jar) | 13/08/2015
+ear-1.3 | [ear-archetype-1.3.zip](https://github.com/xpert-framework/download/raw/master/archetypes/archetypes-1.3/xpert-framework-ear-archetype-1.3.zip) | [ear-archetype-1.3.jar](https://github.com/xpert-framework/download/raw/master/archetypes/archetypes-1.3/xpert-framework-ear-archetype-1.3.jar) | 13/08/2015
+war-1.2 | [war-archetype-1.2.zip](https://github.com/xpert-framework/download/raw/master/archetypes/archetypes-1.2/xpert-framework-war-archetype-1.2.zip) | [war-archetype-1.2.jar](https://github.com/xpert-framework/download/raw/master/archetypes/archetypes-1.2/xpert-framework-war-archetype-1.2.jar) | 08/05/2015
+ear-1.2 | [ear-archetype-1.2.zip](https://github.com/xpert-framework/download/raw/master/archetypes/archetypes-1.2/xpert-framework-ear-archetype-1.2.zip) | [ear-archetype-1.2.jar](https://github.com/xpert-framework/download/raw/master/archetypes/archetypes-1.2/xpert-framework-ear-archetype-1.2.jar) | 08/05/2015
 
 ## Demo
 
