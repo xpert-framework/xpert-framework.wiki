@@ -76,6 +76,10 @@ public class UserSessionMB extends AbstractUserSession implements Serializable {
 }
 ```
 
+Detalhando a classe:
+
+[[images/security-user-session.png]]
+
 ## Filtro para bloquear o acesso do usuário por página
 
 Para fazer esse controle por página o xpert-framework disponibiliza o filtro `AbstractSecurityFilter` (pacote `com.xpert.security.filter`), essa classe é um facilitador para o controle de acesso a nível de páginas e de usuário logado na aplicação.
@@ -110,6 +114,10 @@ public class AdminFilter extends AbstractSecurityFilter {
     }
 }
 ```
+
+Detalhando a classe:
+
+[[images/security-filter.png]]
 
 Esse filtro é uma implementação de `javax.servlet.Filter`, então configurações de onde deve agir o filtro são dadas através de sua especificação.
 
@@ -177,6 +185,10 @@ public class LoginMB extends SecurityLoginBean {
     }   
 }
 ```
+
+Detalhando a classe:
+
+[[images/security-login.png]]
 
 Apesar de longa essa classe mostrada como exemplo exibe tudo que pode ser configurável no login do usuário, como por exemplo definir se o login deve ser UpperCase, ou ainda se deve ser validado quando  não se encontra permissões para esse usuário.
 
