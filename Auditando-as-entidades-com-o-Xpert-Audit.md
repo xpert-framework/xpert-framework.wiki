@@ -380,7 +380,7 @@ public void save(Person person){
 
 As tabelas de auditoria tem uma tendência a crescer muito, pois são 2 tabelas que concentram todas as entidades, assim em alguns casos existe a necessidade de se manter as tabelas em um banco de dados separado (em um `persistence-unit` diferente por exemplo).
 
-Por padrão o ele irá pegar do `entityManager` definido no [xpert-config.xml](https://github.com/xpert-framework/xpert-framework/wiki/Arquivo-xpert-config.xml#configurando-o-entitymanagerfactory), e para mudar é necessário adicionar a tag `audit-entity-manager-factory`, como mostrado abaixo:
+Por padrão o ele irá pegar do `entityManager` definido no [xpert-config.xml](https://github.com/xpert-framework/xpert-framework/wiki/Arquivo-xpert-config.xml#configurando-o-entitymanagerfactory), e para mudar é necessário adicionar a tag `audit-entity-manager-factory` (a partir do _xpert-framework-1.8.3_), como mostrado abaixo:
 
 ```xml
 <audit-entity-manager-factory>br.com.xpert.projeto.application.AuditEntityManagerFactoryImpl</audit-entity-manager-factory>
@@ -403,7 +403,7 @@ Abaixo o **xpert-config.xml** completo:
 
 ### Criando os artefatos necessários para o novo audit-entity-manager-factory
 
-A classe `AuditEntityManagerFactoryImpl` é muito parecida com a EntityManagerFactoryImpl mostrada [aqui]((https://github.com/xpert-framework/xpert-framework/wiki/Arquivo-xpert-config.xml#configurando-o-entitymanagerfactory)), abaixo um exemplo de implmentação:
+A classe `AuditEntityManagerFactoryImpl` é muito parecida com a EntityManagerFactoryImpl mostrada [aqui]((https://github.com/xpert-framework/xpert-framework/wiki/Arquivo-xpert-config.xml#configurando-o-entitymanagerfactory)), abaixo um exemplo de implementação:
 
 ```java
 import com.xpert.EntityManagerFactory;
@@ -541,6 +541,18 @@ Lembrando que lidar com mais de um banco é necessário que o dataSource seja do
 </resources>
 ```
 
+**Observação:** ao usar a combinação XADataSource com o banco de dados postgres, o seguinte erro aconteceu:  
+
+```
+org.postgresql.util.PSQLException: ERRO: transação preparada com identificador "3213211_BQAAAGrtvA5Kb25ueVdpbGxlci1QQyxzZXJ2ZXIsUDEwMA==_Sm9ubnlXaWxsZXItUEMsc2VydmVyLFAxMDAsAA==" não existe
+```  
+
+Para solucionar esse foi necessário mudar dentro do arquivo **postgresql.conf** a propriedade **max_prepared_transactions**, como mostrado abaixo:
+
+```
+#zero disables the feature
+max_prepared_transactions=20
+```
 
 
 
