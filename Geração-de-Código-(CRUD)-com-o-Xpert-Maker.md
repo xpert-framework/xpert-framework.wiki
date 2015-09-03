@@ -63,7 +63,7 @@ public class PessoaExemplo implements Serializable {
 
 **Exemplo de form para cadastro gerado**
 
-Note a presença da classe form-group, circundando o label e o input.
+Note a presença da classe `form-group`, circundando o label e o input.
 
 ```xml
 <div class="container-fluid">
@@ -89,7 +89,7 @@ Note a presença da classe form-group, circundando o label e o input.
 
 **Exemplo de form para detalhamento gerado**
 
-Nesse caso é usada a classe control-label para os labels e a classe utilitário do xpert-framework uix-content-detail para os valores.
+Nesse caso é usada a classe `control-label` para os labels e a classe utilitário do xpert-framework `uix-content-detail` para os valores.
 
 
 ```xml
