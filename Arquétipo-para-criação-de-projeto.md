@@ -228,7 +228,6 @@ Isso conclui a criação de um novo EAR a partir do arquétipo maven.
 
 Observações importantes:
 
-- Caso aconteça algum problema ao executar o projeto gerado, verfique a seção [Possíves problemas ao utilizar o xpert framework](https://github.com/xpert-framework/xpert-framework/wiki/Poss%C3%ADves-problemas-ao-utilizar-o-xpert-framework)
 - O tutorial mostrado pode ser utilizado tanto para o **war** ou **ear**
 - O arquétipo pode possuir referência a uma versão antiga de alguma lib, como por exemplo, do próprio **xpert-framework**, para resolver o problema a abra o arquivo `pom.xml` do projeto main e muda para a versão desejada.
 
@@ -259,7 +258,7 @@ Banco de Dados | Download
 
 **6.**	Caso você deseje mudar os dados que serão gerados por padrão na aplicação deve-se alterar na classe `GeracaoDadosSistema.java`
 
-**7.**	Para possíveis problemas do projeto gerado acesse a seção de possíveis problemas
+**7.**	Para possíveis problemas do projeto gerado acesse a seção de [possíveis problemas](https://github.com/xpert-framework/xpert-framework/wiki/Poss%C3%ADves-problemas-ao-utilizar-o-xpert-framework)
 
 ## Estrutura de um projeto gerado a partir do arquétipo maven
 
