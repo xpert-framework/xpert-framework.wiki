@@ -165,6 +165,8 @@ https://github.com/xpert-framework/xpert-framework/wiki#downloads
 [[images/archetype-criar-3.png]]
  
 **8.** O projeto gerado possui a seguinte estrutura:
+
+[[images/archetype-criar-4.png]]
  
 **9.** Faça o build do seu projeto (no Netbeans o “limpar e construir”)
 
@@ -175,7 +177,8 @@ https://github.com/xpert-framework/xpert-framework/wiki#downloads
 https://github.com/xpert-framework/xpert-framework/wiki#downloads
 
 **12.**	Para instalar manualmente o artefato, expanda o módulo “main” -> dependências:
- 
+
+[[images/archetype-criar-5.png]] 
 
 **13.**	Clique com o direito em cima da dependência xpert-framework, e clique em “Instalar artefato manualmente”:
  
