@@ -102,7 +102,7 @@ public class ErroSistema implements Serializable {
 }
 ```
 
-Esse tipo foi colocado no arquivos de constantes, então para muda-lo, basta mudar no arquivo `Constantes.java` pacote ${seupacote}.constante (no EAR fica no módulo main). 
+Esse tipo foi colocado no arquivos de constantes, então para muda-lo, basta mudar no arquivo `Constantes.java` pacote `${seupacote}.constante` (no EAR fica no módulo main). 
 
 Assim na classe `ErroSistema.java`, por exemplo, é usado a constante:
 
