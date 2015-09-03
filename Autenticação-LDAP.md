@@ -92,7 +92,7 @@ public User authenticateUserPassword(User user, String password) {
 }
 ```
 
-3 – Inserir o campo autenticacaoLdap no formulário para cadastrar o usuário, para isso insera no formCreateUsuario.xhtml (esse arquivo fica em `{páginas web}/view/controleAcesso/usuario`) o seguinte conteúdo:
+3 – Inserir o campo autenticacaoLdap no formulário para cadastrar o usuário, para isso insera no `formCreateUsuario.xhtml` (esse arquivo fica em `{páginas web}/view/controleAcesso/usuario`) o seguinte conteúdo:
 
 ```xml
 <div class="row">
