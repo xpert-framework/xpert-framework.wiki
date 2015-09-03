@@ -140,7 +140,7 @@ Observação: aparentemente existe algum comportamento no glassfish 4, que ele n
 
 Para a criação de um projeto, o **xpert-framework** disponibiliza um arquétipo do maven para facilitar o passos iniciais do projeto. O passo a passo abaixo utiliza a IDE _Netbeans_, mas pode ser usada como base para outras IDEs.
 
-**1.** Caso já possua o archetype instalado na sua máquina pule para o passo 4, senão, baixe o projeto xpert-framework-ear-archetype no link:
+**1.** Caso já possua o archetype instalado na sua máquina pule para o passo **4**, senão, baixe o projeto **xpert-framework-ear-archetype.zip** ou o **xpert-framework-war-archetype.zip** no link:
 
 https://github.com/xpert-framework/xpert-framework/wiki#downloads
 
