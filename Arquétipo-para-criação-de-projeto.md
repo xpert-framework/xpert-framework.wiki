@@ -1,3 +1,18 @@
+- [Introdução](https://github.com/xpert-framework/xpert-framework/wiki/Arqu%C3%A9tipo-para-cria%C3%A7%C3%A3o-de-projeto#introdu%C3%A7%C3%A3o)
+- [Arquétipos disponíveis do xpert-framework](https://github.com/xpert-framework/xpert-framework/wiki/Arqu%C3%A9tipo-para-cria%C3%A7%C3%A3o-de-projeto#arqu%C3%A9tipos-dispon%C3%ADveis-do-xpert-framework)
+- [Características de um projeto gerado pelo arquétipo](https://github.com/xpert-framework/xpert-framework/wiki/Arqu%C3%A9tipo-para-cria%C3%A7%C3%A3o-de-projeto#caracter%C3%ADsticas-de-um-projeto-gerado-pelo-arqu%C3%A9tipo)
+- [Configuração de banco de dados](https://github.com/xpert-framework/xpert-framework/wiki/Arqu%C3%A9tipo-para-cria%C3%A7%C3%A3o-de-projeto#configura%C3%A7%C3%A3o-de-banco-de-dados)
+ - [Mapemanto das entidades](https://github.com/xpert-framework/xpert-framework/wiki/Arqu%C3%A9tipo-para-cria%C3%A7%C3%A3o-de-projeto#mapemanto-das-entidades)
+ - [Tipo texto no banco de dados](https://github.com/xpert-framework/xpert-framework/wiki/Arqu%C3%A9tipo-para-cria%C3%A7%C3%A3o-de-projeto#tipo-texto-no-banco-de-dados)
+ - [Geração do Data Source no glassfish](https://github.com/xpert-framework/xpert-framework/wiki/Arqu%C3%A9tipo-para-cria%C3%A7%C3%A3o-de-projeto#gera%C3%A7%C3%A3o-do-data-source-no-glassfish)
+- [Criando um projeto a partir do arquétipo maven](https://github.com/xpert-framework/xpert-framework/wiki/Arqu%C3%A9tipo-para-cria%C3%A7%C3%A3o-de-projeto#criando-um-projeto-a-partir-do-arqu%C3%A9tipo-maven)
+ - [Como criar um projeto a partir do arquétipo](https://github.com/xpert-framework/xpert-framework/wiki/Arqu%C3%A9tipo-para-cria%C3%A7%C3%A3o-de-projeto#como-criar-um-projeto-a-partir-do-arqu%C3%A9tipo)
+ - [Executando a aplicação](https://github.com/xpert-framework/xpert-framework/wiki/Arqu%C3%A9tipo-para-cria%C3%A7%C3%A3o-de-projeto#executando-a-aplica%C3%A7%C3%A3o)
+- [Estrutura de um projeto gerado a partir do arquétipo maven](https://github.com/xpert-framework/xpert-framework/wiki/Arqu%C3%A9tipo-para-cria%C3%A7%C3%A3o-de-projeto#estrutura-de-um-projeto-gerado-a-partir-do-arqu%C3%A9tipo-maven)
+ - [Main](https://github.com/xpert-framework/xpert-framework/wiki/Arqu%C3%A9tipo-para-cria%C3%A7%C3%A3o-de-projeto#main)
+ - [EJB](https://github.com/xpert-framework/xpert-framework/wiki/Arqu%C3%A9tipo-para-cria%C3%A7%C3%A3o-de-projeto#ejb)
+ - [WAR](https://github.com/xpert-framework/xpert-framework/wiki/Arqu%C3%A9tipo-para-cria%C3%A7%C3%A3o-de-projeto#war)
+
 ## Introdução
 A idéia do arquétipo (archetype) é facilitar a criação de novos projetos que utilizem o xpert-framework.  Através deles é possível gerar sem muito trabalho um novo projeto que já possua controle de acesso, auditoria de dados um layout base utilizando o framework bootstrap.
 
