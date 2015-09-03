@@ -121,6 +121,7 @@ Web Version:
  - [Internacionalizar valores dos campos na Auditoria](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#internacionalizar-valores-dos-campos-na-auditoria)
  - [Ignorar auditoria de uma classe ou de um atributo](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#ignorar-auditoria-de-uma-classe-ou-de-um-atributo)
  - [Acessando alterações do objeto com o AuditContext](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#acessando-altera%C3%A7%C3%B5es-do-objeto-com-o-auditcontext)
+ - [Criando o audit em um banco de dados diferente](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit#criando-o-audit-em-um-banco-de-dados-diferente)
 - [SequenceUpdater - Atualizando as sequences do banco de dados](https://github.com/xpert-framework/xpert-framework/wiki/SequenceUpdater---Atualizando-as-sequences-do-banco-de-dados)
  - [Introdução](https://github.com/xpert-framework/xpert-framework/wiki/SequenceUpdater---Atualizando-as-sequences-do-banco-de-dados#introdu%C3%A7%C3%A3o)
  - [Utilização do SequenceUpdater](https://github.com/xpert-framework/xpert-framework/wiki/SequenceUpdater---Atualizando-as-sequences-do-banco-de-dados#utiliza%C3%A7%C3%A3o-do-sequenceupdater)
