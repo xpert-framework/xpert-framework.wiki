@@ -30,7 +30,7 @@
 ## Introdução
 O objetivo desse módulo do framework é auditar as entidades na inserção, atualização e exclusão. As classes de auditoria seguem o seguinte modelo:
 
-[imagem 1]
+[[images/audit-diagrama-classe.png]]
 
 ## AbstractAuditng - Classe que representa uma auditoria
 
