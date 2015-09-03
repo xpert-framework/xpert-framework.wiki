@@ -88,6 +88,8 @@ CNPJ:
 <h2 id="data-table-actions">DataTableActions</h2>
 
 O **DataTableActions** é um componente para ações genéricas do dataTable.
+
+[[images/componentes-datatableactions.png]]
   
 Esse componente adiona as seguintes funcionalidades para uma tabela:
 * Atualizar 
@@ -119,6 +121,8 @@ widgetVar | | String | Indica o widgetVar da tabela que as ações serão aplica
 <h2 id="datatable-exporter">DataTableExporter</h2>
 
 O **DataTableExporter** é um component para exportação de dados do dataTable.
+
+[[images/componentes-datatableexporter.png]]
  
 Ele utiliza o componente `p:dataExporter` (primefaces) e o componente `pe:exporter` (primefaces-extensions).
 Por conta de usar o primafaces-extensions, este se torna uma dependência obrigatória, caso queira utilizar esse componente.
@@ -203,6 +207,7 @@ public class PersonMB extends AbstractBaseBean<Person> implements Serializable {
 Quando o dataTable possui o componente `x:dataFilter`, ao exportar o primefaces/primefaces-extensions vai reconhecer um componente UIpanel na tabela, esse componente será escrito, ou ainda será desprezado e escrito vazio. Com isso o cabeçalho da coluna pode apresentar um valor não esperado.
 
 Para solucionar esse problema um pequeno “hack” que pode ser feito, é colocar a coluna que possui o dataFilter, como `exportable="false"`  e criar uma nova coluna com `style="display: none"`, assim essa coluna não será exibida na tela, mas sairá na exportação, como no exemplo mostrado abaixo:
+
 ```xml
 <p:column exportable="false">
 	<f:facet name="header" >
@@ -227,6 +232,7 @@ Para adicionar uma logomarca no arquivo PDF gerado na exportação, basta ter um
 `{páginas web}/images/logo.png`
  
 <h2 id="download">Download</h2>
+
 Componente para bloquear a tela e adicionar eventos quando a requisição for o download de algum arquivo. Ele pode ser utilizado com `commandButton`, `commandLink `do JSF ou Primefaces. Sendo para o primefaces assim como o componente confirmation o commandLink apresenta um comportamento diferente.
 Para gerar o download deve ser chamado o método `FacesUtils.download()`.
 
