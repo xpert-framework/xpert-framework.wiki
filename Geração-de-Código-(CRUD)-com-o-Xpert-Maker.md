@@ -272,6 +272,7 @@ Chamada do componente:
 
 Os atributos do componente maker são:
 Atributo | Descrição
+---------|----------
 managedBean | Nome padrão dos pacotes dos ManagedBeans gerados.
 businessObject | Nome padrão dos pacotes dos BusinessObjects (BOs) gerados.
 dao | Nome padrão dos pacotes dos DAOs (interface) gerados.
@@ -307,72 +308,61 @@ Clicando em **Make Selected** ou em **Make All** será exibido o resultado da ge
 
 ### Artefatos criados para cada Entidade
  
+**Classes Java**
+
 [[images/maker-tutorial-12.png]]
 
-Classe	Descrição
-Managed Bean	Managed Bean do JSF seguindo a especificação, as classes geradas recebem a anotação @ManagedBean (@Named para o CDI) e o escopo @ViewScoped. O padrão da classe pode ser visto na sessão Estrutura de um ManagedBean.
+Classe | Descrição
+--------|----------
+Managed Bean | Managed Bean do JSF seguindo a especificação, as classes geradas recebem a anotação `@ManagedBean` (`@Named` para o CDI) e o escopo `@ViewScoped`. O padrão da classe pode ser visto na sessão Estrutura de um ManagedBean.
+Business Object | Classe de regra de negócio. Esta classe é um session bean da especificação do EJB, recebe a anotação `@Stateless`. O padrão da classe pode ser vista em Estrutura de um Business Object.
+DAO | Interface que segue o padrão  Data Access Object.
+DAO Impl | Implementação do DAO.
 
-Business Object	Classe de regra de negócio. Esta classe é um session bean da especificação do EJB, recebe a anotação @Stateless. O padrão da classe pode ser vista em Estrutura de um Business Object.
+**XHTML**
 
-DAO	Interface que segue o padrão  Data Access Object.
-DAO Impl	Implementação do DAO.
-
+[[images/maker-tutorial-13.png]]
  
+XHTML |	Descrição
+------|-----------
+list | Página de listagem da entidade, nela é possível: detalhar, excluir, auditar exclusões e detalhar. Esta página recebe o include da view **detail** e do **menu**.
+detail | Detalhamento da entidade, nele é possível ainda auditar da entidade.
+create | Página de criação da entidade. 
+Esta página recebe include do **formCreate** e do **menu**.
+formCreate | Form para criação da entidade. Esta página é separada do create pois assim fica mais dinâmica e pode ser utilizada em forma da includes em outras páginas.
+menu | Possui os links de acesso às páginas de **create** e **list**
 
+### Artefatos únicos
 
-
-
-
-
-
-XHTML	Descrição
-list	Página de listagem da entidade, nela é possível: detalhar, excluir, auditar exclusões e detalhar. Esta página recebe o include da view detail e do menu.
-detail	Detalhamento da entidade, nele é possível ainda auditar da entidade.
-create	Página de criação da entidade. 
-Esta página recebe include do formCreate e do menu.
-formCreate	Form para criação da entidade. Esta página é separada do create pois assim fica mais dinâmica e pode ser utilizada em forma da includes em outras páginas.
-menu	Possui os links de acesso às páginas de create e list
-
-19.5.2. Artefatos únicos
 Esses são artefatos onde geralmente só se existe um por projeto. Eles só são gerados a partir do componente JSF não sendo possível a geração através do componente Swing.
 
-Artefato	Descrição
-messages	Arquivo de internacionalização.
-mainTemplate.xhtml	Template genérico para o projeto.
-menu.xhtml	Possui os links de acessos aos CRUDs gerados.
+[[images/maker-tutorial-14.png]]
 
-19.5.3. Padrão da view para listagem de Registros - list{entidade}.xhtml
-A view de listagem consiste em um dataTable (LazyDataModel paginado no banco), sendo que para cada registro se tem a opção de detalhar, editar e excluir. Essa tabela ainda a opção de listar as exclusões (que foram capturadas a partir do xpert-audit).
-As colunas são geradas dinamicamente a partir dos atributos da entidade, ou seja, para cada atributo existe uma coluna (com exceção os tipos de listas (List, Collection, etc...)).
+Artefato | Descrição
+---------|----------
+messages | Arquivo de internacionalização.
+mainTemplate.xhtml | Template genérico para o projeto.
+menu.xhtml | Possui os links de acessos aos CRUDs gerados.
 
+### Padrão da view para listagem de Registros - list{entidade}.xhtml
 
+A view de listagem consiste em um **dataTable** (`LazyDataModel` paginado no banco), sendo que para cada registro se tem a opção de detalhar, editar e excluir. Essa tabela ainda a opção de listar as exclusões (que foram capturadas a partir do **xpert-audit**).
 
+As colunas são geradas dinamicamente a partir dos atributos da entidade, ou seja, para cada atributo existe uma coluna (com exceção os tipos de listas (`List`, `Collection`, etc...)).
 
- 
+[[images/maker-tutorial-15.png]]
 
+### Padrão da view para detalhamento do registro - detail
 
-
-
- 
-19.5.4. Padrão da view para detalhamento do registro – detail{entidade}.xhtml
 A view de detalhamento é usada na forma de include (sendo exibida dentro de um dialog) para a listagem. Basicamente ele lista os atributos da classe em forma de texto. O detalhamento ainda gera o componente “Auditing” para detalhe da auditoria da entidade.
  
+[[images/maker-tutorial-16.png]]
 
+### Padrão da view para criação e edição do registro - create
 
-
-
-
-
-19.5.5. Padrão da view para criação e edição do registro – create{entidade}.xhtml
-O XHTML gerado para a criação de views consiste basicamente em includes do menu e do formCreate. Os campos em si estão concentrados no xhtml formCreate{entidade}.xhtml. Essa separação possibilita futuras reutilizações na forma de include para o form.
+O XHTML gerado para a criação de views consiste basicamente em includes do menu e do **formCreate**. Os campos em si estão concentrados no xhtml `formCreate{entidade}.xhtml`. Essa separação possibilita futuras reutilizações na forma de include para o form.
  
-
-
-
-
-
-
-  
+[[images/maker-tutorial-17.png]]
 
 ## Atributos mapeados e seus respectivos componentes na View
 
