@@ -370,4 +370,135 @@ public void save(Person person){
         }
 }
 ```
+
+## Criando o audit em um banco de dados diferente
+
+As tabelas de auditoria tem uma tendência a crescer muito, pois são 2 tabelas que concentram todas as entidades, assim em alguns casos existe a necessidade de se manter as tabelas em um banco de dados separado (em um `persistence-unit` diferente por exemplo).
+
+Por padrão o ele irá pegar do `entityManager` definido no [xpert-config.xml](https://github.com/xpert-framework/xpert-framework/wiki/Arquivo-xpert-config.xml#configurando-o-entitymanagerfactory), e para mudar é necessário adicionar a tag `audit-entity-manager-factory`, como mostrado abaixo:
+
+```xml
+<audit-entity-manager-factory>br.com.xpert.projeto.application.AuditEntityManagerFactoryImpl</audit-entity-manager-factory>
+```
+
+Abaixo o **xpert-config.xml** completo:
+
+```xml
+<xpert-config>
+    <auditing>
+        <auditing-impl>br.com.xpert.projeto.modelo.audit.Auditing</auditing-impl>
+        <metadata-impl>br.com.xpert.projeto.modelo.audit.Metadata</metadata-impl>
+        <auditing-listener>br.com.xpert.projeto.application.AuditingListenerImpl</auditing-listener>
+    </auditing>
+    <entity-manager-factory>br.com.xpert.projeto.application.EntityManagerFactoryImpl</entity-manager-factory>
+    <audit-entity-manager-factory>br.com.xpert.projeto.application.AuditEntityManagerFactoryImpl</audit-entity-manager-factory>
+    <resource-bundle>bundles.messages</resource-bundle>
+</xpert-config>
+```
+
+**Criando os artefatos necessários para o novo audit-entity-manager-factory**
+
+A classe `AuditEntityManagerFactoryImpl` é muito parecida com a EntityManagerFactoryImpl mostrada [aqui]((https://github.com/xpert-framework/xpert-framework/wiki/Arquivo-xpert-config.xml#configurando-o-entitymanagerfactory)), abaixo um exemplo de implmentação:
+
+```java
+import com.xpert.EntityManagerFactory;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.naming.InitialContext;
+import javax.naming.NamingException;
+import javax.persistence.EntityManager;
+
+public class AuditEntityManagerFactoryImpl implements EntityManagerFactory {
+
+    private static final Logger logger = Logger.getLogger(AuditEntityManagerFactoryImpl.class.getName());
+    /**
+     * essa referencia deve estar declarada no web.xml
+     */
+    private static final String ENTITY_MANAGER_REF_NAME = "java:comp/env/persistence/auditEntityManager";
+
+    @Override
+    public EntityManager getEntityManager() {
+        InitialContext ctx;
+        try {
+            ctx = new InitialContext();
+            EntityManager entityManager = (EntityManager) ctx.lookup(ENTITY_MANAGER_REF_NAME);
+            return entityManager;
+        } catch (NamingException ex) {
+            logger.log(Level.SEVERE, null, ex);
+        } catch (Exception ex) {
+            logger.log(Level.SEVERE, null, ex);
+        }
+        return null;
+    }
+}
+```
+
+Criando a nova unidade de persistência no arquivo **persistence.xml**:
+
+```xml
+<persistence-unit name="auditPU" transaction-type="JTA">
+        <provider>org.hibernate.ejb.HibernatePersistence</provider>
+        <jta-data-source>jdbc/auditDS</jta-data-source>
+        <class>br.com.xpert.projeto.modelo.audit.Auditing</class>
+        <class>br.com.xpert.projeto.modelo.audit.Metadata</class>        
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>        
+        <properties>
+            <!--
+            <property name="hibernate.hbm2ddl.auto" value="none"/>
+            -->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.transaction.jta.platform" value="org.hibernate.service.jta.platform.internal.SunOneJtaPlatform" />
+        </properties>
+</persistence-unit>
+```
+
+Criando a referência no **web.xml**:
+
+```xml
+<persistence-context-ref>
+   <persistence-context-ref-name>persistence/auditEntityManager</persistence-context-ref-name>
+   <persistence-unit-name>auditPU</persistence-unit-name>
+</persistence-context-ref>
+```
+
+No caso do projeto do _archetype_ é importante destacar que a classe `Auditing.java` possui um `@ManyToOne` de `Usuario.java`, porém usuário estará em outro banco de dados, assim essa referência será substituída pelo nome do usuário (String).
+
+Na classe `Auditing.java` o atributo "usuario" deve ficar assim (também mudar os getters e setters):
+
+```java
+private String usuario;
+```
+
+E o método `getUserName()` deve ficar assim:
+
+```java
+@Override
+public String getUserName() {
+    return usuario;
+}
+```
+
+Com a mudança do atributo usuario no projeto do archetype ainda é necessário mudar o `AuditingListenerImpl`, o método `onSave()` deve ficar assim:
+
+```java
+@Override
+public void onSave(AbstractAuditing abstractAuditing) {
+	Auditing auditing = (Auditing) abstractAuditing;
+	if (FacesContext.getCurrentInstance() != null) {
+		SessaoUsuarioMB sessaoUsuarioMB = FacesUtils.getBeanByEl("#{sessaoUsuarioMB}");
+		if (sessaoUsuarioMB != null) {
+			Usuario usuario = sessaoUsuarioMB.getUser();
+			if (usuario != null) {
+				auditing.setUsuario(usuario.getNome());
+			}
+		}
+	}
+}
+```
+
+
+
+
+
  
