@@ -315,8 +315,8 @@ Clicando em **Make Selected** ou em **Make All** será exibido o resultado da ge
 
 Classe | Descrição
 --------|----------
-Managed Bean | Managed Bean do JSF seguindo a especificação, as classes geradas recebem a anotação `@ManagedBean` (`@Named` para o CDI) e o escopo `@ViewScoped`. O padrão da classe pode ser visto na sessão Estrutura de um ManagedBean.
-Business Object | Classe de regra de negócio. Esta classe é um session bean da especificação do EJB, recebe a anotação `@Stateless`. O padrão da classe pode ser vista em Estrutura de um Business Object.
+Managed Bean | Managed Bean do JSF seguindo a especificação, as classes geradas recebem a anotação `@ManagedBean` (`@Named` para o CDI) e o escopo `@ViewScoped`. O padrão da classe pode ser visto na sessão [Estrutura de um ManagedBean](https://github.com/xpert-framework/xpert-framework/wiki/Artefatos-padronizados-para-CRUDs#managedbean-controller---abstractmanagedbean).
+Business Object | Classe de regra de negócio. Esta classe é um session bean da especificação do EJB, recebe a anotação `@Stateless`. O padrão da classe pode ser vista em [Estrutura de um Business Object](https://github.com/xpert-framework/xpert-framework/wiki/Artefatos-padronizados-para-CRUDs#classe-de-neg%C3%B3cio---abstractbusinessobject).
 DAO | Interface que segue o padrão  Data Access Object.
 DAO Impl | Implementação do DAO.
 
@@ -328,8 +328,7 @@ XHTML |	Descrição
 ------|-----------
 list | Página de listagem da entidade, nela é possível: detalhar, excluir, auditar exclusões e detalhar. Esta página recebe o include da view **detail** e do **menu**.
 detail | Detalhamento da entidade, nele é possível ainda auditar da entidade.
-create | Página de criação da entidade. 
-Esta página recebe include do **formCreate** e do **menu**.
+create | Página de criação da entidade. Esta página recebe include do **formCreate** e do **menu**.
 formCreate | Form para criação da entidade. Esta página é separada do create pois assim fica mais dinâmica e pode ser utilizada em forma da includes em outras páginas.
 menu | Possui os links de acesso às páginas de **create** e **list**
 
@@ -345,9 +344,9 @@ messages | Arquivo de internacionalização.
 mainTemplate.xhtml | Template genérico para o projeto.
 menu.xhtml | Possui os links de acessos aos CRUDs gerados.
 
-### Padrão da view para listagem de Registros - list{entidade}.xhtml
+### Padrão da view para listagem de Registros - list
 
-A view de listagem consiste em um **dataTable** (`LazyDataModel` paginado no banco), sendo que para cada registro se tem a opção de detalhar, editar e excluir. Essa tabela ainda a opção de listar as exclusões (que foram capturadas a partir do **xpert-audit**).
+A view de listagem consiste em um **dataTable** (`LazyDataModel` paginado no banco), sendo que para cada registro se tem a opção de **detalhar**, **editar** e **excluir**. Essa tabela ainda a opção de listar as exclusões (que foram capturadas a partir do **xpert-audit**).
 
 As colunas são geradas dinamicamente a partir dos atributos da entidade, ou seja, para cada atributo existe uma coluna (com exceção os tipos de listas (`List`, `Collection`, etc...)).
 
@@ -388,15 +387,15 @@ Tipo de Atributo | Componente Renderizado | Tipo de Componente
 
 Observações:
 
-* Para relacionamentos que estejam LAZY, o xpert-maker insere o componente x:initializer.
-* Para pegar o objeto por completo os componentes h:selectOneMenu e h:selectManyCheckbox exigem um conversor, para esses casos o xpert-maker insere o conversor genérico entityConverter.
-* Para campos campos boolean na exibição na listagem e no detalhamento é inserido o conversor yesNoConverter para exibição de Sim (true) e Não (false) na view.
+* Para relacionamentos que estejam `LAZY`, o xpert-maker insere o componente `x:initializer`.
+* Para pegar o objeto por completo os componentes `h:selectOneMenu` e `h:selectManyCheckbox` exigem um conversor, para esses casos o xpert-maker insere o conversor genérico **entityConverter**.
+* Para campos campos boolean na exibição na listagem e no detalhamento é inserido o conversor **yesNoConverter** para exibição de Sim (true) e Não (false) na view.
 
-## Removendo o campo “id” da URL ao editar o Objeto
+## Removendo o campo id da URL ao editar o Objeto
 
 Por padrão o CRUD gerado pelo xpert-framework, insere o id na URL para carregar o objeto, esse id é enviado da tela de listagem para a tela de cadastro. Em determinados casos, é necessário esconder esse campo, ou ainda não permitir que seja digitado o id na URL.
 
-O botão padrão para edição é o p:button, que gera uma requisição GET, ele é gerado como mostrado abaixo:
+O botão padrão para edição é o `p:button`, que gera uma requisição GET, ele é gerado como mostrado abaixo:
 
 ```xml
 <p:button icon="ui-icon-pencil" outcome="createPessoaExemplo" title="#{xmsg['edit']}">
