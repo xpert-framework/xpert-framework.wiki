@@ -197,25 +197,17 @@ Observações importantes:
 
 Antes de executar a aplicação faça algumas verificações para evitar problemas futuros.
 
-**1.** Vai usar um banco diferente de PostgreSQL? Ele suporta sequence? Verifique a seção Configuração de banco de dados
+**1.** Vai usar um banco diferente de PostgreSQL? Ele suporta sequence? Verifique a seção [Configuração de banco de dados]
+
 **2.** Certifique-se de ter o driver JDBC do seu banco no diretório do servidor que você vai utilizar. No glassfish por exemplo, fica no diretório `{SEU_DIRETORIO_GLASSFISH}/glassfish/lib`. 
 Segue alguns links para facilitar a encontrar o driver:
 
-**PostgreSQL**
-
-http://jdbc.postgresql.org/
-
-**MySQL**
-
-http://www.mysql.com/products/connector/
-
-**Oracle**
-
-http://www.oracle.com/technetwork/database/features/jdbc/index-091264.html
-
-**SQL server**
-
-http://msdn.microsoft.com/pt-br/sqlserver/aa937724.aspx
+Banco de Dados | Download
+---------------|---------
+**PostgreSQL** | http://jdbc.postgresql.org/
+**MySQL** | http://www.mysql.com/products/connector/
+**Oracle** | http://www.oracle.com/technetwork/database/features/jdbc/index-091264.html
+**SQL server** | http://msdn.microsoft.com/pt-br/sqlserver/aa937724.aspx
 
 **3.** Verifique se está criado o banco de dados no seu SGBD, conforme especificado na sua configuração do Data Source. Caso esteja usando  a combinação PostgreSQL e Glassfish, o nome do banco está no **glassfish-resources.xml**,  como mostrado na seção Geração do Data Source no glassfish, por padrão o nome do banco será o nome do projeto.
 
