@@ -53,6 +53,10 @@ public class PaisBO extends AbstractBusinessObject<Pais> {
 
 }
 ```
+
+Detalhando a classe:
+
+[[images/crud-bo.png]]
  
 ### Principais métodos da classe
 
@@ -172,6 +176,10 @@ public class PaisMB extends AbstractBaseBean<Pais> {
     }
 }
 ```
+
+Detalhando a classe:
+
+[[images/crud-mb.png]]
  
 ### Principais métodos da classe
 
