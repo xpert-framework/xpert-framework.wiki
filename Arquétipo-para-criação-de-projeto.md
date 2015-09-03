@@ -176,12 +176,13 @@ https://github.com/xpert-framework/xpert-framework/wiki#downloads
 
 https://github.com/xpert-framework/xpert-framework/wiki#downloads
 
-**12.**	Para instalar manualmente o artefato, expanda o módulo “main” -> dependências:
+**12.**	Para instalar manualmente o artefato, expanda o módulo "main" -> dependências (no caso do arquétipo war, basta expandir suas dependências):
 
 [[images/archetype-criar-5.png]] 
 
-**13.**	Clique com o direito em cima da dependência xpert-framework, e clique em “Instalar artefato manualmente”:
+**13.**	Clique com o direito em cima da dependência **xpert-framework**, e clique em "Instalar artefato manualmente":
  
+[[images/archetype-criar-6.png]] 
 
 **14.**	Caso outra dependência não seja encontrada, repita o processo para a mesma.
 
@@ -190,7 +191,7 @@ Isso conclui a criação de um novo EAR a partir do arquétipo maven.
 Observações importantes:
 
 - O tutorial mostrado pode ser utilizado tanto para o **war** ou **ear**
-- O arquétipo pode possuir referência a uma versão antiga de alguma lib, como por exemplo, do próprio **xpert-framework**, para resolver o problema a abra o arquivo pom.xml do projeto main e muda para a versão desejada.
+- O arquétipo pode possuir referência a uma versão antiga de alguma lib, como por exemplo, do próprio **xpert-framework**, para resolver o problema a abra o arquivo `pom.xml` do projeto main e muda para a versão desejada.
 
 ### Executando a aplicação
 
@@ -225,7 +226,9 @@ Senha: 1
 **7.**	Para possíveis problemas do projeto gerado acesse a seção de possíveis problemas
 
 ## Estrutura de um projeto gerado a partir do arquétipo maven
+
 O projeto EAR gerado se divide em 4 módulos:
+
 * EAR
 * main (este projeto possui configurações comuns a todos os módulos, como o persistence.xml, validation.xml, arquivos de i18n e as classes modelo)
 * EJB (BOs e DAOs)
