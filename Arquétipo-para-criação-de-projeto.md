@@ -201,7 +201,7 @@ https://github.com/xpert-framework/xpert-framework/wiki#downloads
 
 **14.**	Caso outra dependência não seja encontrada, repita o processo para a mesma.
 
-**15** Caso utilize algum servidor **Java EE 7** (como o wildfly 8 ou superior ou o glassfish 4) é necessário alterar no `pom.xml` o **hibernate** para uma versão compatível, para isso abra o `pom.xml` (no arquétipo EAR ele deve está dentro do módulo **main**) e altere como mostrado abaixo :
+**15.** Caso utilize algum servidor **Java EE 7** (como o wildfly 8 ou superior ou o glassfish 4) é necessário alterar no `pom.xml` o **hibernate** para uma versão compatível, para isso abra o `pom.xml` (no arquétipo EAR ele deve está dentro do módulo **main**) e altere como mostrado abaixo :
 
 **hibernate-core**
 
@@ -227,6 +227,7 @@ Isso conclui a criação de um novo EAR a partir do arquétipo maven.
 
 Observações importantes:
 
+- Caso aconteça algum problema ao executar o projeto gerado, verfique a seção [Possíves problemas ao utilizar o xpert framework](https://github.com/xpert-framework/xpert-framework/wiki/Poss%C3%ADves-problemas-ao-utilizar-o-xpert-framework)
 - O tutorial mostrado pode ser utilizado tanto para o **war** ou **ear**
 - O arquétipo pode possuir referência a uma versão antiga de alguma lib, como por exemplo, do próprio **xpert-framework**, para resolver o problema a abra o arquivo `pom.xml` do projeto main e muda para a versão desejada.
 
