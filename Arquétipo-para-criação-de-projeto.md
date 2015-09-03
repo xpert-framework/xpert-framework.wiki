@@ -75,7 +75,7 @@ public class Usuario implements Serializable, User {
 
 Deve utilizar outra maneira para geração de id, por exemplo, o tipo `IDENTITY`:
 
-```java 
+```java
 @Entity
 public class Usuario implements Serializable, User {
 
