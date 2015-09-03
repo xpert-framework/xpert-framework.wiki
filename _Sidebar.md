@@ -31,7 +31,7 @@
 - [Auditando as entidades com o Xpert-Audit](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit)
 - [SequenceUpdater - Atualizando as sequences do banco de dados](https://github.com/xpert-framework/xpert-framework/wiki/SequenceUpdater---Atualizando-as-sequences-do-banco-de-dados)
 - [Controle de Acesso através do xpert security](https://github.com/xpert-framework/xpert-framework/wiki/Controle-de-Acesso-atrav%C3%A9s-do-xpert-security)
-- [Autenticação LDAP/ActiveDirectory](https://github.com/xpert-framework/xpert-framework/wiki/Autentica%C3%A7%C3%A3o-LDAP)
+- [Autenticação **LDAP/ActiveDirectory**](https://github.com/xpert-framework/xpert-framework/wiki/Autentica%C3%A7%C3%A3o-LDAP)
 - [Boas práticas para o mapeamento de entidades](https://github.com/xpert-framework/xpert-framework/wiki/Boas-pr%C3%A1ticas-para-o-mapeamento-de-entidades)
 - [Possíves problemas ao utilizar o xpert-framework](https://github.com/xpert-framework/xpert-framework/wiki/Poss%C3%ADves-problemas-ao-utilizar-o-xpert-framework)
 
