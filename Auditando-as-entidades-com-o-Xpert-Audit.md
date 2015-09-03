@@ -403,7 +403,7 @@ Abaixo o **xpert-config.xml** completo:
 
 ### Criando os artefatos necessários para o novo audit-entity-manager-factory
 
-A classe `AuditEntityManagerFactoryImpl` é muito parecida com a EntityManagerFactoryImpl mostrada [aqui](https://github.com/xpert-framework/xpert-framework/wiki/Arquivo-xpert-config.xml#configurando-o-entitymanagerfactory), abaixo um exemplo de implementação:
+A classe `AuditEntityManagerFactoryImpl` é muito parecida com a `EntityManagerFactoryImpl` mostrada [aqui](https://github.com/xpert-framework/xpert-framework/wiki/Arquivo-xpert-config.xml#configurando-o-entitymanagerfactory), abaixo um exemplo de implementação:
 
 ```java
 import com.xpert.EntityManagerFactory;
