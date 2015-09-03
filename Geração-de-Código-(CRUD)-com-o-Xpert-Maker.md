@@ -271,6 +271,7 @@ Chamada do componente:
 
 
 Os atributos do componente maker são:
+
 Atributo | Descrição
 ---------|----------
 managedBean | Nome padrão dos pacotes dos ManagedBeans gerados.
