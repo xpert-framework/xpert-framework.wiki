@@ -7,7 +7,7 @@
 - [FAQ](https://github.com/xpert-framework/xpert-framework/wiki/FAQ)
 
 
-**Documentação em Português**
+**Documentation**
 
 - [O que é o xpert-framework?](https://github.com/xpert-framework/xpert-framework/wiki/O-que-%C3%A9-o-xpert-framework)
 - [Dependências](https://github.com/xpert-framework/xpert-framework/wiki/Depend%C3%AAncias)
