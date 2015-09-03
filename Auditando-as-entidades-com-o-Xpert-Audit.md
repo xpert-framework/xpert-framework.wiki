@@ -38,7 +38,7 @@ O objetivo desse módulo do framework é auditar as entidades na inserção, atu
 
 Esta classe representa uma auditoria feita para uma entidade. Caso um evento que gera auditoria ocorra, um objeto deste tipo será criado, por exemplo, cada inserção gera um **Auditing**, assim como atualização e exclusão. Por exemplo, ao se salvar um objeto da classe City.java seria criado um registro da seguinte maneira:
 
-[imagem 2]
+[[images/audit-insert.png]]
  
 ### Atributos
 
@@ -113,7 +113,7 @@ public class Auditing extends AbstractAuditing implements Serializable {
 
 Quando um registro de auditoria é criado ele pode está vinculado a metadados, que são basicamente os valores dos campos naquele momento. Por exemplo a classe ao se salvar um objeto da Classe `City.java` será salvo os metadados da seguinte maneira:
 
-[imagem 3]
+[[images/audit-metadata.png]]
  
 ### Atributos
 
