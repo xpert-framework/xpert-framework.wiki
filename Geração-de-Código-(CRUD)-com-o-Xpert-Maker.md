@@ -156,7 +156,7 @@ public class Maker extends MakerSwingFrame {
 
    @Override
    public PrimeFacesVersion getPrimeFacesVersion() {
-	return PrimeFacesVersion.VERSION_4;
+	return PrimeFacesVersion.VERSION_5;
     }
    
    @Override
@@ -187,7 +187,7 @@ Após a classe `Maker.java` mostrada acima ser executada o resultado é o seguin
 [[images/maker-tutorial-1.png]]
  
 O campo "Package name" é utilizado para listar as classe do pacote informado, por padrão ele vem preenchido com o valor informado no método `getDefaultPackage()`.
- 
+
 Para buscar as classes clique no botão **"Search Classes"**, o resultado será o seguinte:
 
 [[images/maker-tutorial-2.png]]
@@ -195,7 +195,7 @@ Para buscar as classes clique no botão **"Search Classes"**, o resultado será 
 Selecione as classes que você deseja gerar, para selecionar todos clique em **"Select All"** e para remover a seleção clique em **"Select None"**.
 
 Vá para a próxima aba **"Project Configuration"**.
- 
+
 Nessa aba deve-se informar os caminhos das classes, páginas e algumas configurações, como mostrado abaixo:
  
 [[images/maker-tutorial-3.png]]
@@ -216,9 +216,9 @@ Nome do campo | Valor Padrão | Descrição
 --------------|--------------|----------
 Primefaces | Definida ao extender o `MakerSwingFrame` | Define a versão do primefaces do projeto 
 Bootstrap |  | Define a versão do bootstrap a ser utilizada 
-Date pattern | dd/MM/yyyy | Padrão de data para ser utilizado no “p:calendar” (gerado para os tipos date). 
-Time pattern | HH:mm|Padrão de data para ser utilizado no “p:calendar” (gerado para os tipos time). 
-Mask Calendar | true | Indica se a o calendar vai utilizar máscara. Versões anteriores a 5.x do primefaces não inserem máscara no p:calendar
+Date pattern | dd/MM/yyyy | Padrão de data para ser utilizado no `p:calendar` (gerado para os tipos date). 
+Time pattern | HH:mm|Padrão de data para ser utilizado no `p:calendar` (gerado para os tipos time). 
+Mask Calendar | true | Indica se a o calendar vai utilizar máscara. Versões anteriores a 5.x do primefaces não inserem máscara no `p:calendar`
 Use CDI beans | false | Indica se no lugar de `@ManagedBean`, deve-se utilizar o `@Named` do CDI. O `@ViewScope` padrão do CDI só existe a partir do JSF 2.2
 Generate securityArea | true | Indica se o CRUD gerado possui o `x:securityArea` para colocar o controle de acesso.
 
@@ -234,15 +234,15 @@ Caso você utilize uma classe para geração de permissão, pode copiar o que fo
 
 No projeto do arquétipo (caso esteja utilizando o arquétipo): 
 
-1. O i18n deve ser copiado para o `bundles/messages_pt_BR.properties` (módulo main no projeto EAR):
+**1.** O i18n deve ser copiado para o `bundles/messages_pt_BR.properties` (módulo main no projeto EAR):
 
 [[images/maker-tutorial-6.png]]
  
-2. Os métodos do Class Bean devem ser copaiados para a classe `ClassMB.java` (módulo main), é importante verificar se o método já existe na classe assim evita erro de compilação na classe:
+**2.** Os métodos do Class Bean devem ser copaiados para a classe `ClassMB.java` (módulo main), é importante verificar se o método já existe na classe assim evita erro de compilação na classe:
 
 [[images/maker-tutorial-7.png]]
  
-3. A parte de controle de acesso deve ser copiada para a classe GeracaoPermissao.java (módulo EJB no projeto EAR):
+**3.** A parte de controle de acesso deve ser copiada para a classe GeracaoPermissao.java (módulo EJB no projeto EAR):
  
 [[images/maker-tutorial-8.png]]
 
