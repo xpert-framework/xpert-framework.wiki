@@ -197,7 +197,7 @@ Observações importantes:
 
 Antes de executar a aplicação faça algumas verificações para evitar problemas futuros.
 
-**1.** Vai usar um banco diferente de PostgreSQL? Ele suporta sequence? Verifique a seção [Configuração de banco de dados]
+**1.** Vai usar um banco diferente de PostgreSQL? Ele suporta sequence? Verifique a seção [Configuração de banco de dados](https://github.com/xpert-framework/xpert-framework/wiki/Arqu%C3%A9tipo-para-cria%C3%A7%C3%A3o-de-projeto#configura%C3%A7%C3%A3o-de-banco-de-dados)
 
 **2.** Certifique-se de ter o driver JDBC do seu banco no diretório do servidor que você vai utilizar. No glassfish por exemplo, fica no diretório `{SEU_DIRETORIO_GLASSFISH}/glassfish/lib`. 
 Segue alguns links para facilitar a encontrar o driver:
