@@ -116,9 +116,12 @@ Nesse caso é usada a classe control-label para os labels e a classe utilitário
 ## Utilização Básica via componente Swing
 
 A partir da versão 1.3 do xpert-framework foi criado uma aplicação swing para geração de código, a vantagem é que o código é gerado diretamente no projeto do desenvolvedor.
-19.3.1. Estrutura da classe para geração via componente Swing
-Primeiramente deve ser criada uma classe geradora no projeto que possui as classes modelo. Essa classe deve ser filha de MakerSwingFrame (pacote com.xpert.maker) sendo que ela é uma classe abstrata onde alguns métodos devem ser sobrescritos.
+
+### Estrutura da classe para geração via componente Swing
+
+Primeiramente deve ser criada uma classe geradora no projeto que possui as classes modelo. Essa classe deve ser filha de **MakerSwingFrame** (pacote `com.xpert.maker`) sendo que ela é uma classe abstrata onde alguns métodos devem ser sobrescritos.
  
+```java
 public class Maker extends MakerSwingFrame {
     
     @Override
@@ -161,62 +164,99 @@ public class Maker extends MakerSwingFrame {
 	return BootstrapVersion. VERSION_3;
     }
 
+    @Override
+    public Class getClassManagedBean() {
+        return ClassMB.class;
+    }
+
+    @Override
+    public String getResourceBundle() {
+        return "/src/main/resources/bundles/messages_pt_BR.properties";
+    }
+
     public static void main(String args[]) {
         run(new Maker());
     }
 }
+```
 
+### Passo a passo da geração de classes via componente Swing
 
+Após a classe `Maker.java` mostrada acima ser executada o resultado é o seguinte:
 
- 
-19.3.2. Passo a passo da geração de classes via componente Swing
-Após a classe Maker.java mostrada acima ser executada o resultado é o seguinte:
+[[images/maker-tutorial-1.png]]
  
-O campo “Package name” é utilizado para listar as classe do pacote informado, por padrão ele vem preenchido com o valor informado no método getDefaultPackage().
+O campo "Package name" é utilizado para listar as classe do pacote informado, por padrão ele vem preenchido com o valor informado no método `getDefaultPackage()`.
  
-Para buscar as classes clique no botão “Search Classes”, o resultado será o seguinte:
- 
+Para buscar as classes clique no botão **"Search Classes"**, o resultado será o seguinte:
 
-Selecione as classes que você deseja gerar, para selecionar todos clique em “Select All” e para remover a seleção clique em “Select None”.
-Vá para a próxima aba “Project Configuration”.
+[[images/maker-tutorial-2.png]]
+ 
+Selecione as classes que você deseja gerar, para selecionar todos clique em **"Select All"** e para remover a seleção clique em **"Select None"**.
+
+Vá para a próxima aba **"Project Configuration"**.
  
 Nessa aba deve-se informar os caminhos das classes, páginas e algumas configurações, como mostrado abaixo:
  
-Note que o painel “Others” dessa aba já vem preenchido com os métodos que foram sobrescritos na classe, como o caminho dos XHTML, a versão do PrimeFaces e outros.
-Nessa aba você deve informar o caminho das suas classes, por exemplo informar onde vai ficar o Managed Bean, DAO, DAOImpl, BO e onde suas views serão geradas (campo “Location”).
-Ainda nessa aba também informe o padrão de pacotes para suas classes (campo “Package”).
+[[images/maker-tutorial-3.png]]
+
+Note que o painel **"Others"** dessa aba já vem preenchido com os métodos que foram sobrescritos na classe, como o caminho dos XHTML, a versão do PrimeFaces e outros.
+
+Nessa aba você deve informar o caminho das suas classes, por exemplo informar onde vai ficar o Managed Bean, DAO, DAOImpl, BO e onde suas views serão geradas (campo **"Location"**).
+
+Ainda nessa aba também informe o padrão de pacotes para suas classes (campo **"Package"**).
+
 Abaixo como esta aba ficaria preenchida: 
+
+[[images/maker-tutorial-4.png]]
  
 Ainda nesta aba os seguintes parâmetros podem ser configurados:
-Nome do campo	Valor Padrão	Descrição
-Primefaces	Definida ao extender o MakerSwingFrame	Define a versão do primefaces do projeto 
-Bootstrap	null	Define a versão do bootstrap a ser utilizada 
-Date pattern	dd/MM/yyyy	Padrão de data para ser utilizado no “p:calendar” (gerado para os tipos date). 
-Time pattern	HH:mm	Padrão de data para ser utilizado no “p:calendar” (gerado para os tipos time). 
-Mask Calendar	true	Indica se a o calendar vai utilizar máscara. Versões anteriores a 5.x do primefaces não inserem máscara no p:calendar
-Use CDI beans	false	Indica se no lugar de @ManagedBean, deve-se utilizar o @Named do CDI. O @ViewScope padrão do CDI só existe a partir do JSF 2.2
-Generate securityArea	true	Indica se o CRUD gerado possui o x:securityArea para colocar o controle de acesso.
 
-O passo seguinte é gerar as classes, vá para a aba “Create Classes”.
+Nome do campo | Valor Padrão | Descrição
+--------------|--------------|----------
+Primefaces | Definida ao extender o `MakerSwingFrame` | Define a versão do primefaces do projeto 
+Bootstrap |  | Define a versão do bootstrap a ser utilizada 
+Date pattern | dd/MM/yyyy | Padrão de data para ser utilizado no “p:calendar” (gerado para os tipos date). 
+Time pattern | HH:mm|Padrão de data para ser utilizado no “p:calendar” (gerado para os tipos time). 
+Mask Calendar | true | Indica se a o calendar vai utilizar máscara. Versões anteriores a 5.x do primefaces não inserem máscara no p:calendar
+Use CDI beans | false | Indica se no lugar de `@ManagedBean`, deve-se utilizar o `@Named` do CDI. O `@ViewScope` padrão do CDI só existe a partir do JSF 2.2
+Generate securityArea | true | Indica se o CRUD gerado possui o `x:securityArea` para colocar o controle de acesso.
+
+O passo seguinte é gerar as classes, vá para a aba **"Create Classes"**.
+
 Nessa aba você pode realizar a geração das classes, e acompanhar o log de geração, como mostrado abaixo:
  
+[[images/maker-tutorial-5.png]]
 
-Clique em “Create Classes” e as classes serão escritas no seu projeto. O log de geração pode ser acompanhado no campo “Log”. As mensagens de internacionalização podem ser pegas no campo “I18N Resource Bundle” e o Managed Bean com as classes pode ser pego na em “Class Bean”.
+Clique em **"Create Classes"** e as classes serão escritas no seu projeto. O log de geração pode ser acompanhado no campo "Log". As mensagens de internacionalização podem ser pegas no campo **"I18N Resource Bundle"** e o Managed Bean com as classes pode ser pego na em **"Class Bean"**.
+
 Caso você utilize uma classe para geração de permissão, pode copiar o que foi gerado na parte de controle de acesso. Esse código é gerado baseado no projeto base do xpert-framework.
+
 No projeto do arquétipo (caso esteja utilizando o arquétipo): 
-1.	O i18n deve ser copiado para o bundles/messages_pt_BR.properties (módulo main):
+
+1. O i18n deve ser copiado para o `bundles/messages_pt_BR.properties` (módulo main no projeto EAR):
+
+[[images/maker-tutorial-6.png]]
  
-2.	Os métodos do Class Bean devem ser copaiados para a classe ClassMB.java (módulo main), é importante verificar se o método já existe na classe assim evita erro de compilação na classe:
+2. Os métodos do Class Bean devem ser copaiados para a classe `ClassMB.java` (módulo main), é importante verificar se o método já existe na classe assim evita erro de compilação na classe:
+
+[[images/maker-tutorial-7.png]]
  
-3.	A parte de controle de acesso deve ser copiada para a classe GeracaoPermissao.java (módulo EJB):
+3. A parte de controle de acesso deve ser copiada para a classe GeracaoPermissao.java (módulo EJB no projeto EAR):
  
-Abaixo o resultado de uma geração com sucesso:
- 
-19.4. Utilização Básica via componente JSF
+[[images/maker-tutorial-8.png]]
+
+## Utilização Básica via componente JSF
+
 A geração de código é feita baseada em uma entidade já existente.
-Para utilizar o componente xpert-maker é necessário criar um EntityManagerFactory e defini-lo no arquivo xpert-config.xml para que o framework encontre o entity manager da aplicação.
-O componente de geração de código chama-se maker possui a seguinte estrutura:
+
+Para utilizar o componente xpert-maker é necessário criar um **EntityManagerFactory** e defini-lo no arquivo **xpert-config.xml** para que o framework encontre o entity manager da aplicação.
+
+O componente de geração de código chama-se **maker** possui a seguinte estrutura:
+
 Chamada do componente:
+
+```xml
 <x:maker managedBean="com.xpert.showcase.mb.crud"   
                 businessObject="com.xpert.showcase.bo"   
                 dao="com.xpert.showcase.dao"   
@@ -226,52 +266,49 @@ Chamada do componente:
                 template="/template/mainTemplate.xhtml"
                 viewPath="/view"   
                 author="Author"   />  
-
+```
  
 
 
 Os atributos do componente maker são:
-Atributo
-Descrição
-managedBean	Nome padrão dos pacotes dos ManagedBeans gerados.
-businessObject	Nome padrão dos pacotes dos BusinessObjects (BOs) gerados.
-dao	Nome padrão dos pacotes dos DAOs (interface) gerados.
-daoImpl	Nome padrão dos pacotes da implementação dos DAOs gerados.
-baseDAO	Nome completo da classe padrão a ser utilizada como implementação do BaseDAO do xpert-framework.
-resourceBundle	Nome do Resource Bundle a ser usado para acessar o arquivo de internacionalização.
-template	Caminho do template a ser utilizadaos nos XHTML gerados.
-viewPath	Caminho padrão das páginas geradas
-author	Autoria da geração de código
-managedBeanSuffix	Sufixo a ser utilizado no Managed Bean. Padrão é “MB”, exemplo: PessoaMB
-businessObjectSuffix	Sufixo a ser utilizado no Business Object. Padrão é “BO”, exemplo: PessoaBO
-useCDIBeans	Indica se no lugar de @ManagedBean, deve-se utilizar o @Named do CDI. O @ViewScope padrão do CDI só existe a partir do JSF 2.2
-datePattern	Padrão de data para ser utilizado no “p:calendar” (gerado para os tipos date). 
-timePattern	Padrão de data para ser utilizado no “p:calendar” (gerado para os tipos time). 
-maskCalendar	Indica se a o calendar vai utilizar máscara. Versões anteriores a 5.x do primefaces não inserem máscara no p:calendar
-timePattern	Indica se no lugar de @ManagedBean, deve-se utilizar o @Named do CDI. O @ViewScope padrão do CDI só existe a partir do JSF 2.2
-generatesSecurityArea	Indica se o CRUD gerado possui o x:securityArea para colocar o controle de acesso.
+Atributo | Descrição
+managedBean | Nome padrão dos pacotes dos ManagedBeans gerados.
+businessObject | Nome padrão dos pacotes dos BusinessObjects (BOs) gerados.
+dao | Nome padrão dos pacotes dos DAOs (interface) gerados.
+daoImpl | Nome padrão dos pacotes da implementação dos DAOs gerados.
+baseDAO	| Nome completo da classe padrão a ser utilizada como implementação do BaseDAO do xpert-framework.
+resourceBundle | Nome do Resource Bundle a ser usado para acessar o arquivo de internacionalização.
+template | Caminho do template a ser utilizadaos nos XHTML gerados.
+viewPath | Caminho padrão das páginas geradas
+author | Autoria da geração de código
+managedBeanSuffix | Sufixo a ser utilizado no Managed Bean. Padrão é "MB", exemplo: `PessoaMB`
+businessObjectSuffix | Sufixo a ser utilizado no Business Object. Padrão é “BO”, exemplo: PessoaBO
+useCDIBeans | Indica se no lugar de `@ManagedBean`, deve-se utilizar o `@Named` do CDI. O `@ViewScope` padrão do CDI só existe a partir do JSF 2.2
+datePattern | Padrão de data para ser utilizado no “p:calendar” (gerado para os tipos date). 
+timePattern | Padrão de data para ser utilizado no “p:calendar” (gerado para os tipos time). 
+maskCalendar | Indica se a o calendar vai utilizar máscara. Versões anteriores a 5.x do primefaces não inserem máscara no `p:calendar`
+timePattern | Indica se no lugar de @ManagedBean, deve-se utilizar o @Named do CDI. O @ViewScope padrão do CDI só existe a partir do JSF 2.2
+generatesSecurityArea | Indica se o CRUD gerado possui o `x:securityArea` para colocar o controle de acesso.
 
 Após inserido na tela o maker é renderizado da seguinte maneira:
-A primeira aba (Configuration) é usada para configurações do projeto:
+A primeira aba (**Configuration**) é usada para configurações do projeto:
  
-
+[[images/maker-tutorial-9.png]]
  
 Com a configuração do projeto realizada, basta ir para a segunda aba (Create Classes): 
 
+[[images/maker-tutorial-10.png]]
 
-
-
-
-
-
-
-Clicando em Make Selected ou em Make All será exibido o resultado da geração de código, os artefatos podem ser baixados através do botão Download:
+Clicando em **Make Selected** ou em **Make All** será exibido o resultado da geração de código, os artefatos podem ser baixados através do botão **Download**:
  
+[[images/maker-tutorial-11.png]]
  
-19.5. Estrutura de um CRUD gerado
-19.5.1. Artefatos criados para cada Entidade
+## Estrutura de um CRUD gerado
 
+### Artefatos criados para cada Entidade
  
+[[images/maker-tutorial-12.png]]
+
 Classe	Descrição
 Managed Bean	Managed Bean do JSF seguindo a especificação, as classes geradas recebem a anotação @ManagedBean (@Named para o CDI) e o escopo @ViewScoped. O padrão da classe pode ser visto na sessão Estrutura de um ManagedBean.
 
