@@ -42,7 +42,7 @@ context.close();
 
 Para inserir a autenticação via LDAP em um projeto gerado a partir do archetype do xpert-framework, são necessárias as seguintes alterações:
 
-1 – Na classe `Usuario.java` criar um indicador para informar se o usuário se autentica via LDAP:
+**1** - Na classe `Usuario.java` criar um indicador para informar se o usuário se autentica via LDAP:
 
 ```java
 private Boolean autenticacaoLdap;
@@ -63,7 +63,7 @@ public void setAutenticacaoLdap(Boolean autenticacaoLdap) {
 
 Isso faz com que na nossa tabela usuario  seja criado esse campo `autenticacaoldap`, esses usuários terão um tratamento próprio em algumas partes do código.
 
-2 –  Na classe `LoginMB.java` deve-se sobrescrever o método `authenticateUserPassword`, aqui será verificado se o usuário que está tentando logar possui autenticação LDAP, pois assim devemos chamar a classe ActiveDirectory para fazer a autenticação :
+**2** - Na classe `LoginMB.java` deve-se sobrescrever o método `authenticateUserPassword`, aqui será verificado se o usuário que está tentando logar possui autenticação LDAP, pois assim devemos chamar a classe ActiveDirectory para fazer a autenticação :
 
 ```java
 @Override
@@ -92,7 +92,7 @@ public User authenticateUserPassword(User user, String password) {
 }
 ```
 
-3 – Inserir o campo autenticacaoLdap no formulário para cadastrar o usuário, para isso insera no `formCreateUsuario.xhtml` (esse arquivo fica em `{páginas web}/view/controleAcesso/usuario`) o seguinte conteúdo:
+**3** - Inserir o campo autenticacaoLdap no formulário para cadastrar o usuário, para isso insera no `formCreateUsuario.xhtml` (esse arquivo fica em `{páginas web}/view/controleAcesso/usuario`) o seguinte conteúdo:
 
 ```xml
 <div class="row">
@@ -107,7 +107,7 @@ public User authenticateUserPassword(User user, String password) {
 </div>
 ```
 
-4 – Na classe `UsuarioMB.java`, ao cadastrar um usuário um email é enviado para ele com um link para cadastro da senha, isso não vai ser necessário quando o atributo `autenticacaoLdap` estiver marcado no formulário, com isso o método `save()` dentro de UsuarioMB.java deve ficar assim:
+**4** - Na classe `UsuarioMB.java`, ao cadastrar um usuário um email é enviado para ele com um link para cadastro da senha, isso não vai ser necessário quando o atributo `autenticacaoLdap` estiver marcado no formulário, com isso o método `save()` dentro de UsuarioMB.java deve ficar assim:
 
 ```java
 @Override
@@ -133,7 +133,7 @@ public void save() {
 }
 ```
 
-5 – No projeto do archetype existe uma funcionalidade de "Esqueci a senha", onde o usuário informa o email dele e é enviado um email para que ele possa redefinir a senha, esse passo não poderá ser feito quando ele for LDAP, para evitar que esse email seja enviado, na classe `SolicitacaoRecuperacaoSenhaBO.java` no método  `save(email, tipoRecuperacaSenha)` deve-se colocar essa validação:
+**5** - No projeto do archetype existe uma funcionalidade de "Esqueci a senha", onde o usuário informa o email dele e é enviado um email para que ele possa redefinir a senha, esse passo não poderá ser feito quando ele for LDAP, para evitar que esse email seja enviado, na classe `SolicitacaoRecuperacaoSenhaBO.java` no método  `save(email, tipoRecuperacaSenha)` deve-se colocar essa validação:
 
 ```java
 if (usuario.getAutenticacaoLdap() == true) {
@@ -143,7 +143,7 @@ if (usuario.getAutenticacaoLdap() == true) {
 
 Aqui essa mensagem pode ser customizada conforme as políticas de cada empresa
 
-6 - Na funcionalidade de alterar a senha, quando o usuário informar a nova senha, esta deve refletir no servidor LDAP, então algumas alterações devem ser feitas na classe `AlterPasswordBO.java`.
+**6** - Na funcionalidade de alterar a senha, quando o usuário informar a nova senha, esta deve refletir no servidor LDAP, então algumas alterações devem ser feitas na classe `AlterPasswordBO.java`.
 
 O método `validate()` ficará assim:
 
