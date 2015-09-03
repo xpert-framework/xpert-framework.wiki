@@ -226,10 +226,12 @@ Banco de Dados | Download
 
 O projeto EAR gerado se divide em 4 módulos:
 
-* EAR
-* main (este projeto possui configurações comuns a todos os módulos, como o persistence.xml, validation.xml, arquivos de i18n e as classes modelo)
-* EJB (BOs e DAOs)
-* WAR (xhtml e ManagedBeans)
+Módulo | Descrição
+-------|----------
+EAR | Concentra os módulos **main**, **ejb** e **war**
+main | configurações comuns a todos os módulos, como o `persistence.xml`, `validation.xml`, arquivos de i18n e as classes modelo
+EJB | Regras de negócio (BOs) e DAOs
+WAR | xhtml, CSS, javascripts e ManagedBeans
 
 ### Main
 
