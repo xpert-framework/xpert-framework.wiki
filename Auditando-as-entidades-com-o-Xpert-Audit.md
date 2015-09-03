@@ -448,9 +448,6 @@ Criando a nova unidade de persistência no arquivo **persistence.xml**:
         <class>br.com.xpert.projeto.modelo.audit.Metadata</class>        
         <exclude-unlisted-classes>true</exclude-unlisted-classes>        
         <properties>
-            <!--
-            <property name="hibernate.hbm2ddl.auto" value="none"/>
-            -->
             <property name="hibernate.hbm2ddl.auto" value="update"/>
             <property name="hibernate.show_sql" value="true"/>
             <property name="hibernate.transaction.jta.platform" value="org.hibernate.service.jta.platform.internal.SunOneJtaPlatform" />
