@@ -373,6 +373,8 @@ public void save(Person person){
 
 ## Criando o audit em um banco de dados diferente
 
+### Configuração
+
 As tabelas de auditoria tem uma tendência a crescer muito, pois são 2 tabelas que concentram todas as entidades, assim em alguns casos existe a necessidade de se manter as tabelas em um banco de dados separado (em um `persistence-unit` diferente por exemplo).
 
 Por padrão o ele irá pegar do `entityManager` definido no [xpert-config.xml](https://github.com/xpert-framework/xpert-framework/wiki/Arquivo-xpert-config.xml#configurando-o-entitymanagerfactory), e para mudar é necessário adicionar a tag `audit-entity-manager-factory`, como mostrado abaixo:
@@ -396,7 +398,7 @@ Abaixo o **xpert-config.xml** completo:
 </xpert-config>
 ```
 
-**Criando os artefatos necessários para o novo audit-entity-manager-factory**
+### Criando os artefatos necessários para o novo audit-entity-manager-factory
 
 A classe `AuditEntityManagerFactoryImpl` é muito parecida com a EntityManagerFactoryImpl mostrada [aqui]((https://github.com/xpert-framework/xpert-framework/wiki/Arquivo-xpert-config.xml#configurando-o-entitymanagerfactory)), abaixo um exemplo de implmentação:
 
@@ -495,6 +497,45 @@ public void onSave(AbstractAuditing abstractAuditing) {
 		}
 	}
 }
+```
+
+Lembrando que lidar com mais de um banco é necessário que o dataSource seja do tipo `XADataSource`, então isso deve ser mudado também. Abaixo segue um exemplo do `glassfish-resources.xml` com os 2 data sources:
+
+```xml
+<resources>
+    <!-- 
+    DataSource principal
+    -->
+    <jdbc-resource enabled="true" jndi-name="jdbc/projetoDS" object-type="user" pool-name="projeto">
+        <description/>
+    </jdbc-resource>
+    <jdbc-connection-pool name="projeto"  
+                          datasource-classname="org.postgresql.xa.PGXADataSource" 
+                          res-type="javax.sql.XADataSource">
+        <property name="User" value="postgres"></property>
+        <property name="DatabaseName" value="teste-audit"></property>
+        <property name="Password" value="postgres"></property>
+        <property name="Ssl" value="false"></property>
+        <property name="ServerName" value="localhost"></property>
+    </jdbc-connection-pool>
+    
+    <!-- 
+    DataSource do audit
+    -->
+    <jdbc-resource enabled="true" jndi-name="jdbc/auditDS" object-type="user" pool-name="audit">
+        <description/>
+    </jdbc-resource>
+    <jdbc-connection-pool name="audit"  
+                          datasource-classname="org.postgresql.xa.PGXADataSource" 
+                          res-type="javax.sql.XADataSource">
+        <property name="User" value="postgres"></property>
+        <property name="DatabaseName" value="audit-db"></property>
+        <property name="Password" value="postgres"></property>
+        <property name="Ssl" value="false"></property>
+        <property name="ServerName" value="localhost"></property>
+    </jdbc-connection-pool>
+    
+</resources>
 ```
 
 
