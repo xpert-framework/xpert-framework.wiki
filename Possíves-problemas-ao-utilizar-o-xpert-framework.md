@@ -24,7 +24,7 @@ Adicionar a seguinte propriedade no persistence.xml:
 
 Como o glassfish 4, segue a especificação Java EE 7, é interessante também atualizar as dependências do hibernate no `pom.xml` (no projeto base padrão é a 4.0.0), para que ele já fique preparado para a especificação  JPA 2.1:
 
-hibernate-core:
+**hibernate-core**
 
 ```xml
 <dependency>
@@ -34,7 +34,7 @@ hibernate-core:
 </dependency>
 ```
 
-hibernate-entitymanager:
+**hibernate-entitymanager**
 
 ```xml
 <dependency>
