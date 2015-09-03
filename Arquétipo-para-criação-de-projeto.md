@@ -217,12 +217,17 @@ http://www.oracle.com/technetwork/database/features/jdbc/index-091264.html
 
 http://msdn.microsoft.com/pt-br/sqlserver/aa937724.aspx
 
-**3.** Verifique se está criado o banco de dados no seu SGBD, conforme especificado na sua configuração do Data Source. Caso esteja usando  a combinação PostgreSQL e Glassfish, o nome do banco está no glassfish-resources.xml,  como mostrado na seção Geração do Data Source no glassfish, por padrão o nome do banco será o nome do projeto.
+**3.** Verifique se está criado o banco de dados no seu SGBD, conforme especificado na sua configuração do Data Source. Caso esteja usando  a combinação PostgreSQL e Glassfish, o nome do banco está no **glassfish-resources.xml**,  como mostrado na seção Geração do Data Source no glassfish, por padrão o nome do banco será o nome do projeto.
+
 **4.**	Caso esteja usando o arquétipo EAR, execute o módulo seuprojeto-ear.
+
 **5.**	O usuário padrão da aplicação é: 
-Usuário: ADMIN 
-Senha: 1
-**6.**	Caso você deseje mudar os dados que serão gerados por padrão na aplicação deve-se alterar na classe GeracaoDadosSistema.java
+
+**Usuário:** ADMIN 
+**Senha:** 1
+
+**6.**	Caso você deseje mudar os dados que serão gerados por padrão na aplicação deve-se alterar na classe `GeracaoDadosSistema.java`
+
 **7.**	Para possíveis problemas do projeto gerado acesse a seção de possíveis problemas
 
 ## Estrutura de um projeto gerado a partir do arquétipo maven
@@ -235,9 +240,15 @@ O projeto EAR gerado se divide em 4 módulos:
 * WAR (xhtml e ManagedBeans)
 
 ### Main
+
+[[images/archetype-main.png]] 
    
 ### EJB
+
+[[images/archetype-ejb.png]] 
   
 ### WAR
+
+[[images/archetype-war.png]] 
    
  
