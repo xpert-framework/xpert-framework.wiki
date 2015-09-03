@@ -14,7 +14,8 @@
  - [WAR](https://github.com/xpert-framework/xpert-framework/wiki/Arqu%C3%A9tipo-para-cria%C3%A7%C3%A3o-de-projeto#war)
 
 ## Introdução
-A idéia do arquétipo (archetype) é facilitar a criação de novos projetos que utilizem o xpert-framework.  Através deles é possível gerar sem muito trabalho um novo projeto que já possua controle de acesso, auditoria de dados um layout base utilizando o framework bootstrap.
+
+A idéia do **arquétipo** (_archetype_) é facilitar a criação de novos projetos que utilizem o **xpert-framework**.  Através deles é possível gerar sem muito trabalho um novo projeto que já possua controle de acesso, auditoria de dados um layout base utilizando o framework **bootstrap**.
 
 ## Arquétipos disponíveis do xpert-framework
 
