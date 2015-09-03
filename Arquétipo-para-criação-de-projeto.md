@@ -223,8 +223,8 @@ http://msdn.microsoft.com/pt-br/sqlserver/aa937724.aspx
 
 **5.**	O usuário padrão da aplicação é: 
 
-**Usuário:** ADMIN 
-**Senha:** 1
+* **Usuário:** ADMIN 
+* **Senha:** 1
 
 **6.**	Caso você deseje mudar os dados que serão gerados por padrão na aplicação deve-se alterar na classe `GeracaoDadosSistema.java`
 
