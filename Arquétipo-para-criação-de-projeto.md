@@ -203,7 +203,7 @@ https://github.com/xpert-framework/xpert-framework/wiki#downloads
 
 **15** Caso utilize algum servidor **Java EE 7** (como o wildfly 8 ou superior ou o glassfish 4) é necessário alterar no `pom.xml` o **hibernate** para uma versão compatível, para isso abra o `pom.xml` (no arquétipo EAR ele deve está dentro do módulo **main**) e altere como mostrado abaixo :
 
-hibernate-core:
+**hibernate-core**
 
 ```xml
 <dependency>
@@ -213,7 +213,7 @@ hibernate-core:
 </dependency>
 ```
 
-hibernate-entitymanager:
+**hibernate-entitymanager**
 
 ```xml
 <dependency>
