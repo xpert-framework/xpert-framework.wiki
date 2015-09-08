@@ -129,6 +129,7 @@ restrictions.like("p.nome", "Maria");
 ## Utilizando o JoinBuilder no AbstractBaseBean
 
 O `AbstractBaseBean` é um Managed Bean genérico para criação de CRUD, por padrão ele possui um LazyDataModelImpl que será utilizando na listagem dos registros.
+
 Podemos definir o JoinBuilder sobrescrevendo o método `getDataModelJoinBuilder()`, como mostrado abaixo:
 
 ```java
