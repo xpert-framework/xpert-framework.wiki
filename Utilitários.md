@@ -21,7 +21,7 @@ Método| Retorno | Descrição
 
 ## CollectionsUtils (Utilitário para operações com coleções)
 
-A classe **CollectionsUtils **possui alguns métodos utilitários para operações com coleções.
+A classe **CollectionsUtils* *possui alguns métodos utilitários para operações com coleções.
 Os métodos de ordenação de listas dessa classe se baseiam nas bibliotecas commons-collections e commons-beanutils, assim é necessário possuí-las no classpath. 
 Abaixo, são listados os métodos da classe:
 
