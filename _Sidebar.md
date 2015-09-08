@@ -5,6 +5,7 @@
 - [Downloads](https://github.com/xpert-framework/xpert-framework/wiki#downloads)
 - <a href="http://showcase.xpertsistemas.com.br/" target="_blank">Demo</a>
 - [FAQ](https://github.com/xpert-framework/xpert-framework/wiki/FAQ)
+- [Javadoc](http://xpert-framework.github.io/apidocs/index.html)
 
 
 **Documentation**
