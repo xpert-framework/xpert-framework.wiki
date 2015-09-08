@@ -21,7 +21,9 @@ Para a utilizacao o componente **pdfPrinter**, sao necessarias as seguintes depe
 * jsoup 18.1
 
 Muitos dos componentes visuais do xpert-framework utilizam o primefaces 3.x, 4.x ou 5.x, por isso e importante o projeto possui-lo, para Classes utilitarias e outros componentes nao visuais sua dependencia nao e necessaria.
-E importante ressaltar que apenas a versao 4.x do hibernate e suportada, isso ocorre devido a mudanca da estrutura da versao 3 para a 4, um exemplo disso e a mudanca de nome de alguns pacotes.
+
+É importante ressaltar que apenas a versao 4.x do hibernate e suportada, isso ocorre devido a mudanca da estrutura da versao 3 para a 4, um exemplo disso e a mudança de nome de alguns pacotes.
+
 Abaixo segue as dependencias para projetos maven, essas dependencias devem ser inseridas no pom.xml:
 
 ```xml
