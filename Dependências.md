@@ -24,7 +24,7 @@ Muitos dos componentes visuais do xpert-framework utilizam o primefaces 3.x, 4.x
 
 É importante ressaltar que apenas a versao 4.x do hibernate e suportada, isso ocorre devido a mudanca da estrutura da versao 3 para a 4, um exemplo disso e a mudança de nome de alguns pacotes.
 
-Abaixo segue as dependencias para projetos maven, essas dependencias devem ser inseridas no pom.xml:
+Abaixo segue as dependencias para projetos maven, essas dependencias devem ser inseridas no `pom.xml`:
 
 ```xml
 <dependency> 
