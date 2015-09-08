@@ -14,18 +14,22 @@ Exemplo do xpert-config utilizado no showcase:
     <resource-bundle>bundles.messages</resource-bundle>
 </xpert-config>
 ```
-A seção **auditing** configura o módulo de auditoria, onde se indica a classe de auditoria (**auditing-impl**) e a classe de metadados (**metadata-impl**) e o listener para a auditoria **(auditing-listener**).
-A tag **entity-manager-factory** define a classe que implementa **com.xpert.EntityManagerFactory**, que é necesária para operações onde se acessa o banco de dados.
-A tag **resource-bundle** define o resource bundle a ser utilizado para a internacionalização do projeto.
+A seção `auditing` configura o módulo de auditoria, onde se indica a classe de auditoria (`auditing-impl`) e a classe de metadados (`metadata-impl`) e o listener para a auditoria (`auditing-listener`).
+
+A tag `entity-manager-factory` define a classe que implementa `com.xpert.EntityManagerFactory`, que é necesária para operações onde se acessa o banco de dados.
+
+A tag `resource-bundle` define o resource bundle a ser utilizado para a internacionalização do projeto.
 
 ## Configurando o EntityManagerFactory
 
-Para a utilização de alguns componentes e classes utilitários do framework que fazem acesso ao banco de dados deve ser definido uma implementação da classe **com.xpert.EntityManagerFactory**, e ela deve ser colocada no xpert-config.xml, como mostrado na seção anterior.
+Para a utilização de alguns componentes e classes utilitários do framework que fazem acesso ao banco de dados deve ser definido uma implementação da classe `com.xpert.EntityManagerFactory`, e ela deve ser colocada no xpert-config.xml, como mostrado na seção anterior.
+
 Essa implementação só é importante caso se utilize componentes de acesso ao banco de dados, como o **initializer**, **componentes de auditoria** ou o **componente jsf do xpert-maker**.
 
 ### Exemplo de implementação
 
 Para esse exemplo vai ser utilizado a maneira onde se obtém o entity manager através de configuração no **web.xml**, outras implementações podem ser utilizadas também, basta que essa classe retorne o EntityManager.
+
 Para esse exemplo é importante destacar que o arquivo **persistence.xml** deve ser visível para o módulo war (que possui o web.xml).
 
 **Implementação do EntityManagerFactory**
