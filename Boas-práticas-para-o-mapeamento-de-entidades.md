@@ -65,12 +65,13 @@ Utilize sabiamente o Bean Validation, usar uma restrição onde ela não é efic
 Tipo | Anotação Recomendada | Descrição
 -----|----------------------|------------
 String	| @NotBlank	| `@NotBlank` é específico do **hibernate-validator** e infelizmente ainda não está na especificação do bean-validation, sua principal vantagem é que ele verifica a String usando o `trim()`. O `@NotNull` não funciona bem com Strings, pois geralmente elas não são nulas, e sim vazias.
-Outros tipos (BigDecimal, Date, etc..)	| @NotNull | O `@NotNull` é um indicativo de obrigatoriedade do campo, e assim como o @NotBlank gera a restrição na banco de dados também, ou seja, utilize apenas quando tiver certeza da obrigatoriedade.
+Outros tipos (BigDecimal, Date, etc..)	| @NotNull | O `@NotNull` é um indicativo de obrigatoriedade do campo, e assim como o `@NotBlank` gera a restrição na banco de dados também, ou seja, utilize apenas quando tiver certeza da obrigatoriedade.
 
 ### Use o @Size nas strings para delimitar o seu tamanho
 
 Quando se trabalha com o tipo varchar é interessante por questões de desempanho limitar o seu tamanho, quando não se indica o tamanho o hibernate gera o tamanho 255.
 Para limitar o tamanho no mapeamente existem 2 formas:
+
 Utilizando o `@Column`:
 
 ```java
