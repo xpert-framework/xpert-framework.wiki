@@ -26,12 +26,10 @@ Add this dependency to your `pom.xml`.
 Add this repository:
 
 ```xml
-<repositories>
-	<repository>
-		<id>xpert-framework</id>
-		<url>http://xpert-framework.github.io/maven/</url>
-	</repository>
-</repositories>
+<repository>
+	<id>xpert-framework</id>
+	<url>http://xpert-framework.github.io/maven/</url>
+</repository>
 ```
 
 **Archetypes**
