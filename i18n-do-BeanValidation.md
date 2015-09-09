@@ -69,6 +69,7 @@ person.name=Name
 ```
 
 Assim a mensagem ficaria: **Nome é Obrigatório**
+
 Para colocar uma mensagem personalizada basta adicionar o atributo message na anotação. Exemplo:
 
 ```java
