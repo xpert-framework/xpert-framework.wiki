@@ -32,12 +32,13 @@ public class Pessoa implements Serializable {
 
 ### Ao fazer o mapeamento dê preferência para o pacote javax.persistence
 
-O pacote javax.persistence trata da especificação, então dê preferência a ele, exemplo: você encontra a anotação @Entity no pacote javax.persistence e no org.hibernate.annotations, não tenha dúvida! Prefira a espeficicação.
+O pacote `javax.persistence` trata da especificação, então dê preferência a ele, exemplo: você encontra a anotação `@Entity` no pacote `javax.persistence` e no `org.hibernate.annotations`, não tenha dúvida! Prefira a espeficicação.
+
 Caso alguma anotação não possua o equivalente na especificação do JPA, ai sim você utiliza a do hibernate.
 
 ### Chave primária? Utilize o tipo Long!
 
-O tipo Long (a classe e não o primitivo) gera no banco de dados tipos com maior quantidade de bytes, então ele consegue suportar valores altos.
+O tipo `Long` (a classe e não o primitivo) gera no banco de dados tipos com maior quantidade de bytes, então ele consegue suportar valores altos.
 
 Não utilize o long primitivo! Afinal de contas ele não pode ser nulo, e será inicializado com 0 (zero) e lidar com zero antes de persistir pode ser trabalhoso.
 
