@@ -62,7 +62,8 @@ Detalhando a classe:
 
 **getUniqueFields - Definir Unicidade dos campos**
 
-Este Método retorna uma lista de UniqueField com os campos que não devem ser repetidos.
+Este Método retorna uma lista de `UniqueField` com os campos que não devem ser repetidos.
+
 Exemplo: um Estado de um País não pode conter descrição ou siglas repetidas.
 
 ```java
@@ -77,6 +78,7 @@ public List<UniqueField> getUniqueFields() {
 **isAudit - Definir se a entidade deve ser auditada**
 
 Este método define se a entidade deve ser auditada ao se chamar o método save do BO.
+
 ```java
 @Override
 public boolean isAudit() {
@@ -86,8 +88,10 @@ public boolean isAudit() {
 
 **validate - Validação simples de uma entidade**
 
-Este método recebe a entidade do BO e é possível se fazer validação lançando um BussinessException.
+Este método recebe a entidade do BO e é possível se fazer validação lançando um `BussinessException`.
+
 Exemplo:
+
 ```java
 @Override
 public void validate(Pessoa pessoa) throws BusinessException {
@@ -112,7 +116,7 @@ Para mudar esse fluxo ou chamar algum validate específico, o método save() dev
 
 **remove - Método excluir a entidade**
 
-Chama o método `dao.remove()`, para excluir o objeto. Pode ser passado o próprio objeto por parâmetro, ou o id (quando este for um Number). O método remove no dao é um método que chama o entityManager.remove().
+Chama o método `dao.remove()`, para excluir o objeto. Pode ser passado o próprio objeto por parâmetro, ou o id (quando este for um Number). O método remove no dao é um método que chama o `entityManager.remove()`.
 
 Exemplo:
 ```java
@@ -211,7 +215,7 @@ O método `postConstruct()` é chamado obedecendo o seguinte fluxo:
 
 1. Verificar se foi enviado o campo id nos parâmetros
 1. Caso seja enviado id recuperar a entidade do banco e setar como entidade atual
-1. Chamado o `createDataModel()` para criar o LazyDataModel da entidade.
+1. Chamado o `createDataModel()` para criar o `LazyDataModel` da entidade.
 1. Chamado o método `init()`.
 
 **init - Método chamado após o evento @PostConstruct**
