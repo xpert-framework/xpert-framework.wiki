@@ -10,6 +10,7 @@
 Esse é um conversor genérico para entidades JPA, seguindo sua especificação. A conversão não limita apenas a essas entidades, sendo possível converter outros objetos, onde seja criado algum identificador e seu atributo/método seja anotado com `@ConverterId` do pacote `com.xpert.faces.conversion.ConverterId`.
 
 É importante destacar que para seu funcionamento a classe deve possuir seu devido método equals sendo feito pelo identificador da entidade.
+
 Abaixo um exemplo de sua utilização:
 
 ```xml
@@ -19,6 +20,30 @@ Abaixo um exemplo de sua utilização:
 </h:selectOneMenu>  
 ```
 O funcionamento desse conversor se dá da seguinte maneira, cada objeto da lista é adicionado ao ViewMap do JSF, com isso ao submeter a página o objeto é recuperado desse Map. Isso torna desnessário consultas extras no banco de dados ou a criação de um conversor para cada entidade.
+
+**Sobescrita do método equals**
+
+Como se tratam de entidades é importante que o método `equals` seja sobescrito, de maneira que seja comparado o `id` da entidade. Geralmente as IDEs já possuem ferramentas que facilitam essa geração.
+
+Abaixo segue um exemplo de método equals gerado pela IDE Netbeans:
+
+```java
+@Override
+public boolean equals(Object obj) {
+	if (obj == null) {
+		return false;
+	}
+	if (getClass() != obj.getClass()) {
+		return false;
+	}
+	final Person other = (Person) obj;
+	if (this.id != other.id && (this.id == null || !this.id.equals(other.id))) {
+		return false;
+	}
+	return true;
+}
+```
+
 
 <h2 id="entity-converter-list">Entity Converter List</h2>
 
@@ -31,6 +56,8 @@ Exemplo de utilização:
 	<f:attribute name="list" value="#{personMB.personList}" />
 </h:inputHidden>
 ```
+
+Assim como no `entityConverter` é importante a sobrescrita do método `equals` da entidade, comparando pelo `id`.
 
 <h2 id="cpf-converter">CPF Converter</h2>
 
@@ -67,4 +94,3 @@ Converte valores booleans nas Strings “Ativo”(true) ou “Inativo”(false),
 ```xml
 <h:outputText value="#{bean.entity.booleanValue}" converter="activeInactiveConverter"   />  
 ```
-
