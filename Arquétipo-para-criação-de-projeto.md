@@ -102,7 +102,7 @@ public class Usuario implements Serializable, User {
 }
 ```
 
-Outros tipos para geração de identificador devem ser considerados também, como o `GenerationType.AUTO` o `GenerationType.TABLE`.
+Outros tipos para geração de identificador devem ser considerados também, como o `GenerationType.AUTO` ou `GenerationType.TABLE`.
 
 ### Tipo texto no banco de dados
 
