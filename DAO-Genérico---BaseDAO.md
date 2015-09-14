@@ -72,7 +72,7 @@ Observação: na especificação do JPA, não existe o método update, ele é es
 **Exemplo de utilização**
 
 ```java
-pessoaDAO. update(pessoa);
+pessoaDAO.update(pessoa);
 ```
 
 ### saveOrUpdate (Implementação do Hibernate)
