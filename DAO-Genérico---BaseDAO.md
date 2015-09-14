@@ -67,6 +67,7 @@ pessoaDAO.saveOrMerge(pessoa);
 ### update (Implementação do Hibernate)
 
 Atualiza uma entidade no banco de dados através do `session.update()`. Nesse método é possível passar um parâmetro indicando se deve ser feita ou não a auditoria.
+
 Observação: na especificação do JPA, não existe o método update, ele é específico do Hibernate e é chamado através do objeto `Session` e não do `EntityManager`.
 
 **Exemplo de utilização**
@@ -78,6 +79,7 @@ pessoaDAO.update(pessoa);
 ### saveOrUpdate (Implementação do Hibernate)
 
 Atualiza uma entidade no banco de dados através do `session.saveOrUpdate()`. Nesse método é possível passar um parâmetro indicando se deve ser feita ou não a auditoria.
+
 Observação: na especificação do JPA, não existe o método saveOrUpdate, ele é específico do Hibernate e é chamado através do objeto Session e não do EntityManager.
 
 **Exemplo de utilização**
