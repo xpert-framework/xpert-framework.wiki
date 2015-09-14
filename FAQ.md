@@ -21,6 +21,23 @@ O xpert-framework importa o primefaces apenas para compilação do código, a ve
 
 Até a presente versão, o framework ainda não está no maven central, assim talvez seja necessário instalar manualmente o **xpert-framework.jar** no seu repositório.
 
+**Opção 1: Adicionar o repositório do xpert-framework**
+
+Adicione no `pom.xml` o repositório do xpert-framework
+
+```xml
+<repository>
+    <id>xpert-framework</id>
+    <url>http://xpert-framework.github.io/maven/</url>
+</repository>
+```
+
+**Opção 2: Baixar e instalar manualmente o framework**
+
+O framework pode ser baixado [aqui](https://github.com/xpert-framework/xpert-framework/wiki#downloads)
+
+
+
 ### Encontrei um bug no framework, como corrigir?
 
 Cadastre o bug no github através do link https://github.com/xpert-framework/xpert-framework/issues, é interessante que seja explicado o que aconteceu, e se possível, com  trechos de código, assim facilita as correções.
