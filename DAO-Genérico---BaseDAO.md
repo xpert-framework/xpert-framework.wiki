@@ -226,7 +226,9 @@ perfil = pessoaDAO.findList("permissoes", pessoa);
 ```
 ### getInitialized
 
-Força recuperar um objeto _LAZY_ carregado. Supondo que Pessoa possua o atributo perfil, se em um dado momento, perfil esteja lazy, acessar esse objeto causaria um `LazyInitializationException`, para pegar esse atributo, uma das soluções seria usar o método `findAttribute()`, citado anteriormente, a outra seria usar `getInitialized()`, da seguinte maneira:
+Força recuperar um objeto _LAZY_ carregado. 
+
+Supondo que Pessoa possua o atributo perfil, se em um dado momento, perfil esteja lazy, acessar esse objeto causaria um `LazyInitializationException`, para pegar esse atributo, uma das soluções seria usar o método `findAttribute()`, citado anteriormente, a outra seria usar `getInitialized()`, da seguinte maneira:
 
 ```java
 perfil = pessoaDAO. getInitialized(pessoa.getPerfil());
@@ -262,7 +264,9 @@ Possui um pior desempenho, pois caso um objeto passado não esteja associado a s
 ### Query personalizada
 
 Algumas vezes é necessário fazer consultas personalizadas, onde os métodos genéricos citados não abrangem.
-Exemplo de utilização
+
+**Exemplo de utilização**
+
 Consultar pessoas com nome “Maria” ou nome “Joao” e que possuam carga horaria de 6h.
 
 ```java
@@ -280,7 +284,7 @@ query.setParameter(3, 6);
 List<Pessoa> pessoas = query.getResultList();
 ```
 
-A principal função deste tópico foi mostrar que o _entityManager_, e entidade (`Pessoa.class`) é acessível nas classes que implementam o BaseDAO e algumas boas práticas para criação de Query. Na verdade o trecho acima se refere basicamente a criação de um JPQL.
+A principal função deste tópico foi mostrar que o `entityManager`, e entidade (`Pessoa.class`) é acessível nas classes que implementam o **BaseDAO** e algumas boas práticas para criação de Query. Na verdade o trecho acima se refere basicamente a criação de um JPQL.
 
 ## Passando Parâmetros nos métodos do BaseDAO
 
@@ -290,6 +294,7 @@ Nos métodos do BaseDAO (count, list, etc...) pode-se passar 2 tipos de parâmet
 ### Usando Map<String, Object>
 
 String: nome do campo, Object: valor do campo.
+
 Recuperar pessoas com o nome Maria:
 
 ```java
