@@ -28,6 +28,7 @@ Adicione no `pom.xml` o repositório do xpert-framework
 ```xml
 <repository>
     <id>xpert-framework</id>
+    <name>xpert-framework</name>
     <url>http://xpert-framework.github.io/maven/</url>
 </repository>
 ```
