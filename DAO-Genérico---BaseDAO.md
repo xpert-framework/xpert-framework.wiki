@@ -245,7 +245,7 @@ Deleta a entidade a partir do id. Esse exclusão é feita a partir de HQL, monta
 Deletar a pessoa de id 11
 
 ```java
-pessoaDAO. delete(11L);
+pessoaDAO.delete(11L);
 ```
 
 O método delete(), não considera o cascade mapeado no JPA.
@@ -258,7 +258,7 @@ Deleta a entidade a partir do objeto. Essa exclusão é feita a partir do métod
 
 Deletar uma determinada pessoa:
 ```java
-pessoaDAO. remove(pessoa);
+pessoaDAO.remove(pessoa);
 ```
 O método `remove()` faz chamada ao `entityManager.remove()` do JPA, sendo assim, ele considera o cascade.
 Possui um pior desempenho, pois caso um objeto passado não esteja associado a sessão, é feito um merge, antes da remoção para inserir este objeto na sessão.
