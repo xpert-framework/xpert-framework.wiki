@@ -129,6 +129,15 @@ public void remove() {
 }
 ```
 
+No CRUD gerado pelo **xpert-maker**, o método padrão para exclusão do registro é o `delete`, e para ele é passado o apenas o `id`, para mudar esse comportamento, basta no xhtml no botão que faz a exclusão, mudar de `delete` para `remove`, e no `f:setPropertyActionListener`, passar o `entity` e não o `id`, como mostrato abaixo:
+
+```xml
+<p:commandButton icon="ui-icon-trash" title="#{xmsg['delete']}" process="@form" update="@form" 
+				 action="#{pessoaMB.remove}" >
+	<f:setPropertyActionListener value="#{pessoa}" target="#{pessoaMB.entity}" />
+</p:commandButton>
+```
+
 **delete - Método excluir a entidade**
 
 Chama o método `dao.delete()`, para excluir o objeto. O delete no dao, é um método montado via JPQL que faz a exclusão.
@@ -144,6 +153,8 @@ public void delete() {
 	}
 }
 ```
+
+O método delete é o método de exclusão padrão utilizado no CRUD gerado pelo **xpert-maker**.
  
 ## ManagedBean (Controller) - AbstractManagedBean
 
