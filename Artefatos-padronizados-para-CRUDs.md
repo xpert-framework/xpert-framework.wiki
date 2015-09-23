@@ -116,7 +116,7 @@ Para mudar esse fluxo ou chamar algum validate específico, o método save() dev
 
 **remove - Método excluir a entidade**
 
-Chama o método `dao.remove()`, para excluir o objeto. Pode ser passado o próprio objeto por parâmetro, ou o id (quando este for um Number). O método remove no dao é um método que chama o `entityManager.remove()`.
+Chama o método `dao.remove()`, para excluir o objeto. Pode ser passado o próprio objeto por parâmetro, ou o id (quando este for um Number). O método remove no dao é um método que chama o `entityManager.remove()`, e assim ele considera o `cascade` mapeado na entidade.
 
 Exemplo:
 ```java
@@ -140,7 +140,7 @@ No CRUD gerado pelo **xpert-maker**, o método padrão para exclusão do registr
 
 **delete - Método excluir a entidade**
 
-Chama o método `dao.delete()`, para excluir o objeto. O delete no dao, é um método montado via JPQL que faz a exclusão.
+Chama o método `dao.delete()`, para excluir o objeto. O delete no dao, é um método montado via JPQL que faz a exclusão. Como o delete é baseado em JPQL para fazer a exclusão ele não considera o `cascade`, caso seja necessário considerar o cascade é preferível utilizar o `remove()`.
 
 Exemplo:
 
