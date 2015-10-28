@@ -31,3 +31,12 @@ Método | Retorno | Descrição
 **orderDesc** | void | Ordena o sentido decrescente (DESC) a lista passada por parâmetro. Considerando que o bean Pessoa.java, possui o atributo nome, para fazer a ordenação por nome seria: ``` CollectionsUtils.orderDesc(pessoas, "nome");``` O segundo parâmetro é a ordenação do campo.
 **order** | void | Ordena o sentido ASC ou DESC a lista passada por parâmetro. Esse método é útil quando se quer utilizar ordenação por mais de um campo. Considerando que o bean Pessoa.java, possui o atributo nome e id, para fazer a ordenação por nome e id (desc) seria: ```CollectionsUtils.order(pessoas, "nome ASC, id DESC");``` O segundo parâmetro é a ordenação do campo, quando não se passar ASC ou DESC, o ASC por padrão será definido.
 
+
+## PrimeFacesUtils (Utilitário para o primefaces)
+
+A classe **PrimeFacesUtils** possui métodos utilitários para o framework primefaces.
+
+Método | Retorno | Descrição
+----------|-----------|------------------|
+**showDialog** | void | <p>Abre um `p:dialog`, este método é compatível com versões mais antigas do primefaces onde antes era apenas `widgetDialog.show()` e agora é `PF('widgetDialog').show()`, essa já distinção o próprio xpert-framework já faz.</p> <p>Exemplo: abrir um dialog definido como `widgetVar="pessoaDialog"`: <br/> `PrimeFacesUtils.showDialog("pessoaDialog");`</p>
+**closeDialog** | void | <p>Fecha um `p:dialog`, este método é compatível com versões mais antigas do primefaces onde antes era apenas `widgetDialog.hide()` e agora é `PF('widgetDialog').hide()`, essa já distinção o próprio xpert-framework já faz.</p> <p> Sendo assim um dialog definido como `widgetVar="pessoaDialog"` para fechar basta utilizar `PrimeFacesUtils.closeDialog("pessoaDialog");`</p>
