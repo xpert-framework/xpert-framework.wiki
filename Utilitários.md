@@ -1,6 +1,6 @@
 - [DateUtils (Utilitário para operações com data)](https://github.com/xpert-framework/xpert-framework/wiki/Utilit%C3%A1rios#dateutils-utilit%C3%A1rio-para-opera%C3%A7%C3%B5es-com-data)
 - [CollectionsUtils (Utilitário para operações com coleções)](https://github.com/xpert-framework/xpert-framework/wiki/Utilit%C3%A1rios#collectionsutils-utilit%C3%A1rio-para-opera%C3%A7%C3%B5es-com-cole%C3%A7%C3%B5es)
-
+- [PrimeFacesUtils (Utilitário para o primefaces)](https://github.com/xpert-framework/xpert-framework/wiki/Utilit%C3%A1rios#primefacesutils-utilit%C3%A1rio-para-o-primefaces)
 
 ## DateUtils (Utilitário para operações com data)
 
