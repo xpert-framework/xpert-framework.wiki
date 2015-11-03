@@ -81,7 +81,7 @@ Não esqueça de alterar o valor das tags `user-name` e `password` para sua resp
 
 ### 4 - Criando o banco de dados
 
-Caso não esteja criado ainda, crie o banco que nesse exemplo recebo o nome de "projeto" no postgres, como definido dentro de `<connection-url>`
+Caso não esteja criado ainda, crie o banco que nesse exemplo recebeu o nome de "projeto" no postgres, como definido dentro de `<connection-url>`
 
 
 ### 5 - Alterar o persistence.xml
