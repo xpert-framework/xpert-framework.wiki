@@ -199,6 +199,8 @@ Pode-se remover através do `pom.xml`, como mostrado abaixo:
 
 ### Omnifaces lançando erro ao entrar na página
 
+Observação: Esse problema é apenas para o archetype EAR.
+
 Ao entrar na página um erro era lançado com relação a componentes não encontrados do **omnifaces**.
 
 **Solução**
