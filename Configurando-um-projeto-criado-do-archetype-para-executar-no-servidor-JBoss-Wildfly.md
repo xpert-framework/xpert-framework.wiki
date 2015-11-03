@@ -87,7 +87,33 @@ Dentro do `standalone.xml` na seção  `<subsystem xmlns="urn:jboss:domain:ee:2.
 </global-modules>
 ```
 
-### 6 - Fazendo deploy da aplicação
+### 6 - Alterar o pom.xml para que o hibernate fique como provided
+
+Os módulos hibernate-core e hibernate-entitymanager devem ficar com o escopo de provided, pois o wildfly já os possui, para isso basta adicionar a tag `<scope>provided</scope>`, como mostrado abaixo:
+
+**hibernate-core**
+
+```xml
+<dependency>
+    <groupId>org.hibernate</groupId>
+    <artifactId>hibernate-core</artifactId>
+    <version>4.3.5.Final</version>
+    <scope>provided</scope>
+</dependency>
+```
+
+**hibernate-entitymanager**
+
+```xml
+<dependency>
+    <groupId>org.hibernate</groupId>
+    <artifactId>hibernate-entitymanager</artifactId>
+    <version>4.3.5.Final</version>
+    <scope>provided</scope>
+</dependency>
+```
+
+### 7 - Fazendo deploy da aplicação
 
 As IDEs geralmente possuem integração com o wildfly, onde basta selecionar o servidor que se deseja executar. Caso o deploy seja de maneira manual, deve-se colocar o WAR ou EAR dentro da pasta `standalone/deployments/`, caso o servidor já esteja iniciado ele irá fazer o deploy da aplicação.
 
