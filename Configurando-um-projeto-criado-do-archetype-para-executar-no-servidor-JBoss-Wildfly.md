@@ -1,1 +1,82 @@
-.. Em Construção
+Nesta seção será mostrado como configurar um projeto criado a partir do archetype para ser executado no servidor **Jboss Wildfly** com o banco de dados **Postgres**.
+
+O Servidor wildfly pode ser baixado aqui http://wildfly.org/downloads/
+
+**1** - Adicionar o _Driver_ do Postgres (deve-se criar a pasta "org/postgresql/main"):
+
+`{WildFly.Home}/modules/system/layers/base/org/postgresql/main/`
+
+Nessa pasta criar o arquivo `module.xml`, com o conteúdo:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<module xmlns="urn:jboss:domain:datasources:2.0" name="org.postgresql">
+  <resources>
+    <resource-root path="postgresql-9.3-1102.jdbc41.jar"/>
+  </resources>
+  <dependencies>
+     <module name="javax.api"/>
+     <module name="javax.transaction.api"/>
+   </dependencies>
+</module>
+```
+
+Isso deve ser feito pois por padrão o driver do postgres não está presente no servidor.
+
+
+**2** - Dentro do arquivo `standalone.xml` Na seção "drivers" adicionar:
+
+```xml
+<driver name="postgresql" module="org.postgresql">
+    <xa-datasource-class>org.postgresql.xa.PGXADataSource</xa-datasource-class>
+</driver>
+```
+
+**3** - Ainda no arquivo `standalone.xml` criar o datasource:
+
+```xml
+<datasource jta="true" jndi-name="java:jboss/datasources/jdbc/xpert-framework-baseDS" pool-name="xpert-framework-base" enabled="true" use-java-context="true">
+    <connection-url>jdbc:postgresql://localhost:5432/xpert-framework-base</connection-url>
+    <driver>postgresql</driver>
+    <transaction-isolation>TRANSACTION_READ_COMMITTED</transaction-isolation>
+    <pool>
+        <min-pool-size>10</min-pool-size>
+        <max-pool-size>100</max-pool-size>
+        <prefill>true</prefill>
+    </pool>
+    <security>
+        <user-name>postgres</user-name>
+        <password>postgres</password>
+    </security>
+    <statement>
+        <prepared-statement-cache-size>32</prepared-statement-cache-size>
+        <share-prepared-statements>true</share-prepared-statements>
+    </statement>
+</datasource>
+```
+
+Não esqueça de alterar o valor das tags `user-name` e `password` para sua respectiva configuração.
+
+**4** - Criar o banco xpert-framework-base no postgres
+
+
+**5** - No persistence.xml colocar no JNDI:
+
+```xml
+<jta-data-source>java:/jboss/datasources/jdbc/xpert-framework-baseDS</jta-data-source>
+```
+
+Observação: para projetos EAR, é necessário definir os seguintes módulos globais, pois quando um módulo EJB tenta acessar coisas da especificação faces (e outros módulos) uma exceção `ClassNotFoundException` pode ser lançada:
+
+
+Dentro do `standalone.xml` na seção  `<subsystem xmlns="urn:jboss:domain:ee:2.0">` adicionar a configuração:
+
+```xml
+<global-modules>
+      <module name="javax.api" slot="main"/>
+      <module name="javax.faces.api" slot="main"/>
+      <module name="org.dom4j" slot="main"/>
+</global-modules>
+```
+
+ 
