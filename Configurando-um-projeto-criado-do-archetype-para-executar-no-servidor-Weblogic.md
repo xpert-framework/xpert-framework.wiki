@@ -9,7 +9,7 @@ Criar o arquivo `weblogic.xml` dentro de WEB-INF, o conteúdo do arquivo é most
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <weblogic-web-app xmlns="http://xmlns.oracle.com/weblogic/weblogic-web-app" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd http://xmlns.oracle.com/weblogic/weblogic-web-app http://xmlns.oracle.com/weblogic/weblogic-web-app/1.0/weblogic-web-app.xsd">
-  <context-root>/gfin</context-root>
+  <context-root>/nomedocontexto</context-root>
 </weblogic-web-app>
 ```
 
