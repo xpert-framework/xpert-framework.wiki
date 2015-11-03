@@ -19,7 +19,7 @@ Abaixo um exemplo de sua utilização:
                   itemLabel="#{group.description}" />  
 </h:selectOneMenu>  
 ```
-O funcionamento desse conversor se dá da seguinte maneira, cada objeto da lista é adicionado ao ViewMap do JSF, com isso ao submeter a página o objeto é recuperado desse Map. Isso torna desnessário consultas extras no banco de dados ou a criação de um conversor para cada entidade.
+O funcionamento desse conversor se dá da seguinte maneira, cada objeto da lista é adicionado ao `ViewMap` do JSF, com isso ao submeter a página o objeto é recuperado desse Map. Isso torna desnessário consultas extras no banco de dados ou a criação de um conversor para cada entidade.
 
 **Sobescrita do método equals**
 
@@ -43,6 +43,8 @@ public boolean equals(Object obj) {
 	return true;
 }
 ```
+
+Observação importante: Caso você tenha que lidar com objetos de id (`@Id`) nulos, faça o tratamento adequado no equals.
 
 
 <h2 id="entity-converter-list">Entity Converter List</h2>
