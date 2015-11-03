@@ -36,7 +36,7 @@ Isso deve ser feito pois por padrão o driver do postgres não está presente no
 
 ```xml
 <datasource jta="true" jndi-name="java:jboss/datasources/jdbc/projetoDS" pool-name="xpert-framework-base" enabled="true" use-java-context="true">
-    <connection-url>jdbc:postgresql://localhost:5432/nomebanco</connection-url>
+    <connection-url>jdbc:postgresql://localhost:5432/projeto</connection-url>
     <driver>postgresql</driver>
     <transaction-isolation>TRANSACTION_READ_COMMITTED</transaction-isolation>
     <pool>
@@ -57,10 +57,10 @@ Isso deve ser feito pois por padrão o driver do postgres não está presente no
 
 Não esqueça de alterar o valor das tags `user-name` e `password` para sua respectiva configuração.
 
-**4** - Criar o banco xpert-framework-base no postgres
+**4** - Caso não esteja criado ainda, crie o banco que nesse exemplo recebo o nome de "projeto" no postgres, como definido dentro de `<connection-url>`
 
 
-**5** - No persistence.xml colocar no JNDI:
+**5** - Dentro do projeto criado pelo archetype abra o `persistence.xml` e altere o nome do JNDI:
 
 ```xml
 <jta-data-source>java:/jboss/datasources/jdbc/projetoDS</jta-data-source>
