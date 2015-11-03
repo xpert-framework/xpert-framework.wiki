@@ -2,7 +2,9 @@ Nesta seção será mostrado como configurar um projeto criado a partir do arche
 
 O Servidor wildfly pode ser baixado aqui http://wildfly.org/downloads/
 
-**1** - Adicionar o _Driver_ do Postgres (deve-se criar a pasta "org/postgresql/main"):
+### 1 - Configurando o Driver do banco de dados 
+
+Adicionar o _Driver_ do Postgres (deve-se criar a pasta "org/postgresql/main"):
 
 `{WildFly.Home}/modules/system/layers/base/org/postgresql/main/`
 
@@ -23,8 +25,9 @@ Nessa pasta criar o arquivo `module.xml`, com o conteúdo:
 
 Isso deve ser feito pois por padrão o driver do postgres não está presente no servidor.
 
+### 2 - Adicionando a refrência driver no standalone.xml
 
-**2** - Dentro do arquivo `standalone.xml` Na seção "drivers" adicionar:
+Dentro do arquivo `standalone.xml` Na seção "drivers" adicionar:
 
 ```xml
 <driver name="postgresql" module="org.postgresql">
@@ -32,7 +35,9 @@ Isso deve ser feito pois por padrão o driver do postgres não está presente no
 </driver>
 ```
 
-**3** - Ainda no arquivo `standalone.xml` criar o datasource:
+### 3 - Criando o datasource no standalone.xml
+
+Ainda no arquivo `standalone.xml` criar o datasource:
 
 ```xml
 <datasource jta="true" jndi-name="java:jboss/datasources/jdbc/projetoDS" pool-name="xpert-framework-base" enabled="true" use-java-context="true">
@@ -57,17 +62,20 @@ Isso deve ser feito pois por padrão o driver do postgres não está presente no
 
 Não esqueça de alterar o valor das tags `user-name` e `password` para sua respectiva configuração.
 
-**4** - Caso não esteja criado ainda, crie o banco que nesse exemplo recebo o nome de "projeto" no postgres, como definido dentro de `<connection-url>`
+### 4 - Criando o banco de dados
+
+Caso não esteja criado ainda, crie o banco que nesse exemplo recebo o nome de "projeto" no postgres, como definido dentro de `<connection-url>`
 
 
-**5** - Dentro do projeto criado pelo archetype abra o `persistence.xml` e altere o nome do JNDI:
+### 5 - Alterar o persistence.xml
+
+Dentro do projeto criado pelo archetype abra o `persistence.xml` e altere o nome do JNDI:
 
 ```xml
 <jta-data-source>java:/jboss/datasources/jdbc/projetoDS</jta-data-source>
 ```
 
 Observação: para projetos EAR, é necessário definir os seguintes módulos globais, pois quando um módulo EJB tenta acessar coisas da especificação faces (e outros módulos) uma exceção `ClassNotFoundException` pode ser lançada:
-
 
 Dentro do `standalone.xml` na seção  `<subsystem xmlns="urn:jboss:domain:ee:2.0">` adicionar a configuração:
 
@@ -78,5 +86,9 @@ Dentro do `standalone.xml` na seção  `<subsystem xmlns="urn:jboss:domain:ee:2.
       <module name="org.dom4j" slot="main"/>
 </global-modules>
 ```
+
+### 6 - Fazendo deploy da aplicação
+
+As IDEs geralmente possuem integração com o wildfly, onde basta selecionar o servidor que se deseja executar. Caso o deploy seja de maneira manual, deve-se colocar o WAR ou EAR dentro da pasta `standalone/deployments/`, caso o servidor já esteja iniciado ele irá fazer o deploy da aplicação.
 
  
