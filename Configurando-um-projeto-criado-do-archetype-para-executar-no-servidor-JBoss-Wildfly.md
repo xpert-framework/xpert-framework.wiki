@@ -35,8 +35,8 @@ Isso deve ser feito pois por padrão o driver do postgres não está presente no
 **3** - Ainda no arquivo `standalone.xml` criar o datasource:
 
 ```xml
-<datasource jta="true" jndi-name="java:jboss/datasources/jdbc/xpert-framework-baseDS" pool-name="xpert-framework-base" enabled="true" use-java-context="true">
-    <connection-url>jdbc:postgresql://localhost:5432/xpert-framework-base</connection-url>
+<datasource jta="true" jndi-name="java:jboss/datasources/jdbc/projetoDS" pool-name="xpert-framework-base" enabled="true" use-java-context="true">
+    <connection-url>jdbc:postgresql://localhost:5432/nomebanco</connection-url>
     <driver>postgresql</driver>
     <transaction-isolation>TRANSACTION_READ_COMMITTED</transaction-isolation>
     <pool>
@@ -63,7 +63,7 @@ Não esqueça de alterar o valor das tags `user-name` e `password` para sua resp
 **5** - No persistence.xml colocar no JNDI:
 
 ```xml
-<jta-data-source>java:/jboss/datasources/jdbc/xpert-framework-baseDS</jta-data-source>
+<jta-data-source>java:/jboss/datasources/jdbc/projetoDS</jta-data-source>
 ```
 
 Observação: para projetos EAR, é necessário definir os seguintes módulos globais, pois quando um módulo EJB tenta acessar coisas da especificação faces (e outros módulos) uma exceção `ClassNotFoundException` pode ser lançada:
