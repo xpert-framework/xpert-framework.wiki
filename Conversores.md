@@ -63,7 +63,7 @@ Assim como no `entityConverter` é importante a sobrescrita do método `equals` 
 
 <h2 id="cpf-converter">CPF Converter</h2>
 
-Conversor que remove os caracteres especiais(“-”,”.”) do campo e coloca a máscara do CPF.
+Conversor que remove os caracteres especiais(`-`,`.`) do campo e coloca a máscara do CPF.
 Exibir CPF com a máscara:
 ```xml
 <h:outputText value="#{bean.entity.cpf}" converter="cpfConverter"   />  
@@ -74,7 +74,7 @@ Exibir CPF com a máscara e submeter sem a máscara (apenas números):
 ```
 
 <h2 id="cnpj-converter">CNPJ Converter</h2>
-Conversor que remove os caracteres especiais(“-”,”.”,”/”) do campo e coloca a máscara do CNPJ.
+Conversor que remove os caracteres especiais(`-`,`.`,`/`) do campo e coloca a máscara do CNPJ.
 Exibir CNPJ com a máscara:
 ```xml
 <h:outputText value="#{bean.entity.cnpj}" converter="cnpjConverter"   />  
@@ -85,14 +85,14 @@ Exibir CNPJ com a máscara e submeter sem a máscara (apenas números):
 ```
 <h2 id="yes-no-converter">YesNoConverter</h2>
 
-Converte valores booleans nas Strings “sim”(true) ou “não”(false), sendo internacionalizado:
+Converte valores booleans nas Strings "Sim"(`true`) ou "Não"(`false`), sendo internacionalizado:
 ```xml
 <h:outputText value="#{bean.entity.booleanValue}" converter="yesNoConverter"   />  
 ```
 
 <h2 id="active-inactive-converter">ActiveInactiveConverter</h2>
 
-Converte valores booleans nas Strings “Ativo”(true) ou “Inativo”(false), sendo internacionalizado:
+Converte valores booleans nas Strings "Ativo"(`true`) ou "Inativo"(`false`), sendo internacionalizado:
 ```xml
 <h:outputText value="#{bean.entity.booleanValue}" converter="activeInactiveConverter"   />  
 ```
