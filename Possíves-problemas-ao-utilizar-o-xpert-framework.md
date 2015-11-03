@@ -67,4 +67,33 @@ https://java.net/jira/browse/GLASSFISH-20775
 **Solução**
 
 Atualizar o glassfish, caso não seja possível, deve-se remover a expressão `#{now}` da página `{páginas web}/template/mainTemplate.xhml`.
+
+## Netbeans não consegue autocompletar os componentes do xpert-framework
+
+Esse problema acontece no Netbeans quando se tenta autocompletar os componentes do framework, porém apenas os "composite components" são afetados, esse bug já existe a algum tempo, segue alguns links de usuários relatando o problema:
+
+* http://stackoverflow.com/questions/21607320/jsf-composite-components-in-jar-not-recognised-in-netbeans
+* http://stackoverflow.com/questions/17130745/composite-components-in-an-external-jar-are-not-recognized-in-netbeans
+* http://stackoverflow.com/questions/16272921/jsf-composite-component-netbeans
+
+No próprio netbeans existe o bug relatado:
+
+* https://netbeans.org/bugzilla/show_bug.cgi?id=224395
+
+**Solução**
+
+Uma solução é baixar o código fonte do xpert-framework e abrí-lo no Netbeans, assim ele passa a reconhcer os componentes e autocompletar os componentes e atributos.
+
+**Baixando o código fonte para usuários do git**
+
+Para baixar o código fonte utilize a página do github https://github.com/xpert-framework/xpert-framework e se utiliza o git, basta usar a opção "Clone in Desktop".
+
+**Baixando o código fonte para não usuários do git**
+
+Para baixar o código fonte utilize a página do github https://github.com/xpert-framework/xpert-framework e caso não utilize o git use a opção "Download ZIP", após baixar, basta descompactar o arquivo.
+
+
+
+
+
  
