@@ -2,6 +2,8 @@
 - [A aplicação não executa no glassfish 4.x, apenas no 3.x](https://github.com/xpert-framework/xpert-framework/wiki/Poss%C3%ADves-problemas-ao-utilizar-o-xpert-framework#a-aplica%C3%A7%C3%A3o-n%C3%A3o-executa-no-glassfish-4x-apenas-no-3x)
 - [Usando o SQL Server o LazyDataModeImpl não faz a paginação e lança um erro](https://github.com/xpert-framework/xpert-framework/wiki/Poss%C3%ADves-problemas-ao-utilizar-o-xpert-framework#usando-o-sql-server-o-lazydatamodeimpl-n%C3%A3o-faz-a-pagina%C3%A7%C3%A3o-e-lan%C3%A7a-um-erro)
 - [Ao fazer login no projeto do archetype a tela aparece em branco e um erro é lançado no glassfish 4](https://github.com/xpert-framework/xpert-framework/wiki/Poss%C3%ADves-problemas-ao-utilizar-o-xpert-framework#ao-fazer-login-no-projeto-do-archetype-a-tela-aparece-em-branco-e-um-erro-%C3%A9-lan%C3%A7ado-no-glassfish-4)
+- [Netbeans não consegue autocompletar os componentes do xpert-framework](https://github.com/xpert-framework/xpert-framework/wiki/Poss%C3%ADves-problemas-ao-utilizar-o-xpert-framework#netbeans-n%C3%A3o-consegue-autocompletar-os-componentes-do-xpert-framework)
+
 
 ## O glassfish não encontra o Data Source do glassfish-resources.xml
 
