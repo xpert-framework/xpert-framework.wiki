@@ -166,9 +166,9 @@ http://stackoverflow.com/questions/19262356/file-upload-doesnt-work-with-ajax-in
 
 Ao tentar ler o persistence.xml esse erro acontece:
 
-`
+```
 java.lang.ClassCastException: org.dom4j.DocumentFactory cannot be cast to org.dom4j.DocumentFactory
-`
+```
 
 O detalhe sobre esse erro é que ele nem sempre acontece, a causa dele se deve a lib **dom4j** está duplicada no classpath, o wildfly já possui ela, e caso a aplicação possua também isso causará a duplicidade.
 
@@ -194,6 +194,36 @@ Pode-se remover através do `pom.xml`, como mostrado abaixo:
 			<artifactId>dom4j</artifactId>
 		</exclusion>
 	</exclusions>
+</dependency>
+```
+
+### Omnifaces lançando erro ao entrar na página
+
+Ao entrar na página um erro era lançado com relação a componentes não encontrados do **omnifaces**.
+
+**Solução**
+
+* Atualizar o framework omnifaces para o 1.10 (ou maior)
+* Inserir a dependência do omnifaces diretamente no módulo "web", assim ao gerar o EAR, ele será inserido dentro de `WEB-INF/lib`, para isso mude no "main" o escopo para `provided`:
+
+Módulo main (alterar para provided):
+
+```xml
+<dependency>
+	<groupId>org.omnifaces</groupId>
+	<artifactId>omnifaces</artifactId>
+	<version>1.10</version>
+	<scope>provided</scope>
+</dependency>
+```
+
+Módulo web (adicionar a dependência):
+
+```xml
+<dependency>
+	<groupId>org.omnifaces</groupId>
+	<artifactId>omnifaces</artifactId>
+	<version>1.10</version>
 </dependency>
 ```
 
