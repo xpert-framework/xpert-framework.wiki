@@ -1,3 +1,18 @@
+- [Configurando o Wildfly e o Projeto](https://github.com/xpert-framework/xpert-framework/wiki/Configurando-um-projeto-criado-do-archetype-para-executar-no-servidor-JBoss-Wildfly#configurando-o-wildfly-e-o-projeto)
+ - [Configurando o Driver do banco de dados](https://github.com/xpert-framework/xpert-framework/wiki/Configurando-um-projeto-criado-do-archetype-para-executar-no-servidor-JBoss-Wildfly#1---configurando-o-driver-do-banco-de-dados)
+ - [Adicionando a refrência driver no standalone.xml](https://github.com/xpert-framework/xpert-framework/wiki/Configurando-um-projeto-criado-do-archetype-para-executar-no-servidor-JBoss-Wildfly#2---adicionando-a-refr%C3%AAncia-driver-no-standalonexml)
+ - [Criando o datasource no standalone.xml](https://github.com/xpert-framework/xpert-framework/wiki/Configurando-um-projeto-criado-do-archetype-para-executar-no-servidor-JBoss-Wildfly#3---criando-o-datasource-no-standalonexml)
+ - [Criando o banco de dados](https://github.com/xpert-framework/xpert-framework/wiki/Configurando-um-projeto-criado-do-archetype-para-executar-no-servidor-JBoss-Wildfly#4---criando-o-banco-de-dados)
+ - [Alterar o persistence.xml](https://github.com/xpert-framework/xpert-framework/wiki/Configurando-um-projeto-criado-do-archetype-para-executar-no-servidor-JBoss-Wildfly#5---alterar-o-persistencexml)
+ - [Alterar o pom.xml para que o hibernate fique como provided](https://github.com/xpert-framework/xpert-framework/wiki/Configurando-um-projeto-criado-do-archetype-para-executar-no-servidor-JBoss-Wildfly#6---alterar-o-pomxml-para-que-o-hibernate-fique-como-provided)
+ - [ManagedBeans do módulo main não são reconhecidos](https://github.com/xpert-framework/xpert-framework/wiki/Configurando-um-projeto-criado-do-archetype-para-executar-no-servidor-JBoss-Wildfly#7---managedbeans-do-m%C3%B3dulo-main-n%C3%A3o-s%C3%A3o-reconhecidos)
+ - [Fazendo deploy da aplicação](https://github.com/xpert-framework/xpert-framework/wiki/Configurando-um-projeto-criado-do-archetype-para-executar-no-servidor-JBoss-Wildfly#8---fazendo-deploy-da-aplica%C3%A7%C3%A3o)
+- [Problemas que podem acontecer na aplicação](https://github.com/xpert-framework/xpert-framework/wiki/Configurando-um-projeto-criado-do-archetype-para-executar-no-servidor-JBoss-Wildfly#problemas-que-podem-acontecer-na-aplica%C3%A7%C3%A3o)
+ - [Erro no upload do Primefaces](https://github.com/xpert-framework/xpert-framework/wiki/Configurando-um-projeto-criado-do-archetype-para-executar-no-servidor-JBoss-Wildfly#erro-no-upload-do-primefaces)
+ - [Erro ao tentar ler o persistence.xml](https://github.com/xpert-framework/xpert-framework/wiki/Configurando-um-projeto-criado-do-archetype-para-executar-no-servidor-JBoss-Wildfly#erro-ao-tentar-ler-o-persistencexml)
+ - [Omnifaces lançando erro ao entrar na página](https://github.com/xpert-framework/xpert-framework/wiki/Configurando-um-projeto-criado-do-archetype-para-executar-no-servidor-JBoss-Wildfly#omnifaces-lan%C3%A7ando-erro-ao-entrar-na-p%C3%A1gina)
+
+
 ## Configurando o Wildfly e o Projeto
 
 Nesta seção será mostrado como configurar um projeto criado a partir do archetype para ser executado no servidor **Jboss Wildfly** com o banco de dados **Postgres**.
