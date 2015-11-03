@@ -1,3 +1,5 @@
+## Configurando o Wildfly e o Projeto
+
 Nesta seção será mostrado como configurar um projeto criado a partir do archetype para ser executado no servidor **Jboss Wildfly** com o banco de dados **Postgres**.
 
 O Servidor wildfly pode ser baixado aqui http://wildfly.org/downloads/
@@ -113,8 +115,86 @@ Os módulos hibernate-core e hibernate-entitymanager devem ficar com o escopo de
 </dependency>
 ```
 
-### 7 - Fazendo deploy da aplicação
+### 7 - ManagedBeans do módulo main não são reconhecidos
+
+Observação: Esse problema é apenas para o archetype EAR.
+
+Os managed beans que ficam dentro do módulo main não são reconhecidos nas páginas, lançando assim um erro. Exemplo desses managed beans: `ClassMB`, `FindAllBean`, `ConstantesMB` entre outros.
+
+**Solução**
+
+Mudar esses managed beans do módulo "main" para o módulo "web".
+
+Caso o managed bean seja necessário no módulo "main" outra possível solução é declará-los no `faces-config.xml`, exemplo:
+
+```xml
+<managed-bean>
+	<managed-bean-class>com.sistema.ClassMB</managed-bean-class>
+	<managed-bean-scope>request</managed-bean-scope>
+	<managed-bean-name>classMB</managed-bean-name>
+</managed-bean>
+```
+
+### 8 - Fazendo deploy da aplicação
 
 As IDEs geralmente possuem integração com o wildfly, onde basta selecionar o servidor que se deseja executar. Caso o deploy seja de maneira manual, deve-se colocar o WAR ou EAR dentro da pasta `standalone/deployments/`, caso o servidor já esteja iniciado ele irá fazer o deploy da aplicação.
+
+## Problemas que podem acontecer na aplicação
+
+### Erro no upload do Primefaces
+
+Ao tentar realizar um upload do primefaces um `NullPointerException` é lançado.
+
+Como o Wildfly é a versão 2.2 do JSF, aparentemente o primefaces utiliza a API do servlet para isso, e não a api commons.
+
+**Solução**
+
+Adicionar no `web.xml` a configuração para forçar usar a commons:
+
+```xml
+<context-param>
+   <param-name>primefaces.UPLOADER</param-name>
+   <param-value>commons</param-value>
+</context-param>
+```
+
+Mais informaçãos no stackoverflow:
+
+http://stackoverflow.com/questions/19262356/file-upload-doesnt-work-with-ajax-in-primefaces-4-0-jsf-2-2-x-javax-servlet-s
+
+### Erro ao tentar ler o persistence.xml
+
+Ao tentar ler o persistence.xml esse erro acontece:
+
+`
+java.lang.ClassCastException: org.dom4j.DocumentFactory cannot be cast to org.dom4j.DocumentFactory
+`
+
+O detalhe sobre esse erro é que ele nem sempre acontece, a causa dele se deve a lib **dom4j** está duplicada no classpath, o wildfly já possui ela, e caso a aplicação possua também isso causará a duplicidade.
+
+**Solução**
+
+Remover a dependência da lib **dom4j** nas dependências que tiverem ela, abaixa segue algumas dependências que importam ela:
+
+* hibernate-core
+* hibernate-entitymanager
+* jasperreports
+
+Pode-se remover através do `pom.xml`, como mostrado abaixo:
+
+```xml
+<dependency>
+	<groupId>org.hibernate</groupId>
+	<artifactId>hibernate-core</artifactId>
+	<version>4.3.5.Final</version>
+	<scope>provided</scope>
+	<exclusions>
+		<exclusion>
+			<groupId>dom4j</groupId>
+			<artifactId>dom4j</artifactId>
+		</exclusion>
+	</exclusions>
+</dependency>
+```
 
  
