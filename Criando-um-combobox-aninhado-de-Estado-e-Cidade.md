@@ -1,3 +1,8 @@
+- [Introdução](https://github.com/xpert-framework/xpert-framework/wiki/Criando-um-combobox-aninhado-de-Estado-e-Cidade#introdu%C3%A7%C3%A3o)
+- [Criando as classe Modelo](https://github.com/xpert-framework/xpert-framework/wiki/Criando-um-combobox-aninhado-de-Estado-e-Cidade#criando-as-classe-modelo)
+- [Geração do CRUD](https://github.com/xpert-framework/xpert-framework/wiki/Criando-um-combobox-aninhado-de-Estado-e-Cidade#gera%C3%A7%C3%A3o-do-crud)
+- [Alterando o formulário para inserir o combo aninhado](https://github.com/xpert-framework/xpert-framework/wiki/Criando-um-combobox-aninhado-de-Estado-e-Cidade#alterando-o-formul%C3%A1rio-para-inserir-o-combo-aninhado)
+
 ## Introdução
 
 Neste exemplo será mostrado como fazer um combobox aninhado de **Estado** (UF) e **Cidade**, onde ao selecionar o Estado o combobox de cidades será carregado conforme o item selecionado.
@@ -166,7 +171,7 @@ put(Estado.class, "sigla");
 
 ## Alterando o formulário para inserir o combo aninhado
 
-Por padrão o xpert-framwork ao gerar o CRUD vai inserir apenas um combobox (h:selectOneMenu) com uma lista geral de cidades, o que não é algo muito amigável. Então vamos alterar e transformar em 2 combos, o primeiro com os estados e o segundo com as cidades do estado selecionado.
+Por padrão o xpert-framwork ao gerar o CRUD vai inserir apenas um combobox (`h:selectOneMenu`) com uma lista geral de cidades, o que não é algo muito amigável. Então vamos alterar e transformar em 2 combos, o primeiro com os estados e o segundo com as cidades do estado selecionado.
 
 Para isso apague o combobox gerado automaticamente e insera os 2 combos abaixo:
 
@@ -197,6 +202,3 @@ Para isso apague o combobox gerado automaticamente e insera os 2 combos abaixo:
 Note que o trecho acima utiliza as classes CSS do bootstrap para deixar o layout responsivo.
 
 O segredo do combo aninhado é a presença do componente `x:initializer` dentro do `f:selectItems`, isso faz com que o famoso `LazyInitializationException` não aconteça, pois ele trata os objetos que são _lazy_ e gerar a consulta no banco de dados através do hibernate.
-
-...
-(Tutorial em andamento)
