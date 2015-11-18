@@ -96,7 +96,7 @@ public class Cidade implements Serializable {
 }
 ```
 
-Classe **Fornecedor.java** de exemplo que usará a Cidade:
+Nesse exemplo a classe **Fornecedor.java** usará a **Cidade.java**:
 
 ```java
 import java.io.Serializable;
