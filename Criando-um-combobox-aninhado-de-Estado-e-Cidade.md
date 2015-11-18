@@ -9,8 +9,6 @@ Para isso será utilizado o `h:selectOneMenu` (serão os combobox), `p:ajax` (pa
 **Estado.java**
 
 ```java
-package com.xpertsistemas.projetoteste.modelo.exemplo;
-
 import java.io.Serializable;
 import java.util.List;
 import javax.persistence.Entity;
@@ -21,10 +19,6 @@ import javax.persistence.SequenceGenerator;
 import javax.validation.constraints.Size;
 import org.hibernate.validator.constraints.NotBlank;
 
-/**
- *
- * @author ayslan.sousa
- */
 @Entity
 public class Estado implements Serializable {
 
@@ -43,60 +37,8 @@ public class Estado implements Serializable {
     @OneToMany(mappedBy = "estado")
     private List<Cidade> cidades;
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public String getSigla() {
-        return sigla;
-    }
-
-    public void setSigla(String sigla) {
-        this.sigla = sigla;
-    }
-
-    public List<Cidade> getCidades() {
-        return cidades;
-    }
-
-    public void setCidades(List<Cidade> cidades) {
-        this.cidades = cidades;
-    }
-    
-
-    @Override
-    public int hashCode() {
-        int hash = 7;
-        hash = 29 * hash + (this.id != null ? this.id.hashCode() : 0);
-        return hash;
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final Estado other = (Estado) obj;
-        if (this.id != other.id && (this.id == null || !this.id.equals(other.id))) {
-            return false;
-        }
-        return true;
-    }
+    //Atenção! gerar os getters e setters pela IDE
+    //sobrescrever o equals e hashcode, marcando apenas o campo "id"
 
     @Override
     public String toString() {
@@ -110,8 +52,6 @@ public class Estado implements Serializable {
 
 
 ```java
-package com.xpertsistemas.projetoteste.modelo.exemplo;
-
 import java.io.Serializable;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -121,10 +61,6 @@ import javax.persistence.SequenceGenerator;
 import javax.validation.constraints.NotNull;
 import org.hibernate.validator.constraints.NotBlank;
 
-/**
- *
- * @author ayslan.sousa
- */
 @Entity
 public class Cidade implements Serializable {
 
@@ -144,51 +80,8 @@ public class Cidade implements Serializable {
         estado = new Estado();
     }
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public Estado getEstado() {
-        return estado;
-    }
-
-    public void setEstado(Estado estado) {
-        this.estado = estado;
-    }
-
-    @Override
-    public int hashCode() {
-        int hash = 7;
-        hash = 29 * hash + (this.id != null ? this.id.hashCode() : 0);
-        return hash;
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final Cidade other = (Cidade) obj;
-        if (this.id != other.id && (this.id == null || !this.id.equals(other.id))) {
-            return false;
-        }
-        return true;
-    }
+    //Atenção! gerar os getters e setters pela IDE
+    //sobrescrever o equals e hashcode, marcando apenas o campo "id"
 
     @Override
     public String toString() {
@@ -201,9 +94,6 @@ public class Cidade implements Serializable {
 Classe **Fornecedor.java** de exemplo que usará a Cidade:
 
 ```java
-
-package com.xpertsistemas.projetoteste.modelo.exemplo;
-
 import java.io.Serializable;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -213,10 +103,6 @@ import javax.persistence.SequenceGenerator;
 import javax.validation.constraints.NotNull;
 import org.hibernate.validator.constraints.NotBlank;
 
-/**
- *
- * @author ayslan.sousa
- */
 @Entity
 public class Fornecedor implements Serializable {
 
@@ -236,51 +122,8 @@ public class Fornecedor implements Serializable {
         cidade = new Cidade();
     }
     
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public Cidade getCidade() {
-        return cidade;
-    }
-
-    public void setCidade(Cidade cidade) {
-        this.cidade = cidade;
-    }
-
-    @Override
-    public int hashCode() {
-        int hash = 7;
-        hash = 23 * hash + (this.id != null ? this.id.hashCode() : 0);
-        return hash;
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final Fornecedor other = (Fornecedor) obj;
-        if (this.id != other.id && (this.id == null || !this.id.equals(other.id))) {
-            return false;
-        }
-        return true;
-    }
+    //Atenção! gerar os getters e setters pela IDE
+    //sobrescrever o equals e hashcode, marcando apenas o campo "id"
 
 
     @Override
@@ -294,7 +137,7 @@ public class Fornecedor implements Serializable {
 
 Observação é importante em `Cidade.java` que no construtor seja feito um `estado = new Estado;` e em `Fornecedor.java` seja feito o `cidade = new Cidade();` isso evita que o lance um `target unreachable 'null' returned null`.
 
-Com relação ao `equals` e `hashcode`, eles foram sobrescritos usando o NetBeans (marcando apenas o campo `id` para geração dos mesmos).
+Não esqueça de gerar os getters e setters das classes. Com relação ao `equals` e `hashcode`, eles são importantes e devem ser sobrescritos (pela IDE basta marcar o campo `id` para geração dos mesmos).
 
 ## Geração do CRUD
 
