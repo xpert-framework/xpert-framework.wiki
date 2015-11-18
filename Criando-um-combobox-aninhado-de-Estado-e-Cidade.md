@@ -294,8 +294,66 @@ public class Fornecedor implements Serializable {
 
 Observação é importante em `Cidade.java` que no construtor seja feito um `estado = new Estado;` e em `Fornecedor.java` seja feito o `cidade = new Cidade();` isso evita que o lance um `target unreachable 'null' returned null`.
 
-Com relação ao `equals` e `hashcode`, eles foram sobrescritos usando o NetBeans (marcando apenas o campo `id` para geração dos mesmos)
+Com relação ao `equals` e `hashcode`, eles foram sobrescritos usando o NetBeans (marcando apenas o campo `id` para geração dos mesmos).
 
+## Geração do CRUD
+
+Nesse exemplo será gerado um CRUD para a classe `Fornecedor.java`, sendo assim basta seguir [esse tutorial](https://github.com/xpert-framework/xpert-framework/wiki/Gera%C3%A7%C3%A3o-de-C%C3%B3digo-(CRUD)-com-o-Xpert-Maker#utiliza%C3%A7%C3%A3o-b%C3%A1sica-via-componente-swing) para utilização do **xpert-maker**.
+
+Após a geração do CRUD, alterar as seguintes classes:
+
+**ClassMB.java**
+
+Adicionar o seguinte método:
+
+```java
+public Class getEstado() {
+   return Estado.class;
+}
+```
+
+**FindAllBean.java**
+
+Adicionar no bloco static as seguintes classes:
+
+```java
+put(Cidade.class, "nome");
+put(Estado.class, "sigla");
+```
+
+## Alterando o formulário para inserir o combo aninhado
+
+Por padrão o xpert-framwork ao gerar o CRUD vai inserir apenas um combobox (h:selectOneMenu) com uma lista geral de cidades, o que não é algo muito amigável. Então vamos alterar e transformar em 2 combos, o primeiro com os estados e o segundo com as cidades do estado selecionado.
+
+Para isso apague o combobox gerado automaticamente e insera os 2 combos abaixo:
+
+```xml
+<div class="form-group col-lg-1 col-md-6 col-sm-6 col-xs-12">
+	<h:outputLabel for="estado" value="* Estado:" />
+	<h:selectOneMenu id="estado" value="#{fornecedorMB.entity.cidade.estado}" converter="entityConverter" styleClass="form-control" >
+		<p:ajax process="@this" update="cidade"/>
+		<f:selectItem itemLabel="#{xmsg['select']}" />
+		<f:selectItems value="#{findAllBean.get(classMB.estado)}" 
+					   var="estado"
+					   itemLabel="#{estado.sigla}"/>
+	</h:selectOneMenu>
+</div>
+<div class="form-group col-lg-4 col-md-6 col-sm-6 col-xs-12">
+	<h:outputLabel for="cidade" value="* #{msg['fornecedor.cidade']}:" />
+	<h:selectOneMenu id="cidade" value="#{fornecedorMB.entity.cidade}" converter="entityConverter" styleClass="form-control" >
+		<f:selectItem itemLabel="#{xmsg['select']}" />
+		<f:selectItems value="#{fornecedorMB.entity.cidade.estado.cidades}" 
+					   var="cidade"
+					   itemLabel="#{cidade.nome}">
+			<x:initializer/>
+		</f:selectItems>
+	</h:selectOneMenu>
+</div>
+```
+
+Note que o trecho acima utiliza as classes CSS do bootstrap para deixar o layout responsivo.
+
+O segredo do combo aninhado é a presença do componente `x:initializer` dentro do `f:selectItems`, isso faz com que o famoso `LazyInitializationException` não aconteça, pois ele trata os objetos que são _lazy_ e gerar a consulta no banco de dados através do hibernate.
 
 ...
 (Tutorial em andamento)
