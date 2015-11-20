@@ -16,11 +16,7 @@ Para isso será utilizado o `h:selectOneMenu` (serão os combobox), `p:ajax` (pa
 ```java
 import java.io.Serializable;
 import java.util.List;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.OneToMany;
-import javax.persistence.SequenceGenerator;
+import javax.persistence.*;
 import javax.validation.constraints.Size;
 import org.hibernate.validator.constraints.NotBlank;
 
@@ -39,6 +35,7 @@ public class Estado implements Serializable {
     @NotBlank
     private String sigla;
     
+    @OrderBy("nome")
     @OneToMany(mappedBy = "estado")
     private List<Cidade> cidades;
 
