@@ -1,5 +1,3 @@
-(...Em construção)
-
 ## Introdução
 
 Aqui será mostrado um exemplo a partir de um projeto do archetype onde a idéia é que o sistema seja acessado por várias empresas e cada empresa veja apenas os seus dados.
@@ -664,3 +662,12 @@ public void save(Produto produto) throws BusinessException {
 ```java
 addRestriction(Produto.class, entity, "nome");
 ```
+
+### Executando o projeto
+
+Após todos os passos acima feitos, basta executar o projeto e testar as funcionalidades. Segue alguns possíveis testes:
+
+* Cadastrar algum perfil padrão para os usuários
+* Cadastrar mais de uma empresa
+* Cadastrar diferentes usuários para cada empresa
+* Logar no sistema com os diferentes usuários e cadastrar tipos de produto e produtos e verificar se o usuário só visualiza da sua respectiva empresa
