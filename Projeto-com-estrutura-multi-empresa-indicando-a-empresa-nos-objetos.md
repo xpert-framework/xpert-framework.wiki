@@ -206,4 +206,31 @@ Alterar `formCreateUsuario.xhtml` (dentro de `{páginas web}/view/controleAcesso
 </div>
 ```
 
-(Esse trecho acima pode ser adicionado logo antes da `<div class="row">` que possui o campo `nome`)
+Esse trecho acima pode ser adicionado logo antes da `<div class="row">` que possui o campo `nome`. Perceba que o `rendered="#{sessaoUsuarioMB.user.superUsuario}"` faz com que esse combo apareça apenas para o super usuário.
+
+Alterar o `listUsuario.xhtml` para incluir a coluna da empresa:
+
+```xml
+<p:column headerText="#{msg['usuario.empresa']}" sortBy="#{usuario.empresa.nome}"
+		  filterBy="#{usuario.empresa.id}" rendered="#{sessaoUsuarioMB.user.superUsuario}"
+		  filterOptions="#{findAllBean.getSelect(classMB.empresa)}"
+		  styleClass="text-center">
+	<f:facet name="header">
+		<h:outputText value="#{msg['usuario.empresa']}"/>
+	</f:facet>
+	<h:outputText value="#{usuario.empresa.nome}" />
+</p:column>
+```
+
+Alterar a classe `UsuarioBO.java`, logo no início do método `save(Usuario usuario)`:
+
+após o `boolean novo = usuario.getId() == null;` inserir:
+
+```java
+//caso seja um novo registro e nao seja super usuario, setar a empresa da sessao
+//no caso de super usuario a empresa sera selecionada na tela
+Usuario usuarioLogado = SessaoUtils.getUser();
+if(novo && usuarioLogado.isSuperUsuario() == false){
+	usuario.setEmpresa(usuarioLogado.getEmpresa());
+}
+```
