@@ -239,7 +239,7 @@ if(novo && usuarioLogado.isSuperUsuario() == false){
 
 ## Alterando o SessaoUsuarioMB
 
-Na classe SessaoUsuarioMB.java criar os atributos:
+Na classe `SessaoUsuarioMB.java` criar os atributos:
 
 ```java
 @EJB
@@ -268,7 +268,6 @@ if (user.isSuperUsuario() == false) {
 	}
 }
 ```
-
 
 Na classe `SessaoUtils.java` (pacote `util`) adicionar o seguinte método:
 
