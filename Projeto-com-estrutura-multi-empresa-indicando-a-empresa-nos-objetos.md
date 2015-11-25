@@ -253,7 +253,7 @@ public void init() {
 }
 ```
 
-2 - Adicionar as restrições para que o na listagem apareça apenas os usuários da empresa do usuário (o super usuário pode ver tudo). Para isso sobrescreva o método `getDataModelRestrictions()`:
+**2** - Adicionar as restrições para que o na listagem apareça apenas os usuários da empresa do usuário (o super usuário pode ver tudo). Para isso sobrescreva o método `getDataModelRestrictions()`:
 
 ```java
 @Override
