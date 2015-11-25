@@ -399,7 +399,7 @@ public class FindAllBean extends com.xpert.faces.bean.FindAllBean {
     @Override
     public List getFromClass(Class clazz) {
         addRestriction(clazz);
-        return super.get(clazz);
+        return super.getFromClass(clazz);
     }
 
     /**
