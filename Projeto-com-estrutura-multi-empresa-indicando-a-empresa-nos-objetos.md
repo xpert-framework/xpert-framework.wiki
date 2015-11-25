@@ -44,6 +44,8 @@ O projeto possuirá as seguintes características:
 
 Para criar o projeto basta seguir a documentação como descrito na seção [Criando um projeto a partir do arquétipo maven](https://github.com/xpert-framework/xpert-framework/wiki/Arqu%C3%A9tipo-para-cria%C3%A7%C3%A3o-de-projeto#criando-um-projeto-a-partir-do-arqu%C3%A9tipo-maven) nesse exemplo o nome do projeto será `loja` e o nome dos pacotes `br.com.xpertsistemas.loja`.
 
+O projeto usado nesse exemplo está disponível para download [aqui](tutoriais/files/loja.rar)
+
 ## Classes modelo de Empresa e Usuario
 
 A classe base do projeto será a classe `Empresa.java`, esta classe define quem será o cliente atual do sistema. Nesse exemplo ela está bem simples, apenas com os campos `id`, `ativo`, `nome`, `cnpj`, `endereco` (para simplificar endereço vai ser String mesmo) mas dependendo de cada necessidade ela pode ser incrementada.
