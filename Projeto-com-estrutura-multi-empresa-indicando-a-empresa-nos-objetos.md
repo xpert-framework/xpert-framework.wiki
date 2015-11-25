@@ -13,6 +13,7 @@ Existem diferentes formas para que isso seja feito, mas nesse exemplo as entidad
 
 O projeto possuirá as seguintes características:
 
+* Apenas um banco de dados será utilizado, a diferenciação da empresa é por uma coluna nas tabelas que indica o identificador da empresa
 * Cada usuário será vinculado a **UMA** empresa, sendo que a empresa pode ter **N** usuários
 * Existe a possibilidade de se criar um **super usuário**, e ele tem acesso a visualizar todos os dados. Este usuário deve ser considerado como o administrador do sistema
 
