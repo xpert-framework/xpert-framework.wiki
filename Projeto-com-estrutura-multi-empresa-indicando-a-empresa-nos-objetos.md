@@ -249,6 +249,8 @@ public static Empresa getEmpresa() {
 
 Na página `home.xhtml` iremos colocar um combobox para a seleção de empresas (lembrando que apenas o super usuário pode selecionar a empresa).
 
+Nesse caso, o super usuário só poderá trocar a empresa atual na página `home.xhtml`.
+
 Para isso no arquivo `home.xhtml` (pasta `view`), logo abaixo de `<div class="container-fluid">`, adicionar:
 
 ```xml
@@ -270,6 +272,8 @@ Para isso no arquivo `home.xhtml` (pasta `view`), logo abaixo de `<div class="co
 	</h:panelGroup>
 </div>
 ```
+
+**Observação:** nesse exemplo, a lista `#{sessaoUsuarioMB.empresas}` possui escopo de sessão, ou seja, ao cadastrar uma nova empresa, para que essa lista seja atualizada, é necessário sair do sistema e entrar novamente.
 
 ### mainTemplate.xhtml
 
