@@ -283,3 +283,40 @@ public static Empresa getEmpresa() {
 	return null;
 }
 ```
+
+## Alterando as páginas XHTML
+
+Na página `home.xhtml` iremos colocar um combobox para a seleção de empresas (lembrando que apenas o super usuário pode selecionar a empresa).
+
+Para isso no arquivo `home.xhtml` (pasta `view`), logo abaixo de `<div class="container-fluid">`, adicionar:
+
+```xml
+<div class="row">
+	<h:panelGroup layout="block"  styleClass="pull-right col-lg-4 col-md-6 col-sm-12 col-xs-12" rendered="#{sessaoUsuarioMB.user.superUsuario}">
+		<h:form styleClass="form-horizontal">
+			<div class="form-group">
+				<h:outputLabel value="#{msg['usuario.empresa']}:" styleClass="col-sm-2 control-label"/>
+				<div class="col-sm-10">
+					<h:selectOneMenu value="#{sessaoUsuarioMB.empresa}" converter="entityConverter" styleClass="form-control"
+									 required="true" requiredMessage="#{msg['required.empresa']}">
+						<p:ajax process="@this" update="@all"/>
+						<f:selectItems value="#{sessaoUsuarioMB.empresas}"
+									   var="empresa" itemLabel="#{empresa.nome}"/>
+					</h:selectOneMenu>
+				</div>
+			</div>
+		</h:form>
+	</h:panelGroup>
+</div>
+```
+
+No arquivo `mainTemplate.xhtml` (pasta `template`), logo abaixo de  `<h:outputText value="#{sessaoUsuarioMB.user.nome}"/>` adicionar:
+
+```xml
+<h:outputText value="#{sessaoUsuarioMB.empresa.nome}" styleClass="bold"/><br/>
+```
+
+O trecho acima vai fazer com que seja listado o nome da empresa atual logo no template, assim o usuário vai saber a empresa atual.
+
+
+
