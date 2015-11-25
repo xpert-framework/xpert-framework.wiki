@@ -440,6 +440,7 @@ Até agora o que foi feito, basicamente foi para configurar o projeto para a est
 
 Para esse exemplo iremos criar 2 classes modelo para testar o nosso multi-empresa, as classes `TipoProduto.java` e `Produto.java`, ambas as classes possuirão o atributo `empresa`, sendo assim cada empresa terá seus tipos de produto e seus respectivos produtos, de maneira uma empresa não veja os produtos de outra empresa.
 
+As classes serão criadas no pacote `modelo.produto`.
 
 Classe `TipoProduto.java`:
 
@@ -529,6 +530,8 @@ public class Produto implements Serializable {
 ### Gerando os CRUDs
 
 Após criar classe as classes modelo `TipoProduto.java` e `Produto.java`, deve-se gerar o CRUD a partir do **maker**, para isso utilize o tutorial [Passo a passo da geração de classes](https://github.com/xpert-framework/xpert-framework/wiki/Gera%C3%A7%C3%A3o-de-C%C3%B3digo-(CRUD)-com-o-Xpert-Maker#passo-a-passo-da-gera%C3%A7%C3%A3o-de-classes-via-componente-swing).
+
+Nesse exemplo será utilizado o pacote produto, assim como o modelo.produto, será criado o `mb.produto`, `bo.produto`, `dao.produto`, `dao.produto.impl` e em páginas web a pasta `view/produto`.
 
 Com o CRUD gerado, deve-se seguir os passos abaixo para que as entidades sejam filtradas por empresa:
 
