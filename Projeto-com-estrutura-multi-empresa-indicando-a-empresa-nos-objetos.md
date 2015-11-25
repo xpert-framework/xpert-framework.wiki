@@ -236,7 +236,7 @@ if(novo && usuarioLogado.isSuperUsuario() == false){
 }
 ```
 
-Na classe UsuarioMB, devemos coocar algumas verificações:
+Na classe `UsuarioMB.java`, devemos colocar algumas verificações:
 
 **1** - Verificar se o objeto atual a ser editado é da mesma empresa do usuário atual, para isso altere o método `init()`:
 
