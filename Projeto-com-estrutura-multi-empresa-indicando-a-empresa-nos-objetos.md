@@ -109,7 +109,7 @@ public Class getEmpresa() {
 }
 ```
 
-### formCreateUsuario
+### formCreateUsuario.xhtml
 
 Alterar `formCreateUsuario.xhtml` (dentro de `{páginas web}/view/controleAcesso/usuario`) e adicionar o combobox de empresa:
 
