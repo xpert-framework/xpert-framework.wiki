@@ -298,6 +298,138 @@ No arquivo `mainTemplate.xhtml` (pasta `template`), logo abaixo de  `<h:outputTe
 
 O trecho acima vai fazer com que seja listado o nome da empresa atual logo no template, assim o usuário vai saber a empresa atual.
 
+### FindAllBean.java
+
+A classe `FindAllBean.java` pacote `mb.padrao` tem como objetivo recuperar todos os objetos de uma determinada entidade, pelo fato de que agora teremos a figura da **empresa** em alguns casos, então é necessário alterar essa classe para que nessas entidades seja considerado a empresa da sessão.
+
+Alguns métodos serão adicionados a classe e outros alterados, segue a nova classe:
+
+```java
+package br.com.xpertsistemas.loja.mb.padrao;
+
+import br.com.xpertsistemas.loja.modelo.controleacesso.Perfil;
+import br.com.xpertsistemas.loja.modelo.controleacesso.Permissao;
+import br.com.xpertsistemas.loja.modelo.controleacesso.SituacaoUsuario;
+import br.com.xpertsistemas.loja.modelo.controleacesso.TipoRecuperacaoSenha;
+import br.com.xpertsistemas.loja.modelo.controleacesso.Usuario;
+import br.com.xpertsistemas.loja.modelo.email.TipoAssuntoEmail;
+import br.com.xpertsistemas.loja.modelo.produto.Produto;
+import br.com.xpertsistemas.loja.modelo.produto.TipoProduto;
+import br.com.xpertsistemas.loja.util.SessaoUtils;
+import com.xpert.faces.bean.ClassModel;
+import com.xpert.persistence.query.Restriction;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import javax.faces.bean.ManagedBean;
+import javax.faces.bean.ViewScoped;
+import javax.faces.model.SelectItem;
+
+
+@ManagedBean
+@ViewScoped
+public class FindAllBean extends com.xpert.faces.bean.FindAllBean {
+
+    /**
+     * model statico, ideal para classes que nao sofrem alteracao de
+     * restrictions
+     */
+    private static final Map<Class, ClassModel> MODEL = new HashMap<Class, ClassModel>();
+    
+    /**
+     * model nao statico, ideal para classes que sofrem alteracao de
+     * restrictions
+     */
+    private Map<Class, ClassModel> model = new HashMap<Class, ClassModel>();
+
+    public FindAllBean() {
+        this.model.putAll(MODEL);
+    }
+
+    static {
+        put(Permissao.class, "descricao");
+        put(Perfil.class, "descricao");
+        put(Usuario.class, "nome");
+        put(SituacaoUsuario.class, "descricao");
+        put(TipoAssuntoEmail.class, "descricao");
+        put(TipoRecuperacaoSenha.class, "descricao");
+    }
+
+    public static void put(Class entity, String order) {
+        MODEL.put(entity, new ClassModel(order));
+    }
+
+    public static void put(Class entity, Restriction restriction, String order) {
+        MODEL.put(entity, new ClassModel(order, restriction, order));
+    }
+
+    public static void put(Class entity, List<Restriction> restrictions, String order) {
+        MODEL.put(entity, new ClassModel(order, restrictions, order));
+    }
+
+    @Override
+    public Map<Class, ClassModel> getClassModel() {
+        return model;
+    }
+
+    /**
+     * Adicionar aqui as entidades que devem ser filtradas por empresa
+     *
+     * @param entity
+     */
+    public void addRestriction(Class entity) {
+         //Adicionar aqui as entidades
+         //Exemplo: addRestriction(TipoProduto.class, entity, "nome");
+    }
+
+    public void addRestriction(Class currentEntity, Class entity, String label) {
+        if (entity.equals(currentEntity)) {
+            //considerando que o nome do campo eh "empresa" em todas as entidades
+            Restriction restriction = new Restriction("empresa", SessaoUtils.getEmpresa());
+            getClassModel().put(entity, new ClassModel(label, restriction, label));
+        }
+    }
+
+    /**
+     * metodo sobrescrito para adicionar restricao da entidade
+     *
+     * @param clazz
+     * @return
+     */
+    @Override
+    public List getFromClass(Class clazz) {
+        addRestriction(clazz);
+        return super.get(clazz);
+    }
+
+    /**
+     * metodo sobrescrito para adicionar restricao da entidade
+     *
+     * @param clazz
+     * @return
+     */
+    @Override
+    public SelectItem[] getSelect(Class clazz) {
+        addRestriction(clazz);
+        return super.getSelect(clazz);
+    }
+
+}
+```
+
+Nessa classe o que vai mais importante são os seguintes trechos:
+
+**1** - O bloco `static`, nesse trecho adicionar as classes que **não possuem** da restrição de empresa
+**2** - O método `addRestriction(Class entity)`, aqui serão adicionados as entidades que **possuem** restrição de empresa. 
+
+Exemplo: 
+
+```java
+addRestriction(TipoProduto.class, entity, "nome"); 
+```
+
+Onde o parâmetro `nome` é o campo utilizado para ordenação e para exibição.
+
 
 ## Criando os CRUDs que utilizarão a empresa
 
@@ -392,3 +524,25 @@ public class Produto implements Serializable {
 
 }
 ```
+
+### Gerando os CRUDs
+
+Após criar classe as classes modelo `TipoProduto.java` e `Produto.java`, deve-se gerar o CRUD a partir do **maker**, para isso utilize o tutorial [Passo a passo da geração de classes](https://github.com/xpert-framework/xpert-framework/wiki/Gera%C3%A7%C3%A3o-de-C%C3%B3digo-(CRUD)-com-o-Xpert-Maker#passo-a-passo-da-gera%C3%A7%C3%A3o-de-classes-via-componente-swing).
+
+Com o CRUD gerado, deve-se seguir os passos abaixo para que as entidades sejam filtradas por empresa:
+
+**1** - Sobrescrever o método `init()` do **MB** para que seja verificado se o objeto atual pertence a empresa do usuário logado
+
+**2** - Sobrescrever o método `getDataModelRestrictions()` do **MB** para que ele retorne as restrições da empresa atual
+
+**3** - Sobrescrever o método `save(Objeto objeto)` do **BO** para setar a empresa ao salvar um novo registro
+
+**4** - Apagar as referências de empresa nos XHTML:
+
+* formCreate{entidade}.xhtml 
+* list{entidade}.xhtml
+* detail{entidade}.xhtml
+
+**5** - Adicionar a entidade no método `addRestriction(Class entity)` do `FindAllBean.java`
+
+
