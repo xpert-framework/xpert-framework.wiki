@@ -527,7 +527,7 @@ public class Produto implements Serializable {
 }
 ```
 
-### Gerando os CRUDs
+### Passo a passo da geração dos CRUDs
 
 Após criar classe as classes modelo `TipoProduto.java` e `Produto.java`, deve-se gerar o CRUD a partir do **maker**, para isso utilize o tutorial [Passo a passo da geração de classes](https://github.com/xpert-framework/xpert-framework/wiki/Gera%C3%A7%C3%A3o-de-C%C3%B3digo-(CRUD)-com-o-Xpert-Maker#passo-a-passo-da-gera%C3%A7%C3%A3o-de-classes-via-componente-swing).
 
@@ -552,3 +552,60 @@ Com o CRUD gerado, deve-se seguir os passos abaixo para que as entidades sejam f
 `Observação:` Para facilitar esse passo, basta pesquisar pelo atributo `empresa` nos XHTML, exemplo PessoaMB, basta pequisar por `#{pessoaMB.entity.empresa}` e no listPessoa.xhtml a coluna que possui `#{pessoa.empresa}`
 
 **5** - Adicionar a entidade no método `addRestriction(Class entity)` do `FindAllBean.java`
+
+Lembre-se desses passos, eles são importantes para as futuras gerações de CRUD que possuem restrição por empresa.
+
+### Geração do CRUD de TipoProduto.java
+
+Seguindo os passos acima, essas alterações para o CRUD de `TipoProduto.java`:
+
+**1** - Sobrescrever o método `init()` do **TipoProdutoMB** para que seja verificado se o objeto atual pertence a empresa do usuário logado:
+
+```java
+@Override
+public void init() {
+	//se nao for super usuario verificar se o objeto atual eh o da empresa atual
+	if (!SessaoUtils.isSuperUsuario()) {
+		//caso a empresa da sessao seja diferente do objeto atual, limpar o objeto
+		if (getEntity() != null && !SessaoUtils.getEmpresa().equals(getEntity().getEmpresa())) {
+			setEntity(new TipoProduto());
+		}
+	}
+}
+```
+
+**2** - Sobrescrever o método `getDataModelRestrictions()` do **TipoProdutoMB** para que ele retorne as restrições da empresa atual:
+
+```java
+@Override
+public List<Restriction> getDataModelRestrictions() {
+	//apenas os objetos da empresa atual
+	Restrictions restrictions = new Restrictions();
+	restrictions.add("empresa", SessaoUtils.getEmpresa());
+	return restrictions;
+}
+```
+
+**3** - Sobrescrever o método `save(Objeto objeto)` do **TipoProdutoBO** para setar a empresa ao salvar um novo registro:
+
+```java
+@Override
+public void save(TipoProduto tipoProduto) throws BusinessException {
+	if(tipoProduto.getId() == null){
+		tipoProduto.setEmpresa(SessaoUtils.getEmpresa());
+	}
+	super.save(tipoProduto); 
+}
+```
+
+**4** - Apagar as referências de empresa nos XHTML:
+
+1. formCreateTipoProduto
+1. listProduto
+1. detailProduto
+
+**5** - Adicionar a entidade no método `addRestriction(Class entity)` do `FindAllBean.java`:
+
+```java
+addRestriction(TipoProduto.class, entity, "nome");
+```
