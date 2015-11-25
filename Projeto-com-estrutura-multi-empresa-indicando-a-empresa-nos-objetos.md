@@ -75,6 +75,8 @@ public class Empresa implements Serializable {
 
 Lembre-se de gerar os `getters` e `setters` e sobre sobrescrever o `equals` e `hashcode`, marcando apenas o campo `id`.
 
+Após criar classe `Empresa.java`, deve-se gerar o CRUD a partir do **maker**, para isso utilize o tutorial [Passo a passo da geração de classes](https://github.com/xpert-framework/xpert-framework/wiki/Gera%C3%A7%C3%A3o-de-C%C3%B3digo-(CRUD)-com-o-Xpert-Maker#passo-a-passo-da-gera%C3%A7%C3%A3o-de-classes-via-componente-swing).
+
 Alterando a classe `Usuario.java` e criar o campo `empresa`:
 
 ```java
@@ -232,5 +234,53 @@ após o `boolean novo = usuario.getId() == null;` inserir:
 Usuario usuarioLogado = SessaoUtils.getUser();
 if(novo && usuarioLogado.isSuperUsuario() == false){
 	usuario.setEmpresa(usuarioLogado.getEmpresa());
+}
+```
+
+## Alterando o SessaoUsuarioMB
+
+Na classe SessaoUsuarioMB.java criar os atributos:
+
+```java
+@EJB
+private EmpresaDAO empresaDAO;
+//empresa atual da sessao
+private Empresa empresa;
+private List<Empresa> empresas;
+```
+
+Criar os `getters `e `setters` dos atributos `empresa` e `empresas`.
+
+Ao final do método `createSession()`, adicionar o seguinte trecho de código:
+
+```java
+//se nao for super usuario setar a empresa atual a empresa do proprio usuario
+if (user.isSuperUsuario() == false) {
+	empresa = user.getEmpresa();
+	empresas = new ArrayList<Empresa>();
+	empresas.add(empresa);
+} else {
+	//para super usuario carregar todas as empresas
+	empresas = empresaDAO.listAll("nome");
+	//setar a empresa como sendo a primeira ocorrencia da lista
+	if (empresas != null && !empresas.isEmpty()) {
+		empresa = empresas.get(0);
+	}
+}
+```
+
+
+Na classe `SessaoUtils.java` (pacote `util`) adicionar o seguinte método:
+
+```java
+/**
+ * Retorna a empresa da sessao
+ * @return a Empresa atual da sessao setado em #{sessaoUsuarioMB.empresa}
+ */
+public static Empresa getEmpresa() {
+	if (FacesContext.getCurrentInstance() != null) {
+		return (Empresa) FacesUtils.getBeanByEl("#{sessaoUsuarioMB.empresa}");
+	}
+	return null;
 }
 ```
