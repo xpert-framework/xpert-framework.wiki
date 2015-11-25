@@ -215,8 +215,7 @@ Alterar o `listUsuario.xhtml` para incluir a coluna da empresa:
 ```xml
 <p:column headerText="#{msg['usuario.empresa']}" sortBy="#{usuario.empresa.nome}"
 		  filterBy="#{usuario.empresa.id}" rendered="#{sessaoUsuarioMB.user.superUsuario}"
-		  filterOptions="#{findAllBean.getSelect(classMB.empresa)}"
-		  styleClass="text-center">
+		  filterOptions="#{findAllBean.getSelect(classMB.empresa)}" >
 	<f:facet name="header">
 		<h:outputText value="#{msg['usuario.empresa']}"/>
 	</f:facet>
