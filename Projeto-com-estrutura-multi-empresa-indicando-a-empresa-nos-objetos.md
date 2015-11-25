@@ -87,6 +87,90 @@ Nesse caso não será necessário colocar o `@NotNull` em `empresa`, pois o supe
 Para esse exemplo iremos criar 2 classes modelo para testar o nosso multi-empresa, as classes `TipoProduto.java` e `Produto.java`, ambas as classes possuirão o atributo `empresa`, sendo assim cada empresa terá seus tipos de produto e seus respectivos produtos, de maneira uma empresa não veja os produtos de outra empresa.
 
 
+Classe `TipoProduto.java`:
+
+```java
+package br.com.xpertsistemas.loja.modelo.produto;
+
+import br.com.xpertsistemas.loja.modelo.controleacesso.*;
+import java.io.Serializable;
+import javax.persistence.*;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
+import org.hibernate.validator.constraints.NotBlank;
+
+@Entity
+public class TipoProduto implements Serializable {
+
+    @Id
+    @SequenceGenerator(name = "TipoProduto", allocationSize = 1, sequenceName = "tipoproduto_id_seq")
+    @GeneratedValue(generator = "TipoProduto")
+    private Long id;
+
+    @Size(max = 200)
+    @NotBlank
+    private String nome;
+    
+    @NotNull
+    @ManyToOne
+    private Empresa empresa;
+
+    public TipoProduto() {
+    }
+
+    //gerar os getters e setters pela IDE
+    //sobrescrever o equals e hashcode, marcando apenas o campo "id"
+
+    @Override
+    public String toString() {
+        return nome;
+    }
+
+}
+```
+
+Classe `Produto.java`:
+
+```java
+package br.com.xpertsistemas.loja.modelo.produto;
+
+import br.com.xpertsistemas.loja.modelo.controleacesso.*;
+import java.io.Serializable;
+import javax.persistence.*;
+import javax.validation.constraints.Size;
+import org.hibernate.validator.constraints.NotBlank;
+
+@Entity
+public class Produto implements Serializable {
+
+    @Id
+    @SequenceGenerator(name = "Produto", allocationSize = 1, sequenceName = "produto_id_seq")
+    @GeneratedValue(generator = "Produto")
+    private Long id;
+
+    @Size(max = 200)
+    @NotBlank
+    private String nome;
+    
+    @ManyToOne
+    private TipoProduto tipoProduto;
+
+    @ManyToOne
+    private Empresa empresa;
+
+    public Produto() {
+    }
+
+    //gerar os getters e setters pela IDE
+    //sobrescrever o equals e hashcode, marcando apenas o campo "id"
+
+    @Override
+    public String toString() {
+        return nome;
+    }
+
+}
+```
 
 
 
