@@ -236,6 +236,35 @@ if(novo && usuarioLogado.isSuperUsuario() == false){
 }
 ```
 
+Na classe UsuarioMB, devemos coocar algumas verificações:
+
+**1** - Verificar se o objeto atual a ser editado é da mesma empresa do usuário atual, para isso altere o método `init()`:
+
+```java
+@Override
+public void init() {
+	//se nao for super usuario verificar se o objeto atual eh o da empresa atual
+	if (!SessaoUtils.isSuperUsuario()) {
+		//caso a empresa da sessao seja diferente do objeto atual, limpar o objeto
+		if (getEntity() != null  && !SessaoUtils.getEmpresa().equals(getEntity().getEmpresa())) {
+			setEntity(new Usuario());
+		}
+	}
+}
+```
+
+2 - Adicionar as restrições para que o na listagem apareça apenas os usuários da empresa do usuário (o super usuário pode ver tudo). Para isso sobrescreva o método `getDataModelRestrictions()`:
+
+```java
+@Override
+public List<Restriction> getDataModelRestrictions() {
+	if (!SessaoUtils.isSuperUsuario()) {
+		return new Restrictions().add("empresa", SessaoUtils.getEmpresa());
+	}
+	return null;
+}
+```
+
 ## Alterando o SessaoUsuarioMB
 
 Na classe `SessaoUsuarioMB.java` criar os atributos:
@@ -316,6 +345,4 @@ No arquivo `mainTemplate.xhtml` (pasta `template`), logo abaixo de  `<h:outputTe
 ```
 
 O trecho acima vai fazer com que seja listado o nome da empresa atual logo no template, assim o usuário vai saber a empresa atual.
-
-
 
