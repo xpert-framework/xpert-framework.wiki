@@ -198,8 +198,8 @@ Alterar `formCreateUsuario.xhtml` (dentro de `{páginas web}/view/controleAcesso
 ```xml
 <div class="row">
 	<h:panelGroup layout="block"  styleClass="form-group col-lg-6 col-md-12 col-sm-12 col-xs-12"  rendered="#{sessaoUsuarioMB.user.superUsuario}">
-		<h:outputLabel value="* #{msg['usuario.empresa']}:" />
-		<h:selectOneMenu value="#{usuarioMB.entity.empresa}" converter="entityConverter" styleClass="form-control" required="true" requiredMessage="#{msg['required.empresa']}">
+		<h:outputLabel value="#{msg['usuario.empresa']}:" />
+		<h:selectOneMenu value="#{usuarioMB.entity.empresa}" converter="entityConverter" styleClass="form-control" >
 			<f:selectItem itemLabel="#{xmsg.select}"/>
 			<f:selectItems value="#{findAllBean.get(classMB.empresa)}"
 						   var="empresa" itemLabel="#{empresa.nome}"/>
