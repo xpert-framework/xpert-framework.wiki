@@ -24,6 +24,8 @@ Para criar o projeto basta seguir a documentação como descrito na seção [Cri
 
 A classe base do projeto será a classe `Empresa.java`, esta classe define quem será o cliente atual do sistema. Nesse exemplo ela está bem simples, apenas com os campos `id`, `ativo`, `nome`, `cnpj`, `endereco` (para simplificar endereço vai ser String mesmo) mas dependendo de cada necessidade ela pode ser incrementada.
 
+### Empresa.java
+
 A classe `Empresa.java` será criada no pacote `br.com.xpertsistemas.loja.modelo.controleacesso`:
 
 ```java
@@ -77,6 +79,8 @@ Lembre-se de gerar os `getters` e `setters` e sobre sobrescrever o `equals` e `h
 
 Após criar classe `Empresa.java`, deve-se gerar o CRUD a partir do **maker**, para isso utilize o tutorial [Passo a passo da geração de classes](https://github.com/xpert-framework/xpert-framework/wiki/Gera%C3%A7%C3%A3o-de-C%C3%B3digo-(CRUD)-com-o-Xpert-Maker#passo-a-passo-da-gera%C3%A7%C3%A3o-de-classes-via-componente-swing).
 
+### Usuario.java
+
 Alterando a classe `Usuario.java` e criar o campo `empresa`:
 
 ```java
@@ -105,6 +109,8 @@ public Class getEmpresa() {
 }
 ```
 
+### formCreateUsuario
+
 Alterar `formCreateUsuario.xhtml` (dentro de `{páginas web}/view/controleAcesso/usuario`) e adicionar o combobox de empresa:
 
 ```xml
@@ -122,6 +128,8 @@ Alterar `formCreateUsuario.xhtml` (dentro de `{páginas web}/view/controleAcesso
 
 Esse trecho acima pode ser adicionado logo antes da `<div class="row">` que possui o campo `nome`. Perceba que o `rendered="#{sessaoUsuarioMB.user.superUsuario}"` faz com que esse combo apareça apenas para o super usuário.
 
+### listUsuario.xhtml
+
 Alterar o `listUsuario.xhtml` para incluir a coluna da empresa:
 
 ```xml
@@ -135,6 +143,8 @@ Alterar o `listUsuario.xhtml` para incluir a coluna da empresa:
 </p:column>
 ```
 
+### UsuarioBO.java
+
 Alterar a classe `UsuarioBO.java`, logo no início do método `save(Usuario usuario)`:
 
 após o `boolean novo = usuario.getId() == null;` inserir:
@@ -147,6 +157,8 @@ if(novo && usuarioLogado.isSuperUsuario() == false){
 	usuario.setEmpresa(usuarioLogado.getEmpresa());
 }
 ```
+
+### UsuarioMB.java
 
 Na classe `UsuarioMB.java`, devemos colocar algumas verificações:
 
@@ -179,7 +191,9 @@ public List<Restriction> getDataModelRestrictions() {
 }
 ```
 
-## Alterando o SessaoUsuarioMB
+## Alterando o SessaoUsuarioMB e SessaoUtils
+
+### SessaoUsuarioMB.java
 
 Na classe `SessaoUsuarioMB.java` criar os atributos:
 
@@ -211,6 +225,8 @@ if (user.isSuperUsuario() == false) {
 }
 ```
 
+### SessaoUtils.java
+
 Na classe `SessaoUtils.java` (pacote `util`) adicionar o seguinte método:
 
 ```java
@@ -227,6 +243,8 @@ public static Empresa getEmpresa() {
 ```
 
 ## Alterando as páginas XHTML
+
+### home.xhtml
 
 Na página `home.xhtml` iremos colocar um combobox para a seleção de empresas (lembrando que apenas o super usuário pode selecionar a empresa).
 
@@ -251,6 +269,8 @@ Para isso no arquivo `home.xhtml` (pasta `view`), logo abaixo de `<div class="co
 	</h:panelGroup>
 </div>
 ```
+
+### mainTemplate.xhtml
 
 No arquivo `mainTemplate.xhtml` (pasta `template`), logo abaixo de  `<h:outputText value="#{sessaoUsuarioMB.user.nome}"/>` adicionar:
 
