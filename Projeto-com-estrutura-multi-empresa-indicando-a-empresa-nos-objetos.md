@@ -559,7 +559,7 @@ Lembre-se desses passos, eles são importantes para as futuras gerações de CRU
 
 Seguindo os passos acima, essas alterações para o CRUD de `TipoProduto.java`:
 
-**1** - Sobrescrever o método `init()` do **TipoProdutoMB** para que seja verificado se o objeto atual pertence a empresa do usuário logado:
+**1** - Sobrescrever o método `init()` do `TipoProdutoMB.java` para que seja verificado se o objeto atual pertence a empresa do usuário logado:
 
 ```java
 @Override
@@ -574,7 +574,7 @@ public void init() {
 }
 ```
 
-**2** - Sobrescrever o método `getDataModelRestrictions()` do **TipoProdutoMB** para que ele retorne as restrições da empresa atual:
+**2** - Sobrescrever o método `getDataModelRestrictions()` do `TipoProdutoMB.java` para que ele retorne as restrições da empresa atual:
 
 ```java
 @Override
@@ -586,7 +586,7 @@ public List<Restriction> getDataModelRestrictions() {
 }
 ```
 
-**3** - Sobrescrever o método `save(Objeto objeto)` do **TipoProdutoBO** para setar a empresa ao salvar um novo registro:
+**3** - Sobrescrever o método `save(TipoProduto tipoProduto)` do `TipoProdutoBO.java` para setar a empresa ao salvar um novo registro:
 
 ```java
 @Override
@@ -600,12 +600,67 @@ public void save(TipoProduto tipoProduto) throws BusinessException {
 
 **4** - Apagar as referências de empresa nos XHTML:
 
-1. formCreateTipoProduto
-1. listProduto
-1. detailProduto
+1. formCreateTipoProduto.xhtml
+1. listTipoProduto.xhtml
+1. detailTipoProduto.xhtml
 
 **5** - Adicionar a entidade no método `addRestriction(Class entity)` do `FindAllBean.java`:
 
 ```java
 addRestriction(TipoProduto.class, entity, "nome");
+```
+
+### Geração do CRUD de Produto.java
+
+Seguindo os mesmos passo de `TipoProduto.java`, para alterar o CRUD de `Produto.java`:
+
+**1** - Sobrescrever o método `init()` do `ProdutoMB.java` para que seja verificado se o objeto atual pertence a empresa do usuário logado:
+
+```java
+@Override
+public void init() {
+	//se nao for super usuario verificar se o objeto atual eh o da empresa atual
+	if (!SessaoUtils.isSuperUsuario()) {
+		//caso a empresa da sessao seja diferente do objeto atual, limpar o objeto
+		if (getEntity() != null && !SessaoUtils.getEmpresa().equals(getEntity().getEmpresa())) {
+			setEntity(new Produto());
+		}
+	}
+}
+```
+
+**2** - Sobrescrever o método `getDataModelRestrictions()` do `ProdutoMB.java` para que ele retorne as restrições da empresa atual:
+
+```java
+@Override
+public List<Restriction> getDataModelRestrictions() {
+	//apenas os objetos da empresa atual
+	Restrictions restrictions = new Restrictions();
+	restrictions.add("empresa", SessaoUtils.getEmpresa());
+	return restrictions;
+}
+```
+
+**3** - Sobrescrever o método `save(Produto produto)` do `ProdutoBO.java` para setar a empresa ao salvar um novo registro:
+
+```java
+@Override
+public void save(Produto produto) throws BusinessException {
+	if(produto.getId() == null){
+		produto.setEmpresa(SessaoUtils.getEmpresa());
+	}
+	super.save(produto); 
+}
+```
+
+**4** - Apagar as referências de empresa nos XHTML:
+
+1. formCreateProduto.xhtml
+1. listProduto.xhtml
+1. detailProduto.xhtml
+
+**5** - Adicionar a entidade no método `addRestriction(Class entity)` do `FindAllBean.java`:
+
+```java
+addRestriction(Produto.class, entity, "nome");
 ```
