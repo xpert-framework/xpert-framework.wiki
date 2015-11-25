@@ -172,5 +172,38 @@ public class Produto implements Serializable {
 }
 ```
 
+## Alterando o CRUD de usuários
 
+No cadastro de usuários existirá a seguinte regra, caso o usuário logado no sistema seja super usuário então pode-se selecionar a empresa, senão a empresa será a empresa atual da sessão.
 
+Adicionar no `messages.properties`:
+
+```properties
+usuario.empresa=Empresa
+required.empresa=Empresa é Obrigatório
+```
+
+Na classe `ClassMB.java` adicionar o seguinte método:
+
+```java
+public Class getEmpresa() {
+    return Empresa.class;
+}
+```
+
+Alterar `formCreateUsuario.xhtml` (dentro de `{páginas web}/view/controleAcesso/usuario`) e adicionar o combobox de empresa:
+
+```xml
+<div class="row">
+	<h:panelGroup layout="block"  styleClass="form-group col-lg-6 col-md-12 col-sm-12 col-xs-12"  rendered="#{sessaoUsuarioMB.user.superUsuario}">
+		<h:outputLabel value="* #{msg['usuario.empresa']}:" />
+		<h:selectOneMenu value="#{usuarioMB.entity.empresa}" converter="entityConverter" styleClass="form-control" required="true" requiredMessage="#{msg['required.empresa']}">
+			<f:selectItem itemLabel="#{xmsg.select}"/>
+			<f:selectItems value="#{findAllBean.get(classMB.empresa)}"
+						   var="empresa" itemLabel="#{empresa.nome}"/>
+		</h:selectOneMenu>
+	</h:panelGroup>
+</div>
+```
+
+(Esse trecho acima pode ser adicionado logo antes da `<div class="row">` que possui o campo `nome`)
