@@ -420,6 +420,7 @@ public class FindAllBean extends com.xpert.faces.bean.FindAllBean {
 Nessa classe o que vai mais importante são os seguintes trechos:
 
 **1** - O bloco `static`, nesse trecho adicionar as classes que **não possuem** da restrição de empresa
+
 **2** - O método `addRestriction(Class entity)`, aqui serão adicionados as entidades que **possuem** restrição de empresa. 
 
 Exemplo: 
@@ -539,10 +540,12 @@ Com o CRUD gerado, deve-se seguir os passos abaixo para que as entidades sejam f
 
 **4** - Apagar as referências de empresa nos XHTML:
 
-* formCreate{entidade}.xhtml 
-* list{entidade}.xhtml
-* detail{entidade}.xhtml
+|Nome do XHTML | Descrição |
+|--------------|-----------|
+`formCreate{entidade}.xhtml ` | Nesse caso o `h:selectOneMenu` gerado para empresa não é necessário, pois a empresa será setada no BO)
+`list{entidade}.xhtml` | Aqui não faz muito sentido lista a empresa
+`detail{entidade}.xhtml` | Aqui não faz muito sentido lista a empresa, já que é a da sessão
+
+`Observação:` Para facilitar esse passo, basta pesquisar pelo atributo `empresa` nos XHTML, exemplo PessoaMB, basta pequisar por `#{pessoaMB.entity.empresa}` e no listPessoa.xhtml a coluna que possui `#{pessoa.empresa}`
 
 **5** - Adicionar a entidade no método `addRestriction(Class entity)` do `FindAllBean.java`
-
-
