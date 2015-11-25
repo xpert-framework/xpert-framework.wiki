@@ -16,8 +16,74 @@ O projeto possuirá as seguintes características:
 * Cada usuário será vinculado a **UMA** empresa, sendo que a empresa pode ter **N** usuários
 * Existe a possibilidade de se criar um **super usuário**, e ele tem acesso a visualizar todos os dados. Este usuário deve ser considerado como o administrador do sistema
 
+## Criação do projeto
+
+Para criar o projeto basta seguir a documentação como descrito na seção [Criando um projeto a partir do arquétipo maven](https://github.com/xpert-framework/xpert-framework/wiki/Arqu%C3%A9tipo-para-cria%C3%A7%C3%A3o-de-projeto#criando-um-projeto-a-partir-do-arqu%C3%A9tipo-maven) nesse exemplo o nome do projeto será `loja` e o nome dos pacotes `br.com.xpertsistemas.loja`.
+
 ## Classes modelo
 
-A classe base do projeto será a classe Empresa.java, esta classe define quem será o cliente atual do sistema. Nesse exemplo ela está bem simples, apenas com os campos id, ativo, nome, cnpj, endereco (sendo String mesmo) mas dependendo de cada necessidade ela pode ser incrementada.
+A classe base do projeto será a classe `Empresa.java`, esta classe define quem será o cliente atual do sistema. Nesse exemplo ela está bem simples, apenas com os campos `id`, `ativo`, `nome`, `cnpj`, `endereco` (para simplificar endereço vai ser String mesmo) mas dependendo de cada necessidade ela pode ser incrementada.
+
+A classe `Empresa.java` será criada no pacote `br.com.xpertsistemas.loja.modelo.controleacesso`:
+
+```java
+package br.com.xpertsistemas.loja.modelo.controleacesso;
+
+import java.io.Serializable;
+import javax.persistence.*;
+import javax.validation.constraints.Size;
+import org.hibernate.validator.constraints.NotBlank;
+
+@Entity
+public class Empresa implements Serializable {
+
+    @Id
+    @SequenceGenerator(name = "Empresa", allocationSize = 1, sequenceName = "empresa_id_seq")
+    @GeneratedValue(generator = "Empresa")
+    private Long id;
+
+    @Size(max = 200)
+    @NotBlank
+    private String nome;
+
+    @Size(max = 14)
+    @NotBlank
+    private String cnpj;
+
+    @Size(max = 200)
+    @NotBlank
+    private String endereco;
+
+    private boolean ativo = true;
+
+    public Empresa() {
+    }
+
+    //Atenção! gerar os getters e setters pela IDE
+    //sobrescrever o equals e hashcode, marcando apenas o campo "id"
+
+    @Override
+    public String toString() {
+        return nome;
+    }
+
+}
+```
+
+Lembre-se de gerar os `getters` e `setters` e sobre sobrescrever o `equals` e `hashcode`, marcando apenas o campo `id`.
+
+Alterando a classe `Usuario.java` e criar o campo `empresa`:
+
+```java
+@ManyToOne
+private Empresa empresa;
+```
+
+Nesse caso não será necessário colocar o `@NotNull` em `empresa`, pois o super usuário não possui empresa. Não esqueça os `getters` e `setters`.
+
+Para esse exemplo iremos criar 2 classes modelo para testar o nosso multi-empresa, as classes `TipoProduto.java` e `Produto.java`, ambas as classes possuirão o atributo `empresa`, sendo assim cada empresa terá seus tipos de produto e seus respectivos produtos, de maneira uma empresa não veja os produtos de outra empresa.
+
+
+
 
 
