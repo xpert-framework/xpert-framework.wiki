@@ -243,6 +243,19 @@ public static Empresa getEmpresa() {
 }
 ```
 
+Caso não exista o método `isSuperUsuario()` na classe `SessaoUtils.java`, este deve ser criado:
+
+```java
+/**
+ *
+ * @return se o usuario da sessao eh um super usuario
+ */
+public static boolean isSuperUsuario() {
+	Usuario usuario = getUser();
+	return usuario != null && usuario.isSuperUsuario();
+}
+```
+
 ## Alterando as páginas XHTML
 
 ### home.xhtml
@@ -285,7 +298,10 @@ No arquivo `mainTemplate.xhtml` (pasta `template`), logo abaixo de  `<h:outputTe
 
 O trecho acima vai fazer com que seja listado o nome da empresa atual logo no template, assim o usuário vai saber a empresa atual.
 
+
 ## Criando os CRUDs que utilizarão a empresa
+
+Até agora o que foi feito, basicamente foi para configurar o projeto para a estrutura multi-empresa, agora com o projeto configurado, já podemos criar os nossos CRUDs.
 
 ### Classes Modelo
 
