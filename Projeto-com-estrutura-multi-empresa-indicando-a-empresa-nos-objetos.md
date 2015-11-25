@@ -171,7 +171,9 @@ public void init() {
 @Override
 public List<Restriction> getDataModelRestrictions() {
 	if (!SessaoUtils.isSuperUsuario()) {
-		return new Restrictions().add("empresa", SessaoUtils.getEmpresa());
+		Restrictions restrictions = new Restrictions();
+		restrictions.add("empresa", SessaoUtils.getEmpresa());
+		return restrictions;
 	}
 	return null;
 }
