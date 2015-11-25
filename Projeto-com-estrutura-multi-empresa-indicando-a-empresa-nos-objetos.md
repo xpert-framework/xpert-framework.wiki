@@ -54,6 +54,9 @@ public class Empresa implements Serializable {
     @NotBlank
     private String endereco;
 
+    @OneToMany(mappedBy = "empresa")
+    private List<Usuario> usuarios;
+
     private boolean ativo = true;
 
     public Empresa() {
