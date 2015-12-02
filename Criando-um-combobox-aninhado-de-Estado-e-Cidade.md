@@ -170,7 +170,7 @@ put(Estado.class, "sigla");
 
 Por padrão o xpert-framwork ao gerar o CRUD vai inserir apenas um combobox (`h:selectOneMenu`) com uma lista geral de cidades, o que não é algo muito amigável. Então vamos alterar e transformar em 2 combos, o primeiro com os estados e o segundo com as cidades do estado selecionado.
 
-Para isso apague o combobox gerado automaticamente e insera os 2 combos abaixo:
+Para isso apague o combobox gerado automaticamente e insira os 2 combos abaixo:
 
 ```xml
 <div class="form-group col-lg-1 col-md-6 col-sm-6 col-xs-12">
