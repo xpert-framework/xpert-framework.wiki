@@ -1,6 +1,11 @@
-**FacesMessageUtils** `com.xpert.faces.utils` é uma classe de utilitários para exibição de mensagens na View.
+- [Utilização Básica](https://github.com/xpert-framework/xpert-framework/wiki/Exibindo-mensagem-com-o-FacesMessageUtils#utiliza%C3%A7%C3%A3o-b%C3%A1sica)
+- [Passagem de Parâmetros na mensagem](https://github.com/xpert-framework/xpert-framework/wiki/Exibindo-mensagem-com-o-FacesMessageUtils#passagem-de-par%C3%A2metros-na-mensagem)
+- [Business Exception em um FacesMessagesUtils](https://github.com/xpert-framework/xpert-framework/wiki/Exibindo-mensagem-com-o-FacesMessageUtils#business-exception-em-um-facesmessagesutils)
+- [Verificação se existe mensagem adicionada](https://github.com/xpert-framework/xpert-framework/wiki/Exibindo-mensagem-com-o-FacesMessageUtils#verifica%C3%A7%C3%A3o-se-existe-mensagem-adicionada)
 
 ## Utilização Básica
+
+**FacesMessageUtils** `com.xpert.faces.utils` é uma classe de utilitários para exibição de mensagens na View.
 
 Informação
 ```java
