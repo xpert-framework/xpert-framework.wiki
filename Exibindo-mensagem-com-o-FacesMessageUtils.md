@@ -44,3 +44,17 @@ public void save(Pessoa pessoa){
 	}
 }
 ```
+## Verificação se existe mensagem adicionada
+
+Para verificar se existe mensagem adicionada no `FacesContext`, pode-se utlizar o método `hasMessage()`:
+
+```java
+FacesMessageUtils.hasMessage()
+```
+
+Para verificar se existe mensagem de um Severity específico, pode-se passar o o FacesMessages.Severity por parâmatro:
+
+```java
+FacesMessageUtils.hasMessage(FacesMessage.SEVERITY_INFO)
+```
+
