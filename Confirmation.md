@@ -1,6 +1,4 @@
-## Confirmation
-
-Componente para exibir uma confirmação da ação feita a partir de um `commandButton` ou `commandLink`. Sua idéia é semelhante a de um “confirm” do javascript, porém integrado com os componentes command ajax e não ajax.
+Componente para exibir uma confirmação da ação feita a partir de um `commandButton` ou `commandLink`. Sua idéia é semelhante a de um `confirm` do javascript, porém integrado com os componentes command ajax e não ajax.
 
 **Atributos**
 
