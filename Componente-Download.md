@@ -28,5 +28,3 @@ public class DownloadMB {
     }
 }
 ```
-<h2 id="filter-on-enter">Filter On Enter</h2>
-Componente para limitar a consulta do componente dataTable do primefaces quando se utiliza a opção `filterBy` da coluna a ser realizada apenas quando se aperta o _Enter_.
