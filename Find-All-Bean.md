@@ -1,4 +1,4 @@
-Para consultas genéricas o xpert-framework disponibiliza a classe FindAllBean, através dela é possível fazer consultas das entidades mapeadas.
+Para consultas genéricas o xpert-framework disponibiliza a classe `FindAllBean`, através dela é possível fazer consultas das entidades mapeadas.
 Ele é muito útil por exemplo na geração de código do módulo xpert-maker, onde para os atributos mapeados com `@ManyToOne` ou `@ManyToMany` são criados componentes `h:selectOne`, e eles já são preenchidos do banco de dados.
 
 **Exemplo de implementação**
