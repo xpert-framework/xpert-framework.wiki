@@ -1,5 +1,3 @@
-## BooleanSelectItens
-
 Esse managed bean é um útilitário para se recuperar os valores boleanos quando necessários em uma página.
 
 **BooleanSelectItens**
