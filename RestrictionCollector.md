@@ -109,5 +109,8 @@ Para se utilizar o `x:restriction` com o valores `java.math.BigDecimal`, deve-se
 
 Nesse exemplo acima a expressão `#{salary}` não precisa existir o JSF jogará no escopo de requisição.
 
-
 ### Componente x:restrictionCollector
+
+O Componente `x:restrictionCollector` adiciona um ActionListener `javax.faces.event.ActionListener`
+
+
