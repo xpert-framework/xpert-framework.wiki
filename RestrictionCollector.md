@@ -12,9 +12,9 @@ Nome | Valor Padrão | Tipo | Descrição
 ----------|-----------|-------|-----------|
 addTo | | LazyDataModelImpl ou List<Restriction> ou Restrictions | Este atributo define quem receberá a restrição quando esta for submetiida
 property | | String | Define a propriedade a ser usada na `Restriction`, essa propriedade deve ser um nome que exista para qua a consulta seja feita através do JPA
-type | "eq" | String | Tipo de restrição a ser usada. Abaixo segue os possíveis tipos.
+type | eq | String | Tipo de restrição a ser usada. Abaixo segue os possíveis tipos.
 ilike | true | Boolean | Define se nas consultas usando "like" o "ilike" deve ser usado, ou seja, se deve-se desprezar se a String é caixa alta ou caixa baixa
-likeType | "both" | String | Define o tipo de "like" a ser usado. Os possívels valores são: **"begin"** (que comece com), **"end"** (que termine com) e **"both"** (que comece ou termine com)
+likeType | both | String | Define o tipo de "like" a ser usado. Os possívels valores são: **"begin"** (que comece com), **"end"** (que termine com) e **"both"** (que comece ou termine com)
 temporalType | | String | Define o `TemporalType` a ser usado pela query do JPA. Os valores possíveis são: **"date"**, **"time"** e **"timestamp"**
 
 
@@ -99,7 +99,7 @@ Mais informações aqui: https://docs.oracle.com/javaee/7/tutorial/jsf-page-core
 
 **Utilização com o valores java.math.BigDecimal**
 
-Para se utilizar o x:restriction com o valores java.math.BigDecimal, deve-se utilizar o `f:convertNumber`, mas como não é necessário definir o value do "input" o JSF não sabe para qual tipo deve ser convertido, para forçar que seja BigDecimal, basta acrescentar o atributo "value" como mostrado abaixo:
+Para se utilizar o `x:restriction` com o valores `java.math.BigDecimal`, deve-se utilizar o `f:convertNumber`, mas como não é necessário definir o value do "input" o JSF não sabe para qual tipo deve ser convertido e isso pode gerar conversões inesperadas como `java.lang.Long`. Utilizar o converter `javax.faces.BigDecimal` também não resolve o problema pois ele não faz a conversão considerando o Locale, sendo assim para forçar que seja BigDecimal, basta acrescentar o atributo "value" como mostrado abaixo:
 
 ```xml
 <p:inputText value="#{salary}">  
