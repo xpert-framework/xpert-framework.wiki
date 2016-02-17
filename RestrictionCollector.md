@@ -102,9 +102,9 @@ Mais informações aqui: https://docs.oracle.com/javaee/7/tutorial/jsf-page-core
 Para se utilizar o `x:restriction` com o valores `java.math.BigDecimal`, deve-se utilizar o `f:convertNumber`, mas como não é necessário definir o value do "input" o JSF não sabe para qual tipo deve ser convertido e isso pode gerar conversões inesperadas como `java.lang.Long`. Utilizar o converter `javax.faces.BigDecimal` também não resolve o problema pois ele não faz a conversão considerando o Locale, sendo assim para forçar que seja BigDecimal, basta acrescentar o atributo "value" como mostrado abaixo:
 
 ```xml
-<p:inputText value="#{salary}">  
+<x:inputNumber value="#{salary}">  
     <x:restriction property="salary" />  
-</p:inputText> 
+</x:inputNumber> 
 ```
 
 Nesse exemplo acima a expressão `#{salary}` não precisa existir o JSF jogará no escopo de requisição.
