@@ -12,11 +12,29 @@ Nome | Valor Padrão | Tipo | Descrição
 ----------|-----------|-------|-----------|
 addTo | | `LazyDataModelImpl` ou `List<Restriction>` ou `Restrictions` | Este atributo define quem receberá a restrição quando esta for submetida
 property | | String | Define a propriedade a ser usada na `Restriction`, essa propriedade deve ser um nome que exista para qua a consulta seja feita através do JPA
-type | eq | String | Tipo de restrição a ser usada. Abaixo segue os possíveis tipos.
+type | eq | String | Tipo de restrição a ser usada. Abaixo segue os possíveis tipos. Os tipos possíveis são `eq`, `ne`, `gt`, `lt`, `gte`, `lte`, `like`, `notlike`, `in`, `notin`, `null`, `notnull`. O valor padrão é `eq`
 ilike | true | Boolean | Define se nas consultas usando "like" o "ilike" deve ser usado, ou seja, se deve-se desprezar se a String é caixa alta ou caixa baixa
-likeType | both | String | Define o tipo de "like" a ser usado. Os possívels valores são: **"begin"** (que comece com), **"end"** (que termine com) e **"both"** (que comece ou termine com)
-temporalType | | String | Define o `TemporalType` a ser usado pela query do JPA. Os valores possíveis são: **"date"**, **"time"** e **"timestamp"**
+likeType | both | String | Define o tipo de "like" a ser usado. Os possívels valores são: `begin` (que comece com), `end` (que termine com) e `both` (que comece ou termine com)
+temporalType | | String | Define o `TemporalType` a ser usado pela query do JPA. Os valores possíveis são: `date`, `time` e `timestamp`
 
+**Tipos possíves de restrição**
+
+Tipo| RestrictionType | Descrição
+----------|-----------|-------|
+eq | EQUALS |  Igual a
+ne | NOT_EQUALS |  Diferente de
+gt | GREATER_THAN |  Maior que
+lt | LESS_THAN |  Menor que
+gte | GREATER_EQUALS_THAN | Maior ou igual a  
+lte | LESS_EQUALS_THAN |  Menor ou igual a
+like | LIKE |  Que contenha
+notlike | NOT_LIKE |  Que não contenha
+in | IN |  que estejam contidos em
+notin | NOT_IN |  que não estejam contidos em
+null | NULL |  Que seja null
+notnull | NOT_NULL |  Que não seja null
+
+Mais informações sobres as Restrictions podem ser encontradas na [seção de Restrictions](https://github.com/xpert-framework/xpert-framework/wiki/Restrictions)
 
 **Utilização**
 
