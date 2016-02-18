@@ -10,7 +10,7 @@ Esse componente indica quais serão os filtros de entrada que serão enviados pa
 
 Nome | Valor Padrão | Tipo | Descrição
 ----------|-----------|-------|-----------|
-addTo | | LazyDataModelImpl ou List<Restriction> ou Restrictions | Este atributo define quem receberá a restrição quando esta for submetiida
+addTo | | `LazyDataModelImpl` ou `List<Restriction>` ou `Restrictions` | Este atributo define quem receberá a restrição quando esta for submetida
 property | | String | Define a propriedade a ser usada na `Restriction`, essa propriedade deve ser um nome que exista para qua a consulta seja feita através do JPA
 type | eq | String | Tipo de restrição a ser usada. Abaixo segue os possíveis tipos.
 ilike | true | Boolean | Define se nas consultas usando "like" o "ilike" deve ser usado, ou seja, se deve-se desprezar se a String é caixa alta ou caixa baixa
@@ -111,6 +111,22 @@ Nesse exemplo acima a expressão `#{salary}` não precisa existir o JSF jogará 
 
 ### Componente x:restrictionCollector
 
-O Componente `x:restrictionCollector` adiciona um ActionListener `javax.faces.event.ActionListener`
+O Componente `x:restrictionCollector` adiciona um ActionListener `javax.faces.event.ActionListener`, nele é possível definir quem vai receber as restrições que foram definidas no `<x:restriction>`.
 
+**Atributos**
+
+Nome | Valor Padrão | Tipo | Descrição
+----------|-----------|-------|-----------|
+addTo | | `LazyDataModelImpl` ou `List<Restriction>` ou `Restrictions` | Este atributo define quem receberá a restrição quando esta for submetida
+debug | false | Boolean | Ao definir a opção `debug="true"` o componente irá gerar logs das restrições que estão sendo adicionadas e querys geradas. Útil para o desenvolvedor saber o que está acontecendo.
+
+**Utilização**
+
+Ele deve ser adicionado a algum componente que aceite `ActionListener` como `commandButton`, ou `commandLink`:
+
+```xml
+<p:commandButton value="Filter" process="@form" update="@form"  >  
+   <x:restrictionCollector addTo="#{restrictionComponentMB.dataModelPersonWithJoin}"  />  
+</p:commandButton>  
+```
 
