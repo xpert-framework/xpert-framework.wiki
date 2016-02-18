@@ -229,7 +229,7 @@ Nesse exemplo serão colocados 2 filtros:
 1. "code" que será um `p:inputMask`, como no modelo ele é um `java.lang.Long`, será necessário adicionar o converter `javax.faces.Long`
 1. "name" que será um simples `p:inputText` com o tipo de restrição `like`
 
-[[restriction-collector-example-1.PNG]]
+[[restriction-collector-example-1.png]]
 
 ```xml
 <h:form id="formSimpleExample">  
@@ -277,7 +277,7 @@ Nesse exemplo serão colocados um filtro para "status" e dois filtros de data de
 1. "birthday" que será um `p:calendar` com o tipo de restrição `gte` (maior ou igual a)
 1. "birthday" que será um `p:calendar` com o tipo de restrição `lte` (menor ou igual a)
 
-[[restriction-collector-example-2.PNG]]
+[[restriction-collector-example-2.png]]
 
 ```xml
 <h:form>  
