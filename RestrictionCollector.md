@@ -281,7 +281,7 @@ Nesse exemplo serão colocados um filtro para "status" e dois filtros de data de
   
     <h:panelGrid columns="2" >  
   
-        <h:outputLabel value="* Status:"/>  
+        <h:outputLabel value="Status:"/>  
         <h:selectManyCheckbox  converter="omnifaces.GenericEnumConverter" required="true" requiredMessage="Status is required" >  
             <x:restriction property="status" type="in"  />  
             <f:selectItems value="#{findAllBean.get(classMB.status)}"   
@@ -289,7 +289,7 @@ Nesse exemplo serão colocados um filtro para "status" e dois filtros de data de
                            itemLabel="#{status}"/>  
         </h:selectManyCheckbox>  
   
-        <h:outputLabel value="** Birthday:"/>  
+        <h:outputLabel value="Birthday:"/>  
         <h:panelGrid columns="3">  
             <p:calendar value="#{restrictionComponentMB.personVO.birthdayBegin}">  
                 <x:restriction property="birthday" type="gte" />  
