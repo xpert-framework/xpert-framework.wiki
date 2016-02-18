@@ -145,6 +145,12 @@ Nome | Valor Padrão | Tipo | Descrição
 addTo | | `LazyDataModelImpl` ou `List<Restriction>` ou `Restrictions` | Este atributo define quem receberá a restrição quando esta for submetida
 debug | false | Boolean | Ao definir a opção `debug="true"` o componente irá gerar logs das restrições que estão sendo adicionadas e querys geradas. Útil para o desenvolvedor saber o que está acontecendo.
 
+**Ordenação das restrições**
+
+A ordenação das restrições será conforme sua posição no XHTML (considerando a leitura de cima para baixo). Assim, se na tela view primeiro o "codigo", depois "nome", na query gerada essa mesma ordem será considerada (`where codigo = ? and nome = ?`).
+
+Então caso exista algum índice no banco de dados que utilize essa ordem no "where" deve-se atentar para ordem na view.
+
 **Utilização**
 
 Ele deve ser adicionado a algum componente que aceite `ActionListener` como `commandButton`, ou `commandLink`:
