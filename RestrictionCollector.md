@@ -229,6 +229,8 @@ Nesse exemplo serão colocados 2 filtros:
 1. "code" que será um `p:inputMask`, como no modelo ele é um `java.lang.Long`, será necessário adicionar o converter `javax.faces.Long`
 1. "name" que será um simples `p:inputText` com o tipo de restrição `like`
 
+[[restriction-collector-example-1.PNG]]
+
 ```xml
 <h:form id="formSimpleExample">  
   
@@ -274,6 +276,8 @@ Nesse exemplo serão colocados um filtro para "status" e dois filtros de data de
 1. "status" que será um `h:selectManyCheckbox ` com o tipo de restrição `in` , como no modelo é um `enum` então deve-se utilizar um conversor apropriado, que nesse caso será o `omnifaces.GenericEnumConverter` do framework `omnifaces`
 1. "birthday" que será um `p:calendar` com o tipo de restrição `gte` (maior ou igual a)
 1. "birthday" que será um `p:calendar` com o tipo de restrição `lte` (menor ou igual a)
+
+[[restriction-collector-example-2.PNG]]
 
 ```xml
 <h:form>  
