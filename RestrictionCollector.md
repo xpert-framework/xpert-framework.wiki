@@ -1,3 +1,8 @@
+- [Componente x:restriction](https://github.com/xpert-framework/xpert-framework/wiki/RestrictionCollector#componente-xrestriction)
+- [Componente x:restrictionCollector](https://github.com/xpert-framework/xpert-framework/wiki/RestrictionCollector#componente-xrestrictioncollector)
+- [Exemplos](https://github.com/xpert-framework/xpert-framework/wiki/RestrictionCollector#exemplos)
+
+
 **RestritionCollector** é um componente para adicionar restrições em Listas e em `LazyDataModel`. Esse componente facilita a customização de filtros e permite se fácil a implementação de filtros que sejam fora coluna da tabela do primefaces.
 
 Existem 2 componentes para isso  o `x:restriction` e `x:restrictionCollector`
