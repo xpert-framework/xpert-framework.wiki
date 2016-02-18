@@ -130,3 +130,112 @@ Ele deve ser adicionado a algum componente que aceite `ActionListener` como `com
 </p:commandButton>  
 ```
 
+## Exemplos
+
+Nesse exemplo será utilizado uma entidade `Person.java` e o managed bean `RestrictionComponentMB.java` (que possue apenas um `LazyDataModelImpl`):
+
+**Person.java**
+
+```java
+@Entity  
+public class Person implements Serializable {  
+  
+    @Id  
+    @GeneratedValue(strategy = GenerationType.AUTO)  
+    private Long id;  
+  
+    @NotNull
+    private Long code;  
+  
+    @NotBlank  
+    private String name;  
+
+    private BigDecimal salary;  
+  
+    @NotNull  
+    @Temporal(TemporalType.DATE)  
+    private Date birthday;  
+  
+    @NotNull  
+    @Enumerated(EnumType.STRING)  
+    private Status status;  
+  
+    @NotNull  
+    @ManyToOne(fetch = FetchType.LAZY)  
+    private Group group;  
+  
+    //getters and setters  
+}  
+
+```
+
+**RestrictionComponentMB.java**
+
+```java
+@ManagedBean  
+@ViewScoped  
+public class RestrictionComponentMB implements Serializable {  
+  
+    @EJB  
+    private PersonDAO personDAO;  
+    private LazyDataModelImpl<Person> dataModelPerson;    
+  
+    @PostConstruct  
+    public void init() {  
+  
+        //data model simple  
+        dataModelPerson = new LazyDataModelImpl("name", personDAO);    
+    }  
+  
+    //getters and setters       
+}  
+```
+
+**XHTML**
+
+Nesse exemplo serão colocados 2 filtros:
+
+* "code" que será um `p:inputMask`, como no modelo ele é um java.lang.Long, será necessário adicionar o converter `javax.faces.Long`
+* "name" que será um simples `p:inputText` com o tupo de restrição `like`
+
+```xml
+<h:form id="formSimpleExample">  
+  
+    <p:messages/>  
+    <h:panelGrid columns="2">  
+  
+        <h:outputLabel value="Code:"/>  
+        <p:inputMask mask="9?9999" converter="javax.faces.Long" >  
+            <x:restriction property="code" />  
+        </p:inputMask>  
+  
+        <h:outputLabel value="Name:"/>  
+        <p:inputText>  
+            <x:restriction property="name" type="like"  />  
+        </p:inputText>  
+  
+    </h:panelGrid>  
+  
+    <p:commandButton value="Filter" icon="ui-icon-search" process="@form" update="@form"  >  
+        <x:restrictionCollector addTo="#{restrictionComponentMB.dataModelPerson}"  />  
+    </p:commandButton>  
+  
+    <p:commandButton value="Limpar" icon="ui-icon-close" process="@this" update="@form"  action="#{restrictionComponentMB.init}">  
+        <p:resetInput target="@form"/>  
+    </p:commandButton>  
+  
+    <p:dataTable paginator="true" rows="5" paginatorPosition="bottom"  
+                 var="person"  
+                 currentPageReportTemplate="#{restrictionComponentMB.dataModelPerson.currentPageReportTemplate}"  
+                 paginatorTemplate="#{restrictionComponentMB.dataModelPerson.paginatorTemplate}"  
+                 value="#{restrictionComponentMB.dataModelPerson}" lazy="true" >  
+        <p:column headerText="#{msg['person.code']}" sortBy="#{person.code}" >  
+            <h:outputText value=""/>  
+        </p:column>  
+        <p:column headerText="#{msg['person.name']}" sortBy="#{person.name}" >  
+            <h:outputText value="#{person.name}"/>  
+        </p:column>  
+    </p:dataTable>  
+  
+</h:form>  
+```xml
