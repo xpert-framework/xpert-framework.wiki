@@ -191,12 +191,12 @@ public class RestrictionComponentMB implements Serializable {
 }  
 ```
 
-**XHTML**
+**XHTML - Exemplo 1**
 
 Nesse exemplo serão colocados 2 filtros:
 
-* "code" que será um `p:inputMask`, como no modelo ele é um java.lang.Long, será necessário adicionar o converter `javax.faces.Long`
-* "name" que será um simples `p:inputText` com o tupo de restrição `like`
+1. "code" que será um `p:inputMask`, como no modelo ele é um `java.lang.Long`, será necessário adicionar o converter `javax.faces.Long`
+1. "name" que será um simples `p:inputText` com o tipo de restrição `like`
 
 ```xml
 <h:form id="formSimpleExample">  
@@ -220,10 +220,6 @@ Nesse exemplo serão colocados 2 filtros:
         <x:restrictionCollector addTo="#{restrictionComponentMB.dataModelPerson}"  />  
     </p:commandButton>  
   
-    <p:commandButton value="Limpar" icon="ui-icon-close" process="@this" update="@form"  action="#{restrictionComponentMB.init}">  
-        <p:resetInput target="@form"/>  
-    </p:commandButton>  
-  
     <p:dataTable paginator="true" rows="5" paginatorPosition="bottom"  
                  var="person"  
                  currentPageReportTemplate="#{restrictionComponentMB.dataModelPerson.currentPageReportTemplate}"  
@@ -238,4 +234,65 @@ Nesse exemplo serão colocados 2 filtros:
     </p:dataTable>  
   
 </h:form>  
+```
+
+**XHTML - Exemplo 2**
+
+Nesse exemplo serão colocados um filtro para "status" e dois filtros de data de nascimento (pessoas que nasceram entre "filtro 1" e "filtro 2"):
+
+1. "status" que será um `h:selectManyCheckbox ` com o tipo de restrição `in` , como no modelo é um `enum` então deve-se utilizar um conversor apropriado, que nesse caso será o `omnifaces.GenericEnumConverter` do framework `omnifaces`
+1. "birthday" que será um `p:calendar` com o tipo de restrição `gte` (maior ou igual a)
+1. "birthday" que será um `p:calendar` com o tipo de restrição `lte` (menor ou igual a)
+
 ```xml
+<h:form>  
+    <x:modalMessages/>  
+  
+    <h:panelGrid columns="2" >  
+  
+        <h:outputLabel value="* Status:"/>  
+        <h:selectManyCheckbox  converter="omnifaces.GenericEnumConverter" required="true" requiredMessage="Status is required" >  
+            <x:restriction property="status" type="in"  />  
+            <f:selectItems value="#{findAllBean.get(classMB.status)}"   
+                           var="status"  
+                           itemLabel="#{status}"/>  
+        </h:selectManyCheckbox>  
+  
+        <h:outputLabel value="** Birthday:"/>  
+        <h:panelGrid columns="3">  
+            <p:calendar value="#{restrictionComponentMB.personVO.birthdayBegin}">  
+                <x:restriction property="birthday" type="gte" />  
+            </p:calendar>  
+            to  
+            <p:calendar value="#{restrictionComponentMB.personVO.birthdayEnd}">  
+                <x:restriction property="birthday" type="lte"  />  
+            </p:calendar>  
+        </h:panelGrid>  
+  
+    </h:panelGrid>  
+  
+    <p:commandButton value="Filter" icon="ui-icon-search"  process="@form" update="@form" >  
+        <x:restrictionCollector addTo="#{restrictionComponentMB.dataModelPerson}"   />  
+    </p:commandButton>   
+  
+    <p:dataTable paginator="true" rows="5" paginatorPosition="bottom"  
+                 var="person"  
+                 currentPageReportTemplate="#{restrictionComponentMB.dataModelPerson.currentPageReportTemplate}"  
+                 paginatorTemplate="#{restrictionComponentMB.dataModelPerson.paginatorTemplate}"  
+                 value="#{restrictionComponentMB.dataModelPerson}" lazy="true" >  
+        <p:column headerText="Nome" sortBy=""  
+                  >  
+            <h:outputText value="#{person.name}"/>  
+        </p:column>  
+        <p:column headerText="#{msg['person.birthday']}" sortBy="#{person.birthday}" >  
+            <h:outputText value="">  
+                <f:convertDateTime />  
+            </h:outputText>  
+        </p:column>  
+        <p:column headerText="Status" sortBy="#{person.status}"  >  
+            <h:outputText value="#{person.status}"/>  
+        </p:column>  
+    </p:dataTable>  
+  
+</h:form>
+```
