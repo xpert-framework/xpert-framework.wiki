@@ -21,6 +21,7 @@ type | eq | String | Tipo de restrição a ser usada. Abaixo segue os possíveis
 ilike | true | Boolean | Define se nas consultas usando "like" o "ilike" deve ser usado, ou seja, se deve-se desprezar se a String é caixa alta ou caixa baixa
 likeType | both | String | Define o tipo de "like" a ser usado. Os possívels valores são: `begin` (que comece com), `end` (que termine com) e `both` (que comece ou termine com)
 temporalType | | String | Define o `TemporalType` a ser usado pela query do JPA. Os valores possíveis são: `date`, `time` e `timestamp`
+castAs | | String | Define para qual tipo que deve ser feito o "cast" na query. Esse tipo deve ser um dos tipos definidos no hibernate
 
 **Tipos possíves de restrição**
 
@@ -177,6 +178,16 @@ Como se tratam de valores booleanos, o `#{booleanSelectItens}` pode ser utilizad
 </h:selectOneMenu>
 ```
 
+**Usando "castAs"**
+
+Para forçar um "cast" na propriedade, pode-se utilizar o atributo `castAs`. No exemplo abaixo, considerando que a propriedade `code` é do tipo `Long`, então para se fazer uma consulta "like" nela é necessário o cast:
+
+```xml
+<h:outputLabel value="Code:" />
+<p:inputText>
+	<x:restriction property="code" castAs="string" type="like"  />
+</p:inputText>
+```
 
 
 ## Componente x:restrictionCollector
