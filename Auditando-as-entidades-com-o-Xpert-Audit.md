@@ -337,6 +337,13 @@ O **AuditContext** dura apenas a requisição (request-scope), após isso ele é
 AuditContext auditContext = AuditContext.getCurrentInstance();
 ```
 
+Para que os valores sejam salvos no `request-scope` é necessário chamar o método `setActive`, como mostrado abaixo:
+
+```java
+AuditContext context = AuditContext.getCurrentInstance();
+context.setActive(true);
+```
+
 Para acessar a última auditoria:
 
 ```java
