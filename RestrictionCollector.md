@@ -134,6 +134,22 @@ Utilizar o converter `javax.faces.BigDecimal` também não resolve o problema po
 
 Nesse exemplo acima a expressão `#{salary}` não precisa existir o JSF jogará no escopo de requisição.
 
+Exemplo usando uma faixa de salário, maior que "x" e menor que "y":
+
+```xml
+<h:outputLabel value="Salary:" />
+<h:panelGrid columns="3" >
+	<x:inputNumber value="#{salaryBegin}">
+		<x:restriction property="salary" type="gte"  />
+	</x:inputNumber>
+	até
+	<x:inputNumber value="#{salaryEnd}">
+		<x:restriction property="salary" type="lte"  />
+	</x:inputNumber>
+</h:panelGrid>
+```
+
+
 **Usando "null" e "notnull"**
 
 Esses dois tipos de restrição o `null` e o `notnull` devem ser vinculados a valores booleanos, como mostrado abaixo:
