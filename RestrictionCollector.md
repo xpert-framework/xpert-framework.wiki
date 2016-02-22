@@ -178,6 +178,30 @@ Como se tratam de valores booleanos, o `#{booleanSelectItens}` pode ser utilizad
 </h:selectOneMenu>
 ```
 
+**Usando "memberof"**
+
+O tipo `menberof` é útil para quando se utiliza coleções. Exemplo considerando que a classe `Person.java` possua uma lista (`@ManyToMany`) de `Permission.java`, entao para saber se dentro dessa coleção de permissões possui alguma específica pode-se usar esse tipo.
+
+Um detalhe em especial é que para se usar um memberof deve-se usar algum alias no objeto, pois o hibernate (testado na versão 4) não reconhece a propriedade. Para setar o alias do objeto deve-se indicar o JoinBuilder, como mostrado abaixo:
+
+```java
+dataModel = new LazyDataModelImpl("p.name", personDAO);
+dataModel.setJoinBuilder(new JoinBuilder("p"));
+```
+
+Para usar a restrição:
+
+```xml
+<h:outputLabel value="Permission:" />
+<h:selectOneMenu converter="entityConverter" >
+	<x:restriction property="p.permissions" type="memberof" />
+	<f:selectItem itemLabel=""/>
+	<f:selectItems value="#{findAllBean.get(classMB.permission)}" 
+				   var="permission"
+				   itemLabel="#{permission}"/>
+</h:selectOneMenu>
+```
+
 **Usando "castAs"**
 
 Para forçar um "cast" na propriedade, pode-se utilizar o atributo `castAs`. No exemplo abaixo, considerando que a propriedade `code` é do tipo `Long`, então para se fazer uma consulta "like" nela é necessário o cast:
