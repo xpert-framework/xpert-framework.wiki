@@ -134,6 +134,35 @@ Utilizar o converter `javax.faces.BigDecimal` também não resolve o problema po
 
 Nesse exemplo acima a expressão `#{salary}` não precisa existir o JSF jogará no escopo de requisição.
 
+**Usando "null" e "notnull"**
+
+Esses dois tipos de restrição o `null` e o `notnull` devem ser vinculados a valores booleanos, como mostrado abaixo:
+
+```xml
+<h:outputLabel value="Possui Salário:" />
+<h:selectOneMenu converter="javax.faces.Boolean" >
+	<x:restriction property="salary" type="notnull" />
+	<f:selectItem itemLabel="Todos"/>
+	<f:selectItem itemLabel="Sim" itemValue="true"/>
+	<f:selectItem itemLabel="Não" itemValue="false"/>
+</h:selectOneMenu>
+```
+
+Lembrando que seguinte regra será obedecida, um `notnull == false` é equivalente a um `null == true` e vice-versa.
+
+Como se tratam de valores booleanos, o `#{booleanSelectItens}` pode ser utilizado para renderizar o true e false:
+
+```xml
+<h:outputLabel value="Possui Salário:" />
+<h:selectOneMenu converter="javax.faces.Boolean" >
+	<x:restriction property="salary" type="notnull" />
+	<f:selectItem itemLabel="Todos"/>
+	<f:selectItems value="#{booleanSelectItens}" />
+</h:selectOneMenu>
+```
+
+
+
 ## Componente x:restrictionCollector
 
 O Componente `x:restrictionCollector` adiciona um ActionListener `javax.faces.event.ActionListener`, nele é possível definir quem vai receber as restrições que foram definidas no `<x:restriction>`.
