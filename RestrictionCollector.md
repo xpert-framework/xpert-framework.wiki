@@ -11,7 +11,7 @@ Existem 2 componentes para isso  o `x:restriction` e `x:restrictionCollector`
 
 Esse componente indica quais serão os filtros de entrada que serão enviados para o `LazyDataModel` ou para a lista em questão.
 
-**Atributos**
+### Atributos
 
 Nome | Valor Padrão | Tipo | Descrição
 ----------|-----------|-------|-----------|
@@ -23,7 +23,7 @@ likeType | both | String | Define o tipo de "like" a ser usado. Os possívels va
 temporalType | | String | Define o `TemporalType` a ser usado pela query do JPA. Os valores possíveis são: `date`, `time` e `timestamp`
 castAs | | String | Define para qual tipo que deve ser feito o "cast" na query. Esse tipo deve ser um dos tipos definidos no hibernate
 
-**Tipos possíves de restrição**
+### Tipos possíves de restrição
 
 Tipo| RestrictionType | Descrição
 ----------|-----------|-------|
@@ -42,7 +42,7 @@ notnull | NOT_NULL |  Que não seja null
 
 Mais informações sobres as Restrictions podem ser encontradas na [seção de Restrictions](https://github.com/xpert-framework/xpert-framework/wiki/Restrictions)
 
-**Utilização**
+### Utilização
 
 Usando com um `p:inputText`
 
@@ -72,7 +72,7 @@ Utilizando em um **combobox**:
 
 Nesse caso acima foi necessário utilizar o `entityConverter` para que seja feita a conversão para objeto.
 
-**Utilização de valores que não sejam String**
+### Utilização de valores que não sejam String
 
 Como não é necessário indicar o atributo value no input, a conversão padrão será para String, para que se realiza a conversão para outros tipos, deve-se indicar o `converter`, como mostrado abaixo:
 
@@ -121,7 +121,7 @@ Short and short | javax.faces.Short
 
 Mais informações aqui: https://docs.oracle.com/javaee/7/tutorial/jsf-page-core001.htm       
 
-**Utilização com o valores java.math.BigDecimal**
+### Utilização com o valores java.math.BigDecimal
 
 Para se utilizar o `x:restriction` com o valores `java.math.BigDecimal`, deve-se utilizar o `f:convertNumber`, mas como não é necessário definir o value do "input" o JSF não sabe para qual tipo deve ser convertido e isso pode gerar conversões inesperadas como `java.lang.Long`.
 
@@ -151,7 +151,7 @@ Exemplo usando uma faixa de salário, maior que "x" e menor que "y":
 ```
 
 
-**Usando "null" e "notnull"**
+### Restrições "null" e "notnull"**
 
 Esses dois tipos de restrição o `null` e o `notnull` devem ser vinculados a valores booleanos, como mostrado abaixo:
 
@@ -178,7 +178,7 @@ Como se tratam de valores booleanos, o `#{booleanSelectItens}` pode ser utilizad
 </h:selectOneMenu>
 ```
 
-**Usando "memberof"**
+### Restrição "memberof"
 
 O tipo `menberof` é útil para quando se utiliza coleções. Exemplo considerando que a classe `Person.java` possua uma lista (`@ManyToMany`) de `Permission.java`, entao para saber se dentro dessa coleção de permissões possui alguma específica pode-se usar esse tipo.
 
@@ -202,7 +202,7 @@ Para usar a restrição:
 </h:selectOneMenu>
 ```
 
-**Usando "castAs"**
+### Convertendo os valores usando "castAs"
 
 Para forçar um "cast" na propriedade, pode-se utilizar o atributo `castAs`. No exemplo abaixo, considerando que a propriedade `code` é do tipo `Long`, então para se fazer uma consulta "like" nela é necessário o cast:
 
@@ -218,20 +218,20 @@ Para forçar um "cast" na propriedade, pode-se utilizar o atributo `castAs`. No 
 
 O Componente `x:restrictionCollector` adiciona um ActionListener `javax.faces.event.ActionListener`, nele é possível definir quem vai receber as restrições que foram definidas no `<x:restriction>`.
 
-**Atributos**
+### Atributos
 
 Nome | Valor Padrão | Tipo | Descrição
 ----------|-----------|-------|-----------|
 addTo | | `LazyDataModelImpl` ou `List<Restriction>` ou `Restrictions` | Este atributo define quem receberá a restrição quando esta for submetida
 debug | false | Boolean | Ao definir a opção `debug="true"` o componente irá gerar logs das restrições que estão sendo adicionadas e querys geradas. Útil para o desenvolvedor saber o que está acontecendo.
 
-**Ordenação das restrições**
+### Ordenação das restrições
 
 A ordenação das restrições será conforme sua posição no XHTML (considerando a leitura de cima para baixo). Assim, se na tela view primeiro o "codigo", depois "nome", na query gerada essa mesma ordem será considerada (`where codigo = ? and nome = ?`).
 
 Então caso exista algum índice no banco de dados que utilize essa ordem no "where" deve-se atentar para ordem na view.
 
-**Utilização**
+### Utilização
 
 Ele deve ser adicionado a algum componente que aceite `ActionListener` como `commandButton`, ou `commandLink`:
 
