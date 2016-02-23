@@ -200,7 +200,7 @@ Esses dois tipos de restrição o `null` e o `notnull` devem ser vinculados a va
 </h:selectOneMenu>
 ```
 
-Lembrando que seguinte regra será obedecida, um `notnull == false` é equivalente a um `null == true` e vice-versa.
+Lembrando que a seguinte regra será obedecida, um `notnull == false` é equivalente a um `null == true` e vice-versa.
 
 Como se tratam de valores booleanos, o `#{booleanSelectItens}` pode ser utilizado para renderizar o true e false:
 
