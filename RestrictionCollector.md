@@ -1,3 +1,4 @@
+- [Introdução](https://github.com/xpert-framework/xpert-framework/wiki/RestrictionCollector#introdu%C3%A7%C3%A3o)
 - [Componente x:restriction](https://github.com/xpert-framework/xpert-framework/wiki/RestrictionCollector#componente-xrestriction)
   - [Atributos](https://github.com/xpert-framework/xpert-framework/wiki/RestrictionCollector#atributos)
   - [Tipos possíves de restrição](https://github.com/xpert-framework/xpert-framework/wiki/RestrictionCollector#tipos-poss%C3%ADves-de-restri%C3%A7%C3%A3o)
