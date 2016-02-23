@@ -6,13 +6,14 @@
   - [Utilização de valores que não sejam String](https://github.com/xpert-framework/xpert-framework/wiki/RestrictionCollector#utiliza%C3%A7%C3%A3o-de-valores-que-n%C3%A3o-sejam-string)
   - [Utilização com o valores java.math.BigDecimal](https://github.com/xpert-framework/xpert-framework/wiki/RestrictionCollector#utiliza%C3%A7%C3%A3o-com-o-valores-javamathbigdecimal)
   - [Restrições "null" e "notnull"](https://github.com/xpert-framework/xpert-framework/wiki/RestrictionCollector#restri%C3%A7%C3%B5es-null-e-notnull)
-  - [Restrição "memberof"](https://github.com/xpert-framework/xpert-framework/wiki/RestrictionCollector#restri%C3%A7%C3%A3o-memberof)
+  - [Restrição "memberof" e "notmemberof"](https://github.com/xpert-framework/xpert-framework/wiki/RestrictionCollector#restri%C3%A7%C3%A3o-memberof-e-notmemberof)
   - [Convertendo os valores usando "castAs"](https://github.com/xpert-framework/xpert-framework/wiki/RestrictionCollector#convertendo-os-valores-usando-castas)
 - [Componente x:restrictionCollector](https://github.com/xpert-framework/xpert-framework/wiki/RestrictionCollector#componente-xrestrictioncollector)
   - [Atributos](https://github.com/xpert-framework/xpert-framework/wiki/RestrictionCollector#atributos-1)
   - [Ordenação das restrições](https://github.com/xpert-framework/xpert-framework/wiki/RestrictionCollector#ordena%C3%A7%C3%A3o-das-restri%C3%A7%C3%B5es)
   - [Utilização](https://github.com/xpert-framework/xpert-framework/wiki/RestrictionCollector#utiliza%C3%A7%C3%A3o-1)
 - [Exemplos](https://github.com/xpert-framework/xpert-framework/wiki/RestrictionCollector#exemplos)
+
 
 ## Introdução
 
