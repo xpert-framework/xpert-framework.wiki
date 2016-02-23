@@ -5,7 +5,7 @@
   - [Utilização](https://github.com/xpert-framework/xpert-framework/wiki/RestrictionCollector#utiliza%C3%A7%C3%A3o)
   - [Utilização de valores que não sejam String](https://github.com/xpert-framework/xpert-framework/wiki/RestrictionCollector#utiliza%C3%A7%C3%A3o-de-valores-que-n%C3%A3o-sejam-string)
   - [Utilização com o valores java.math.BigDecimal](https://github.com/xpert-framework/xpert-framework/wiki/RestrictionCollector#utiliza%C3%A7%C3%A3o-com-o-valores-javamathbigdecimal)
-  - [Restrições "null" e "notnull"**](https://github.com/xpert-framework/xpert-framework/wiki/RestrictionCollector#restri%C3%A7%C3%B5es-null-e-notnull)
+  - [Restrições "null" e "notnull"](https://github.com/xpert-framework/xpert-framework/wiki/RestrictionCollector#restri%C3%A7%C3%B5es-null-e-notnull)
   - [Restrição "memberof"](https://github.com/xpert-framework/xpert-framework/wiki/RestrictionCollector#restri%C3%A7%C3%A3o-memberof)
   - [Convertendo os valores usando "castAs"](https://github.com/xpert-framework/xpert-framework/wiki/RestrictionCollector#convertendo-os-valores-usando-castas)
 - [Componente x:restrictionCollector](https://github.com/xpert-framework/xpert-framework/wiki/RestrictionCollector#componente-xrestrictioncollector)
@@ -186,7 +186,7 @@ Exemplo usando uma faixa de salário, maior que "x" e menor que "y":
 ```
 
 
-### Restrições "null" e "notnull"**
+### Restrições "null" e "notnull"
 
 Esses dois tipos de restrição o `null` e o `notnull` devem ser vinculados a valores booleanos, como mostrado abaixo:
 
