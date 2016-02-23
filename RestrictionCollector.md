@@ -75,7 +75,7 @@ notin | NOT_IN |  que não estejam contidos em
 null | NULL |  Que seja null
 notnull | NOT_NULL |  Que não seja null
 memberof | MEMBER_OF |  Membro de (usado para coleções usando a cláuslua "member of")
-
+notmemberof | NOT_MEMBER_OF |  Não é membro de (usado para coleções usando a cláuslua "not member of")
 
 Mais informações sobres as Restrictions podem ser encontradas na [seção de Restrictions](https://github.com/xpert-framework/xpert-framework/wiki/Restrictions)
 
@@ -215,7 +215,7 @@ Como se tratam de valores booleanos, o `#{booleanSelectItens}` pode ser utilizad
 </h:selectOneMenu>
 ```
 
-### Restrição "memberof"
+### Restrição "memberof" e "notmemberof"
 
 O tipo `menberof` é útil para quando se utiliza coleções. Exemplo considerando que a classe `Person.java` possua uma lista (`@ManyToMany`) de `Permission.java`, entao para saber se dentro dessa coleção de permissões possui alguma específica pode-se usar esse tipo.
 
