@@ -133,7 +133,7 @@ Conversão para `java.lang.Boolean` (a expressão do xpert `#{booleanSelectItens
 Conversão para `enum` (usando o `omnifaces.GenericEnumConverter` do omnifaces):
 
 ```xml
-<h:selectManyCheckbox  converter="omnifaces.GenericEnumConverter" required="true" requiredMessage="Status is required" >  
+<h:selectManyCheckbox  converter="omnifaces.GenericEnumConverter" >  
 	<x:restriction property="status" type="in"  />  
 	<f:selectItems value="#{findAllBean.get(classMB.status)}"  var="status" itemLabel="#{status}"/>  
 </h:selectManyCheckbox>  
