@@ -92,6 +92,8 @@ Dentro do projeto criado pelo archetype abra o `persistence.xml` e altere o nome
 <jta-data-source>java:/jboss/datasources/jdbc/projetoDS</jta-data-source>
 ```
 
+Caso esta a propriedade `hibernate.transaction.jta.platform` esteja definida como `org.hibernate.service.jta.platform.internal.SunOneJtaPlatform`, esta deve ser removida do `persistence.xml` pois é essa plataforma é para uso do servidor glassfish.
+
 Observação: para projetos EAR, é necessário definir os seguintes módulos globais, pois quando um módulo EJB tenta acessar coisas da especificação faces (e outros módulos) uma exceção `ClassNotFoundException` pode ser lançada:
 
 Dentro do `standalone.xml` na seção  `<subsystem xmlns="urn:jboss:domain:ee:2.0">` adicionar a configuração:
