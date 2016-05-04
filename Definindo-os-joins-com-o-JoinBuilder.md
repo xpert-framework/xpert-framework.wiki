@@ -2,6 +2,7 @@
 - [Entendendo o problema dos joins](https://github.com/xpert-framework/xpert-framework/wiki/Definindo-os-joins-com-o-JoinBuilder#entendendo-o-problema-dos-joins)
 - [Utilizando os joins no LazyDataModelImpl](https://github.com/xpert-framework/xpert-framework/wiki/Definindo-os-joins-com-o-JoinBuilder#utilizando-os-joins-no-lazydatamodelimpl)
 - [Utilizando o JoinBuilder no AbstractBaseBean](https://github.com/xpert-framework/xpert-framework/wiki/Definindo-os-joins-com-o-JoinBuilder#utilizando-o-joinbuilder-no-abstractbasebean)
+- [Indicando a cláusula distinct no JoinBuilder](https://github.com/xpert-framework/xpert-framework/wiki/Definindo-os-joins-com-o-JoinBuilder##indicando-a-cl%C3%A1usula-distinct-no-joinbuilder)
 
 ## Introdução
 
@@ -126,34 +127,6 @@ restrictions.like("p.nome", "Maria");
 * innerJoinFetch(String join, String alias)
 * rightJoinFetch(String join, String alias)
 
-## Indicando a cláusula distinct no JoinBuilder
-
-No `JoinBuilder `é possível indicar se um `distinct` será aplicado. Para isso é só utilizar o construtor que indica o distinct, como mostrado abaixo:
-
-```java
-JoinBuilder joinBuilder = new JoinBuilder("u", true);
-```
-
-Indicar o distint pode ser útil ao se utilizar o `LazyDataModelImpl` por exemplo, pois consultas mais complexas podem ser utilizadas.
-
-Um exemplo que pode ser usado é o cenário de `Usuario` e `Perfil`, onde um usuário tem vários perfis, para adicionar um perfil em específico, pode-se utilizar em um `AbstractBaseBean`:
-
-```java
-public JoinBuilder getDataModelJoinBuilder() {
-       return new JoinBuilder("u", true).leftJoin("u.perfis", "p");
-}
-```
-
-Assim pode-se adicionar restrições (nesse caso o "p" foi definido no `getDataModelJoinBuilder`):
-
-```java
-public List<Restriction> getDataModelRestrictions() {
-      return new Restrictions().add("p", perfil);
-}
-```
-
-É importante ressaltar que nesse exemplo acima ao trocar o `leftJoin` por `leftJoinFetch`, por limitações do **hibernate**, o `LazyDataModel` perde sua capacidade de paginação no banco de dados e a paginação passa a ser feita em memória.
-
 ## Utilizando o JoinBuilder no AbstractBaseBean
 
 O `AbstractBaseBean` é um Managed Bean genérico para criação de CRUD, por padrão ele possui um LazyDataModelImpl que será utilizando na listagem dos registros.
@@ -183,3 +156,31 @@ public class PersonMB extends AbstractBaseBean<Person> {
  
 }
 ```
+
+## Indicando a cláusula distinct no JoinBuilder
+
+No `JoinBuilder `é possível indicar se um `distinct` será aplicado. Para isso é só utilizar o construtor que indica o distinct, como mostrado abaixo:
+
+```java
+JoinBuilder joinBuilder = new JoinBuilder("u", true);
+```
+
+Indicar o distint pode ser útil ao se utilizar o `LazyDataModelImpl` por exemplo, pois consultas mais complexas podem ser utilizadas.
+
+Um exemplo que pode ser usado é o cenário de `Usuario` e `Perfil`, onde um usuário tem vários perfis, para adicionar um perfil em específico, pode-se utilizar em um `AbstractBaseBean`:
+
+```java
+public JoinBuilder getDataModelJoinBuilder() {
+       return new JoinBuilder("u", true).leftJoin("u.perfis", "p");
+}
+```
+
+Assim pode-se adicionar restrições (nesse caso o "p" foi definido no `getDataModelJoinBuilder`):
+
+```java
+public List<Restriction> getDataModelRestrictions() {
+      return new Restrictions().add("p", perfil);
+}
+```
+
+É importante ressaltar que nesse exemplo acima ao trocar o `leftJoin` por `leftJoinFetch`, por limitações do **hibernate**, o `LazyDataModel` perde sua capacidade de paginação no banco de dados e a paginação passa a ser feita em memória.
