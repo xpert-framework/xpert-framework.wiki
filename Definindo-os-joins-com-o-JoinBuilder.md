@@ -2,7 +2,7 @@
 - [Entendendo o problema dos joins](https://github.com/xpert-framework/xpert-framework/wiki/Definindo-os-joins-com-o-JoinBuilder#entendendo-o-problema-dos-joins)
 - [Utilizando os joins no LazyDataModelImpl](https://github.com/xpert-framework/xpert-framework/wiki/Definindo-os-joins-com-o-JoinBuilder#utilizando-os-joins-no-lazydatamodelimpl)
 - [Utilizando o JoinBuilder no AbstractBaseBean](https://github.com/xpert-framework/xpert-framework/wiki/Definindo-os-joins-com-o-JoinBuilder#utilizando-o-joinbuilder-no-abstractbasebean)
-- [Indicando a cláusula distinct no JoinBuilder](https://github.com/xpert-framework/xpert-framework/wiki/Definindo-os-joins-com-o-JoinBuilder##indicando-a-cl%C3%A1usula-distinct-no-joinbuilder)
+- [Indicando a cláusula distinct no JoinBuilder](https://github.com/xpert-framework/xpert-framework/wiki/Definindo-os-joins-com-o-JoinBuilder#indicando-a-cl%C3%A1usula-distinct-no-joinbuilder)
 
 ## Introdução
 
