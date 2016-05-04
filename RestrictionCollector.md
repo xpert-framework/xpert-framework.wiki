@@ -75,6 +75,8 @@ in | IN |  que estejam contidos em
 notin | NOT_IN |  que não estejam contidos em
 null | NULL |  Que seja null
 notnull | NOT_NULL |  Que não seja null
+empty | EMPTY |  Que seja vazio
+notempty  | NOT_EMPTY |  Que não seja vazio
 memberof | MEMBER_OF |  Membro de (usado para coleções usando a cláuslua "member of")
 notmemberof | NOT_MEMBER_OF |  Não é membro de (usado para coleções usando a cláuslua "not member of")
 
