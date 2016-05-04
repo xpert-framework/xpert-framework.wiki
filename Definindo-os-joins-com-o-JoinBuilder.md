@@ -183,4 +183,4 @@ public List<Restriction> getDataModelRestrictions() {
 }
 ```
 
-É importante ressaltar que nesse exemplo acima ao trocar o `leftJoin` por `leftJoinFetch`, por limitações do **hibernate**, o `LazyDataModel` perde sua capacidade de paginação no banco de dados e a paginação passa a ser feita em memória.
+É importante ressaltar que nesse exemplo acima, ao trocar o `leftJoin` por `leftJoinFetch`, por limitações do **hibernate**, o `LazyDataModel` perde sua capacidade de paginação no banco de dados e a paginação passa a ser feita em memória.
