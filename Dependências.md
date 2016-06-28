@@ -18,7 +18,7 @@ Para a utilizacao o componente **pdfPrinter**, sao necessarias as seguintes depe
 * itext 2.1.7
 * fop 1.0
 * htmlcleaner 2.10
-* jsoup 18.1
+* jsoup 1.8.1
 
 Muitos dos componentes visuais do xpert-framework utilizam o primefaces 3.x, 4.x ou 5.x, por isso e importante o projeto possui-lo, para Classes utilitarias e outros componentes nao visuais sua dependencia nao e necessaria.
 
