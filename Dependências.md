@@ -78,3 +78,102 @@ Abaixo segue as dependencias para projetos maven, essas dependencias devem ser i
     <version>3.2.1</version> 
 </dependency>
 ```
+
+Dependências para o componente **pdfPrinter**:
+
+```xml
+<dependency>
+	<groupId>org.jsoup</groupId>
+	<artifactId>jsoup</artifactId>
+	<version>1.8.1</version>
+</dependency>
+<dependency>
+	<groupId>net.sourceforge.htmlcleaner</groupId>
+	<artifactId>htmlcleaner</artifactId>
+	<version>2.10</version>
+</dependency>
+<dependency>
+	<groupId>org.xhtmlrenderer</groupId>
+	<artifactId>flying-saucer-core</artifactId>
+	<version>9.0.7</version>
+</dependency>
+<dependency>
+	<groupId>org.xhtmlrenderer</groupId>
+	<artifactId>flying-saucer-pdf-itext5</artifactId>
+	<version>9.0.7</version>
+</dependency>
+<dependency>
+	<groupId>org.apache.xmlgraphics</groupId>
+	<artifactId>batik-transcoder</artifactId>
+	<version>1.7</version>
+	<exclusions>
+		<exclusion>
+			<groupId>xalan</groupId>
+			<artifactId>xalan</artifactId>
+		</exclusion>
+	</exclusions>
+</dependency>
+<dependency>
+	<groupId>org.apache.xmlgraphics</groupId>
+	<artifactId>fop</artifactId>
+	<version>1.0</version>
+</dependency>
+ <dependency>
+            <groupId>commons-net</groupId>
+            <artifactId>commons-net</artifactId>
+            <version>3.3</version>
+        </dependency>
+```
+
+Pode ser necessário ainda excluir a lib **dom4j** no `pom.xml` para evitar duplicidade. Ela está presente como dependência de **hibernate-core**, **hibernate-entitymanager**, **jasperreports**.
+
+```xml
+<exclusions>
+	<exclusion>
+		<groupId>dom4j</groupId>
+		<artifactId>dom4j</artifactId>
+	</exclusion>
+</exclusions>
+```
+
+Exemplo da exclusão:
+
+```xml
+<dependency>
+	<groupId>org.hibernate</groupId>
+	<artifactId>hibernate-core</artifactId>
+	<version>4.0.0.Final</version>
+	<scope>provided</scope>
+	<exclusions>
+		<exclusion>
+			<groupId>dom4j</groupId>
+			<artifactId>dom4j</artifactId>
+		</exclusion>
+	</exclusions>
+</dependency>
+
+<dependency>
+	<groupId>org.hibernate</groupId>
+	<artifactId>hibernate-entitymanager</artifactId>
+	<version>4.0.0.Final</version>
+	<scope>provided</scope>
+	<exclusions>
+		<exclusion>
+			<groupId>dom4j</groupId>
+			<artifactId>dom4j</artifactId>
+		</exclusion>
+	</exclusions>
+</dependency>
+
+<dependency>
+	<groupId>net.sf.jasperreports</groupId>
+	<artifactId>jasperreports</artifactId>
+	<version>4.1.3</version>
+	<exclusions>
+		<exclusion>
+			<groupId>dom4j</groupId>
+			<artifactId>dom4j</artifactId>
+		</exclusion>
+	</exclusions>
+</dependency>
+```
