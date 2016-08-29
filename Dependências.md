@@ -118,11 +118,11 @@ Dependências para o componente **pdfPrinter**:
 	<artifactId>fop</artifactId>
 	<version>1.0</version>
 </dependency>
- <dependency>
-            <groupId>commons-net</groupId>
-            <artifactId>commons-net</artifactId>
-            <version>3.3</version>
-        </dependency>
+<dependency>
+        <groupId>commons-net</groupId>
+        <artifactId>commons-net</artifactId>
+        <version>3.3</version>
+</dependency>
 ```
 
 Pode ser necessário ainda excluir a lib **dom4j** no `pom.xml` para evitar duplicidade. Ela está presente como dependência de **hibernate-core**, **hibernate-entitymanager**, **jasperreports**.
