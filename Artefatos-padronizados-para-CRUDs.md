@@ -109,10 +109,21 @@ O método save da classe abstrata obedece o seguinte fluxo:
 
 1. Chamar o método `validade()`
 1. Chamar o método `validateUniqueFields()` (validação os campos definidos no getUniqueFields())
+1. Chamar o método `preSave()`
 1. Lançar exceção caso exista problemas na validação
 1. Chamar persist caso seja um novo objeto, ou merge para atualizar um objeto do DAO.
+1. Chamar o método `postSave()`
+
 
 Para mudar esse fluxo ou chamar algum validate específico, o método save() deve ser sobrescrito, ou ainda sobrecarregado.
+
+**preSave - Método chamado antes de persistir a entidade**
+
+Este método é chamado antes de persistir a entidade
+
+**postSave - Método chamado após de persistir a entidade**
+
+Este método é chamado após persistir a entidade
 
 **remove - Método excluir a entidade**
 
