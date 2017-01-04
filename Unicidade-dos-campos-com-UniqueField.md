@@ -57,7 +57,7 @@ As mensagens podem ser customizadas conforme indicao abaixo:
 ```java
 @Override
 public List<UniqueField> getUniqueFields() {
-    UniqueFields uniqueFields = new UniqueField();
+    UniqueFields uniqueFields = new UniqueFields();
     uniqueFields.add(new UniqueField("descricao").setMessage("Custom Message"));
     return uniqueFields;
 }
