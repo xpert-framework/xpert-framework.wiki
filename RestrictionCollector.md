@@ -52,7 +52,7 @@ Esse componente indica quais serão os filtros de entrada que serão enviados pa
 Nome | Valor Padrão | Tipo | Descrição
 ----------|-----------|-------|-----------|
 addTo | | `LazyDataModelImpl` ou `List<Restriction>` ou `Restrictions` | Este atributo define quem receberá a restrição quando esta for submetida
-property | | String | Define a propriedade a ser usada na `Restriction`, essa propriedade deve ser um nome que exista para qua a consulta seja feita através do JPA
+property | | String | Define a propriedade a ser usada na `Restriction`, essa propriedade deve ser um nome que exista para qua a consulta seja feita através do JPA. No LazyDataModel ao usar `JoinBuilder` deve-se usar o alias dele na propriedade, exemplo `new JoinBUilder("p")`, deve-ser usar `property="p.nome"`.
 type | eq | String | Tipo de restrição a ser usada. Abaixo segue os possíveis tipos. Os tipos possíveis são `eq`, `ne`, `gt`, `lt`, `gte`, `lte`, `like`, `notlike`, `in`, `notin`, `null`, `notnull` e `memberof`. O valor padrão é `eq`
 ilike | true | Boolean | Define se nas consultas usando "like" o "ilike" deve ser usado, ou seja, se deve-se desprezar se a String é caixa alta ou caixa baixa
 likeType | both | String | Define o tipo de "like" a ser usado. Os possívels valores são: `begin` (que comece com), `end` (que termine com) e `both` (que comece ou termine com)
