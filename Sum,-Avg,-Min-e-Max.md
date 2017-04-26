@@ -95,6 +95,24 @@ No exemplo abaixo é exibido o somatório, tanto da página atual, quanto o soma
 </p:outputPanel>
 ```
 
+**Utilização de JoinBuilder no LazyDataModel**
+
+Quando se utiliza `JoinBuilder` no `LazyDataModel` é importante que seja usado o mesmo alias no nome do atributo.
+
+```java
+JoinBuilder joinBuilder = new JoinBuilder("p");
+```
+
+Usando o alias no `x:sum`:
+
+```xml
+<h:outputText value="#{x:sum(personMB.dataModel, 'p.salary')}">
+    <f:convertNumber minFractionDigits="2" maxFractionDigits="2"/>
+</h:outputText>
+```
+
+Mesmo usando um `LazyDataModel `com `JoinBuilder`, ao se usar o `wrappedData `não é necessário informar o alias. 
+
 **Exbição de somatório no footer do dataTable**
 
 Para exibir o somatório no footer do dataTable, é necessário usar o “facet=footer”, como mostrado abaixo:
