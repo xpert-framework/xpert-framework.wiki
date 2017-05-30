@@ -19,7 +19,7 @@
  - [Query personalizada](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO#query-personalizada)
 - [Passando Parâmetros nos métodos do BaseDAO](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO#passando-par%C3%A2metros-nos-m%C3%A9todos-do-basedao)
  - [Usando Map](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO#usando-map)
- - [Restriction e Restrictions] (https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO#restriction-e-restrictions)
+ - [Restriction e Restrictions](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO#restriction-e-restrictions)
 
 ## Introdução
 O **xpert-framework** possui um conjunto de classes para a parte de Persistência, dentre eles o DAO genérico chamado BaseDAO, sendo que sua implementação é o `BaseDAOImpl` (ambos do pacote `com.xpert.persistence.dao`).
