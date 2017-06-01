@@ -369,3 +369,8 @@ Nesse exemplo a página a ser exibida é “createContaCorrente”.
 **getOutcome/setOutcome - definindo a página**
 
 Os métodos getOutcome e setOutcome, acessam e setam os valores da página a ser exibida. Essa página será usada por exemplo no método `putEntityInRequest`. 
+
+
+**createDataModel - Criar o LazyDataModel**
+
+Esse método cria novamente o `LazyDataModel` levando em consideração tudos que foi definido referente a ele: Restrictions do `getDataModelRestrictions()` , Ordenação no `getDataModelOrder()` , OrderByHandler no `getOrderByHandler()` e FilterByHandle no `getFilterByHandler()`.
