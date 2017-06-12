@@ -2,7 +2,7 @@
 - [Tipos de Restrictions](https://github.com/xpert-framework/xpert-framework/wiki/Restrictions#tipos-de-restrictions)
 - [Utilizando métodos em cadeia](https://github.com/xpert-framework/xpert-framework/wiki/Restrictions#utilizando-m%C3%A9todos-em-cadeia)
 - [Utilizando a cláusula "OR"](https://github.com/xpert-framework/xpert-framework/wiki/Restrictions#utilizando-a-cl%C3%A1usula-or)
-- [Utilizando as cláusulas “MEMBER OF” e “NOT MEMBER OF”](https://github.com/xpert-framework/xpert-framework/wiki/Restrictions/_edit#utilizando-as-cl%C3%A1usulas-member-ofe-not-member-of)
+- [Utilizando as cláusulas “MEMBER OF” e “NOT MEMBER OF”](https://github.com/xpert-framework/xpert-framework/wiki/Restrictions#utilizando-as-cl%C3%A1usulas-member-ofe-not-member-of)
 ## Introdução
 
 **Restrictions** é maneira de se adicionar restrições nas consulta, são utilizadas em muitos módulos do xpert-framework, como o `QueryBuilder`, `BaseDAO`, `LazyDataModel`.
