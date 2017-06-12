@@ -33,6 +33,9 @@ RestrictionType.**END_GROUP** | Fim de um agrupamento (fechamento de parênteses
 RestrictionType.**QUERY_STRING** | Alguma String personalizada que será adicionada na consulta
 RestrictionType.**MEMBER_OF** | Que pertença a uma lista. Usado para relacionamentos. Ele adiciona a cláusula `MEMBER OF` no HQL.
 RestrictionType.**NOT_MEMBER_OF** | Que não pertença a uma lista. Usado para relacionamentos. Ele adiciona a cláusula `NOT MEMBER OF` no HQL.
+RestrictionType.**EMPTY** | Que esteja vazio (para listas)
+RestrictionType.**NOT_EMPTY** | Que não esteja vazio (para listas)
+
 
 
 Para restrições do tipo **LIKE** ou **NOT_LIKE**, é possível definir, se é like no início, no fim ou ambos (padrão). Os possíveis tipos são:
@@ -103,6 +106,8 @@ endGroup() | RestrictionType.**END_GROUP**
 addQueryString(String property)	| RestrictionType.**QUERY_STRING**
 memberOf(Object object, String property)	| RestrictionType.**MEMBER_OF**
 notMemberOf(Object object, String property)	| RestrictionType.**NOT_MEMBER_OF**
+isEmpty(String property) | RestrictionType.**EMPTY**
+isNotEmpty(String property) | RestrictionType.**NOT_EMPTY**
 
 **Exemplo de Utilização**
 
