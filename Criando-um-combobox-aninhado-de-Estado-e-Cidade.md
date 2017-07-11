@@ -137,7 +137,7 @@ public class Fornecedor implements Serializable {
 
 ```
 
-Observação é importante em `Cidade.java` que no construtor seja feito um `estado = new Estado;` e em `Fornecedor.java` seja feito o `cidade = new Cidade();` isso evita que o lance um `target unreachable 'null' returned null`.
+Observação é importante em `Cidade.java` que no construtor seja feito um `estado = new Estado;` e em `Fornecedor.java` seja feito o `cidade = new Cidade();` isso evita que o JSF lance um `target unreachable 'null' returned null`.
 
 Não esqueça de gerar os getters e setters das classes. Com relação ao `equals` e `hashcode`, eles são importantes e devem ser sobrescritos (pela IDE basta marcar o campo `id` para geração dos mesmos).
 
