@@ -6,6 +6,7 @@
 - <a href="http://showcase.xpertsistemas.com.br/" target="_blank">Demo</a>
 - [Tutoriais](https://github.com/xpert-framework/xpert-framework/wiki/Tutoriais)
 - [FAQ](https://github.com/xpert-framework/xpert-framework/wiki/FAQ)
+- [Guia de Migração](https://github.com/xpert-framework/xpert-framework/wiki/Guia_de_Migracao)
 - <a href="http://xpert-framework.github.io/apidocs/index.html" target="_blank">Javadoc</a>
 
 
