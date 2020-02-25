@@ -55,7 +55,7 @@ Era:
 Agora é:
 
 ```xml
-<p:outputPanel autoUpdate="true" >
+<p:outputPanel>
     <p:autoUpdate/>
 </p:outputPanel>
 ```
