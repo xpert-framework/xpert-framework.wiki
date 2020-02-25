@@ -85,13 +85,13 @@ Nos componentes que utilizavam o atributo `appendToBody` como o `p:dialog`, `p:o
 
 Antes:
 
-```
+```xml
 <p:dialog appendToBody="true" 
 ```
 
 Agora:
 
-```
+```xml
 <p:dialog appendTo="@(body)" >
 ```
 
@@ -99,7 +99,7 @@ Agora:
 
 Agora deve-se indicar o unique;
 
-```
+```xml
 <p:collector unique="true" value="#{objeto}" removeFrom="#{mb.lista}"/>
 ```
 
