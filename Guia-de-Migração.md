@@ -6,6 +6,8 @@
   - [Atributo unique é obrigatório no  componente p:collector](#atributo-unique-%C3%A9-obrigat%C3%B3rio-no-componente-pcollector)
   - [Ao utilizar o p:summaryRow é obrigatório indicar o sortBy](#ao-utilizar-opsummaryrow-%C3%A9-obrigat%C3%B3rio-indicar-osortby)
   - [Atributo global no autoComplete não existe mais](#atributo-global-no-autocomplete-n%C3%A3o-existe-mais)
+  - [Alteração no menuModel DefaultMenuItem](#altera%C3%A7%C3%A3o-no-menumodel-defaultmenuitem)
+
 
 
 
@@ -126,4 +128,13 @@ Para:
    <p:ajax event="query" global="false"/>
    ...
 <p:autoComplete>
+```
+
+### Alteração no menuModel DefaultMenuItem 
+
+A partir do **primefaces-7.0.0** para definir a URL a ser navegada não utilizar `setUrl`, e sim o `setOutcome`
+
+```java
+DefaultMenuItem item = new DefaultMenuItem();
+item.setOutcome(permissao.getUrlMenuVerificado());
 ```
