@@ -41,7 +41,7 @@ Para:
 ```xml
 <x:modalMessages>      
    <p:autoUpdate/>
-<x:modalMessages>
+</x:modalMessages>
 ```
 
 Essa alteração também afeta componentes do primefaces que utilizam o autoUpdate, como o `p:outputPanel`, `p:messages` e `p:growl`:
