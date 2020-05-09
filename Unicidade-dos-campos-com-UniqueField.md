@@ -8,6 +8,38 @@
 
 Para verificar a unicidade dos campos, pode-se utilizar o objeto **UniqueField**. Com ele é possível definir um campo único, ou combinações de campos.
 
+## Mapeamento automático de uma entidade
+
+O xpert-framework possui o seguinte método que permite o mapeamento automático das `unique constraints` a partir de uma classe:
+
+```java
+UniqueFields uniqueFields = UniqueFields.from(Pessoa.class);
+```
+
+Conforme a especificação do JPA uma entidade pode ter suas `unique constratints` definidas das seguintes formas:
+
+1 - Utilizando `@Column(unique = true)`  :
+
+```java
+@Column(unique = true)
+private String email;
+```
+
+2 - Utilizando a anotação ` @UniqueConstraint` :
+
+```java
+@Entity
+@Table(
+        uniqueConstraints = {
+            @UniqueConstraint(columnNames = {"nome", "uf"}),
+            @UniqueConstraint(columnNames = {"codigoIbge"})
+        }
+)
+public class Municipio implements Serializable {
+}
+```
+Ambas as formas serão consideradas ao usar o `UniqueFields.from`.
+
 ## Definindo campos únicos em um BO genérico
 
 Ao extender a classe `AbstractBusinessObject` (`com.xpert.core.crud`) é obrigatório implementar o método `getUniqueFields()`.
@@ -20,6 +52,15 @@ BO sem validação de campos únicos:
 @Override
 public List<UniqueField> getUniqueFields() {
     return null;
+}
+```
+
+BO com mapeamento automático de uma determinada entidade:
+
+```java
+@Override
+public List<UniqueField> getUniqueFields() {
+    return UniqueFields.from(Pessoa.class);
 }
 ```
 
