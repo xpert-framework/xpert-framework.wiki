@@ -387,7 +387,32 @@ Exemplo:
                 .getResultList();
 ```
 
-
 O padrão do JPA a query nativa retorna por padrão um `List<Object[]>`
 
+**Restrictions**
 
+Um das maiores vantagens de se usar a query nativa combinada com o `QueryBuilder` e poder fazer a combinação com a API de `Restrictions`:
+
+```java
+ List<Object[]> resultado = queryBuilder.nativeQuery(true)
+                .select("id", "nome")
+                .from(Pessoa.class)
+                .add("ativo", true)
+                .like("nome", nome)
+                .orderBy("nome")
+                .getResultList();
+```
+
+**Join com Query Nativa**
+
+Para fazer o join é necessário indicar o critério de JOIN como mostrado abaixo `p.perfil_id = pe.id`:
+```java
+ List<Object[]> resultado = queryBuilder.nativeQuery(true)
+                .select("p.id", "p.nome", "pe.descricao")
+                .from(Pessoa.class, "p")
+                .innerJoin("perfil", "pe", "p.perfil_id = pe.id")
+                .orderBy("p.nome")
+                .getResultList();
+```
+
+Isso difere um pouco do JPQL onde o o join seria apenas `innerJoin("p.perfil", "pe")`, por conta do mapeamento do JPA.
