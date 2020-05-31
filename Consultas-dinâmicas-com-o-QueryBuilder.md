@@ -1,21 +1,23 @@
-- [Introdução](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder#introdu%C3%A7%C3%A3o)
-- [Criando um QueryBuilder](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder#criando-um-querybuilder)
-- [Selecionando todos os registros](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder#selecionando-todos-os-registros)
-- [Ordenação do Resultado](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder#ordena%C3%A7%C3%A3o-do-resultado)
-- [Selecionando um resultado único](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder#selecionando-um-resultado-%C3%BAnico)
-- [Utilização de Restrictions](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder#utiliza%C3%A7%C3%A3o-de-restrictions)
-- [Definindo o Alias](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder#definindo-o-alias)
-- [Joins](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder#joins)
-- [Select Distinct](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder#select-distinct)
-- [Definindo a quantidade máxima de resultados](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder#definindo-a-quantidade-m%C3%A1xima-de-resultados)
-- [Consulta paginada](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder#consulta-paginada)
-- [Debug da Query](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder#debug-da-query)
-- [Definindo os atributos na query](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder#definindo-os-atributos-na-query)
-- [Realizando o "count" dos registros](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder#realizando-o-count-dos-registros)
-- [Somatório com o "sum"](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder#somat%C3%B3rio-com-o-sum)
-- [Cláusula Max](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder#cl%C3%A1usula-max)
-- [Cláusula Min](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder#cl%C3%A1usula-min)
-- [Cláusula AVG](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder#cl%C3%A1usula-avg)
+- [Introdução](#introdu%C3%A7%C3%A3o)
+- [Criando um QueryBuilder](#criando-um-querybuilder)
+- [Selecionando todos os registros](#selecionando-todos-os-registros)
+- [Ordenação do Resultado](#ordena%C3%A7%C3%A3o-do-resultado)
+- [Selecionando um resultado único](#selecionando-um-resultado-%C3%BAnico)
+- [Utilização de Restrictions](#utiliza%C3%A7%C3%A3o-de-restrictions)
+- [Definindo o Alias](#definindo-o-alias)
+- [Joins](#joins)
+- [Select Distinct](#select-distinct)
+- [Definindo a quantidade máxima de resultados](#definindo-a-quantidade-m%C3%A1xima-de-resultados)
+- [Consulta paginada](#consulta-paginada)
+- [Debug da Query](#debug-da-query)
+- [Definindo os atributos na query](#definindo-os-atributos-na-query)
+- [Realizando o "count" dos registros](#realizando-o-count-dos-registros)
+- [Somatório com o "sum"](#somat%C3%B3rio-com-o-sum)
+- [Cláusula Max](#cl%C3%A1usula-max)
+- [Cláusula Min](#cl%C3%A1usula-min)
+- [Cláusula AVG](#cl%C3%A1usula-avg)
+- [Cláusula GROUP BY, HAVING e Agregações](#cl%C3%A1usula-group-by-having-e-agrega%C3%A7%C3%B5es)
+- [Query Nativa](#query-nativa)
 
 ## Introdução
 
@@ -266,3 +268,126 @@ O exemplo acima equivale ao JPQL:
 SELECT AVG(salary) FROM Person.class
 ```
  
+## Cláusula GROUP BY, HAVING e Agregações
+
+A cláusula `GROUP BY` é possível com o método `groupBy(string...)`, exemplo:
+
+```java
+queryBuilder
+  .select("tipo", "count(*)")
+  .from(Pessoa.class)
+  .groupBy("tipo")
+  .orderBy("tipo");
+```
+
+Para facilitar ainda mais o uso do `group by` existe o método `by`, ao utlizar ele é setar o `select`, `group by`, `order by`, como pode ser visto abaixo, onde a consulta anterior pode ser resumida:    
+
+```java
+queryBuilder
+  .by("tipo")
+  .aggregate(count("*"))
+  .from(Pessoa.class);
+```
+
+Essa chamada acima gera o seguinte SQL:
+
+```sql
+SELECT 
+  tipo, 
+  count(*) 
+from Pessoa 
+GROUP BY 
+   tipo 
+ORDER BY 
+   tipo
+```
+
+
+Para fazer agregações deve-se utilizar o método `aggregate`:
+
+```java
+//imports
+import static com.xpert.persistence.query.Sql.*;
+
+
+//exemplo
+List<Object[]> resultado = queryBuilder
+     .by("p.tipo")
+     .aggregate(count("*"), sum("total"))
+     .from(Pessoa.class, "p");
+```
+
+Nesse exemplo foi utilizado a importação estática `import static com.xpert.persistence.query.Sql.*;` essa classe tem alguns métodos que facilitam o de cláusulas SQL.
+
+Como o retorno do GROUP BY não é definido o seu retorno seguindo o padrão do JPA a query nativa retorna por padrão um `List<Object[]>`.
+
+**SUM**
+
+```java
+aggregate(sum("total"))
+```
+
+**MAX** 
+
+```java
+aggregate(max("id"))
+```
+
+**MIN** 
+
+```java
+aggregate(min("id"))
+```
+
+**AVG** 
+
+```java
+aggregate(avg("total"))
+```
+
+**Clásula HAVING** 
+
+Para criar a cláusula `having`, pode se utilizar o método `having(restriction)`, ele pode ser combinado com a API de `Restrictions`, exemplo:
+
+
+```java
+//selecionar por tipo apena que tenham o count acima de 20
+List<Object[]> resultado = 
+        queryBuilder.by("tipo")
+        .aggregate(count("*"))
+        .from(Pessoa.class)
+        .having(Restriction.greaterThan(count("*"), 20));
+```
+
+Exemplo combinando `sum`, `count`, `avg` e `having`   :
+
+```java
+List<Object[]> resultado = 
+         queryBuilder.by("tipo", "data")
+        .aggregate(sum("total"), avg("total"), count("*"))
+        .from(Pessoa.class)
+        .having(Restriction.greaterThan(count("*"), 0));
+```
+
+
+
+
+
+## Query Nativa
+
+É possível realizar `nativeQuery` com o QueryBuider, utilizando o método `nativeQuery(true)`.
+
+Exemplo:
+
+```java
+ List<Object[]> resultado = queryBuilder.nativeQuery(true)
+                .select("id", "nome")
+                .from(Pessoa.class)
+                .orderBy("nome")
+                .getResultList();
+```
+
+
+O padrão do JPA a query nativa retorna por padrão um `List<Object[]>`
+
+
