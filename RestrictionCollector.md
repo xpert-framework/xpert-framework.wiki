@@ -158,8 +158,13 @@ Float and float | javax.faces.Float
 Integer and int | javax.faces.Integer          
 Long and long | javax.faces.Long          
 Short and short | javax.faces.Short   
+Enum* | javax.faces.Enum
+Number | javax.faces.Number
+
+\* A conversão de enum com listas não funciona com o conversor padrão do JSF, para ele recomenda-se usar o `omnifaces.GenericEnumConverter` o omnifaces. 
 
 Mais informações aqui: https://docs.oracle.com/javaee/7/tutorial/jsf-page-core001.htm       
+
 
 ### Utilização com o valores java.math.BigDecimal
 
