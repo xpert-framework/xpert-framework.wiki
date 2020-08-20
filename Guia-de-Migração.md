@@ -7,8 +7,8 @@
   - [Ao utilizar o p:summaryRow é obrigatório indicar o sortBy](#ao-utilizar-opsummaryrow-%C3%A9-obrigat%C3%B3rio-indicar-osortby)
   - [Atributo global no autoComplete não existe mais](#atributo-global-no-autocomplete-n%C3%A3o-existe-mais)
   - [Alteração no menuModel DefaultMenuItem](#altera%C3%A7%C3%A3o-no-menumodel-defaultmenuitem)
-
-
+  - [Versão da dependência POI](#vers%C3%A3o-da-depend%C3%AAncia-poi)
+  - [Primefaces-Extensions](#primefaces-extensions)
 
 
 ### Guia de migração oficial do primefaces
