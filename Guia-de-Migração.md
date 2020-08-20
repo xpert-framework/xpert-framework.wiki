@@ -138,3 +138,30 @@ A partir do **primefaces-7.0.0** para definir a URL a ser navegada não utilizar
 DefaultMenuItem item = new DefaultMenuItem();
 item.setOutcome(permissao.getUrlMenuVerificado());
 ```
+
+### Versão da dependência POI
+
+A partir do **primefaces-7.0.0** é necessário atualizar as dependências da lib **poi**:
+
+```xml
+<dependency>
+   <groupId>org.apache.poi</groupId>
+   <artifactId>poi-ooxml</artifactId>
+   <version>4.1.2</version>
+</dependency>
+<dependency> 
+   <groupId>org.apache.poi</groupId> 
+   <artifactId>poi</artifactId> 
+   <version>4.1.2</version> 
+</dependency>
+```
+
+### Primefaces-Extensions
+
+Utilizar a release-notes abaixo para pegar versão compatível do **primefaces-extensions** e o respectivo **primefaces**
+
+https://github.com/primefaces-extensions/primefaces-extensions.github.com/wiki/Release-Notes
+
+
+
+
