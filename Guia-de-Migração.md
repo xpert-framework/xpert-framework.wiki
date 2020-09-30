@@ -139,6 +139,12 @@ DefaultMenuItem item = new DefaultMenuItem();
 item.setOutcome(permissao.getUrlMenuVerificado());
 ```
 
+Para usar no XHTML  no `p:menuitem` também deve-se mudar o atributo de `url` para `outcome`: 
+
+```xml
+<p:menuitem value="Pessoa" outcome="/views/pessoa/createPessoa.jsf" />
+```
+
 ### Versão da dependência POI
 
 A partir do **primefaces-7.0.0** é necessário atualizar as dependências da lib **poi**:
