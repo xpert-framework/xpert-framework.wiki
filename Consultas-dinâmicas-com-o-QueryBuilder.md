@@ -319,7 +319,7 @@ List<Object[]> resultado = queryBuilder
 
 Nesse exemplo foi utilizado a importação estática `import static com.xpert.persistence.query.Sql.*;` essa classe tem alguns métodos que facilitam o de cláusulas SQL.
 
-Como o retorno do GROUP BY não é definido o seu retorno seguindo o padrão do JPA a query nativa retorna por padrão um `List<Object[]>`.
+Como o tipo do retorno do GROUP BY não é definido, seguindo o padrão do JPA para query nativa, será um `List<Object[]>`.
 
 **SUM**
 
