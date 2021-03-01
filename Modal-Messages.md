@@ -14,6 +14,16 @@ Utilização básica:
 <x:modalMessages/>  
 ```
 Utilização com autoUpdate:
+
+```xml
+<x:modalMessages>
+ <p:autoUpdate/>
+</x:modalMessages>
+```
+
+Para versões anteriores ao primefaces 7.0:
+
+
 ```xml
 <x:modalMessages autoUpdate="true"  />  
 ```
