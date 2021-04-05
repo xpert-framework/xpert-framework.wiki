@@ -22,7 +22,7 @@ A classe de persistência é a `AbstractQueryAuditing`, nela os seguintes campos
 | entity | String | Nome da entidade/tabela onde a consulta foi realizada (cláusula FROM do SELECT) |
 | startDate | java.util.Date | Data/Hora de início da consulta |
 | endDate |  java.util.Date | Data/Hora do fim da consulta |
-| timeMilliseconds | Long | Tempo em milisegundos decorrido da consulta (endDate - startDate ) |
+| timeMilliseconds | Long | Tempo em milissegundos decorrido da consulta (endDate - startDate ) |
 | identifier | Long | Idenficador da entidade (apenas em consultas por ID do "findById") |
 | ip | String | IP de onde partiu a requisição |
 | sqlQuery | String | SQL que a consulta gerou |
@@ -32,9 +32,9 @@ A classe de persistência é a `AbstractQueryAuditing`, nela os seguintes campos
 | paginatedQuery| boolean |  Indica se a consulta é paginada |
 | hasQueryParameter| boolean |  Indica se a consulta têm parâmetros |
 | parametersSize | Integer |  Quantidade de parâmetros da consulta |
-| auditingType| QueryAuditingType |  Tipo de auditoria, os valores possíveis são `FIND_BY_ID` (consulta pode id), `QUERY` (query JPA) e `NATIVE_QUERY` (query nativa) |
+| auditingType| QueryAuditingType |  Tipo de auditoria, os valores possíveis são `FIND_BY_ID` (consulta por id), `QUERY` (query JPA) e `NATIVE_QUERY` (query nativa) |
 
-*Especificação do JSON do sqlParameters *
+**Especificação do JSON do sqlParameters**
 
 O formato JSON do `sqlParameters` segue o padrão: 
 
@@ -50,7 +50,7 @@ O formato JSON do `sqlParameters` segue o padrão:
 ]
 ```
 
-Caso os parâmetros da query sejam posicionais então o atributo `position` é preenchido.
+Caso os parâmetros da query sejam posicionais então o atributo `position` é preenchido. Para parâmetros nomeados o atributo `name` é preenchido. 
 
 O atributo `listOfValues` indica se o `value` é uma lista. No caso de lista de objetos (entidades) ela segue é preenchida com o `id` (identificador da entidade) e `value` (`toString()` do objeto, como mostrado abaixo:
 
@@ -193,7 +193,6 @@ No [xpert-config.xml](https://github.com/xpert-framework/xpert-framework/wiki/Ar
 
 ```xml
 <xpert-config>
-
     <auditing>
         <auditing-impl>com.base.modelo.audit.Auditing</auditing-impl>
         <metadata-impl>com.base.modelo.audit.Metadata</metadata-impl>
