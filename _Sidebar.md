@@ -34,6 +34,7 @@
 - [Artefatos para CRUDs](https://github.com/xpert-framework/xpert-framework/wiki/Artefatos-padronizados-para-CRUDs)
 - [Geração de Código (CRUD) com o **xpert-maker**](https://github.com/xpert-framework/xpert-framework/wiki/Gera%C3%A7%C3%A3o-de-C%C3%B3digo-(CRUD)-com-o-Xpert-Maker)
 - [Auditando as entidades com o **xpert-audit**](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit)
+- [Auditoria de Consultas](https://github.com/xpert-framework/xpert-framework/wiki/Auditoria-de-Consultas)
 - [**SequenceUpdater** - Atualizando as sequences](https://github.com/xpert-framework/xpert-framework/wiki/SequenceUpdater---Atualizando-as-sequences-do-banco-de-dados)
 - [Controle de Acesso através do **xpert-security**](https://github.com/xpert-framework/xpert-framework/wiki/Controle-de-Acesso-atrav%C3%A9s-do-xpert-security)
 - [Autenticação **LDAP/ActiveDirectory**](https://github.com/xpert-framework/xpert-framework/wiki/Autentica%C3%A7%C3%A3o-LDAP)
