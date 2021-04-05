@@ -11,7 +11,7 @@
 
 ## Introdução
 
-A auditoria de consultas é uma funcionalidade do xpert-framework que permite o registro das consultas feitas às tabelas do sistema. Diferente da auditoria dos [eventos de Insert/Update/Delete](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit) a auditoria de consultas não audita todas as consultas feitas a base de dados. No fluxo padrão apenas as consultas indicadas no código devem ser "auditadas", seja através do [QueryBuilder](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder) ou do [BaseDAO](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO).
+A auditoria de consultas é uma funcionalidade do xpert-framework que permite o registro das consultas feitas nas tabelas do banco de dados. Diferente da auditoria dos [eventos de Insert/Update/Delete](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit) a auditoria de consultas não audita todas as consultas feitas a base de dados. No fluxo padrão apenas as consultas indicadas no código devem ser "auditadas", seja através do [QueryBuilder](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder) ou do [BaseDAO](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO).
 
 ## Modelo de dados - AbstractQueryAuditing
 
@@ -26,7 +26,7 @@ A classe de persistência é a `AbstractQueryAuditing`, nela os seguintes campos
 | identifier | Long | Idenficador da entidade (apenas em consultas por ID do "findById") |
 | ip | String | IP de onde partiu a requisição |
 | sqlQuery | String | SQL que a consulta gerou |
-| sqlParameters| String | Parâmetros da consulta em formato JSON seguindo o padrão |
+| sqlParameters| String | Parâmetros da consulta em formato JSON |
 | maxResults | Integer | Valor máximo de resultados extraídos na consulta (consulta paginada) |
 | firstResult| Integer | Primeiro resultado extraído na consulta (consulta paginada) |
 | paginatedQuery| boolean |  Indica se a consulta é paginada |
@@ -34,9 +34,42 @@ A classe de persistência é a `AbstractQueryAuditing`, nela os seguintes campos
 | parametersSize | Integer |  Quantidade de parâmetros da consulta |
 | auditingType| QueryAuditingType |  Tipo de auditoria, os valores possíveis são `FIND_BY_ID` (consulta pode id), `QUERY` (query JPA) e `NATIVE_QUERY` (query nativa) |
 
+*Especificação do JSON do sqlParameters *
+
+O formato JSON do `sqlParameters` segue o padrão: 
+
+```json
+[
+  {
+    "position": "number",
+    "name": "string",
+    "type": "string",
+    "listOfValues": "boolean",
+    "value": "object"
+  }
+]
+```
+
+Caso os parâmetros da query sejam posicionais então o atributo `position` é preenchido.
+
+O atributo `listOfValues` indica se o `value` é uma lista. No caso de lista de objetos (entidades) ela segue é preenchida com o `id` (identificador da entidade) e `value` (`toString()` do objeto, como mostrado abaixo:
+
+```json
+"value": [
+      {
+        "id": 1,
+        "value": "VALUE_1"
+      },
+      {
+        "id": 2,
+        "value": "VALUE_2"
+      }
+    ]  
+```
+
 ## Criação da classe QueryAudit 
 
-O exemplo a seguir mostra o básico da classe, sendo adicionado apenas o objeto user, que seria simulado o usuário logado de uma aplicação, mais atributos também podem ser adicionados:
+O exemplo a seguir mostra o básico da classe, sendo adicionado apenas o atributo `usuario` , nesse caso o usuário logado de uma aplicação. Mais atributos também podem ser adicionados:
 
 ```java
 @Entity
@@ -121,7 +154,7 @@ public class QueryAuditPersisterImpl implements QueryAuditPersister {
 
 Nesse exemplo foi definido por exemplo o usuário a partir da sessão. Outros campos podem ser criados dependendo de cada regra de negócio.
 
-Os métodos `getSqlStringMaxSize` e `getParametersMaxSize` indicam o tamanho máximo das colunas `sqlQuery` e `sqlParameters` respectivamente, para que esse tamanho seja ilimitado, é necessário que:
+Os métodos `getSqlStringMaxSize` e `getParametersMaxSize` indicam o tamanho máximo das colunas `sqlQuery` e `sqlParameters` respectivamente. O valor padrão é `AbstractQueryAuditing.SQL_STRING_MAX_SIZE` com valor `2000` caracteres, para que esse tamanho seja ilimitado, é necessário que:
 
 1. Esses métodos retornem 0 (zero):
 
@@ -136,11 +169,11 @@ public int getParametersMaxSize() {
    return 0;
 }
 ```
-2. Alterar no banco de dados para um tipo compatível ilimitado (exemplo no postgres é `text` e oracle é `clob` ).  
+2. Alterar no banco de dados para um tipo compatível ilimitado (por exemplo no postgres é `text` e oracle é `clob` ).  
 
 ## Criação do QueryAuditPersisterFactoryImpl
 
-Essa classe vai ser responsável por criar o `QueryAuditPersister` (criado anteriomente). O exemplo abaixo cria o `ManagedBean` dinamicamente a partir do CDI:
+Essa classe vai ser responsável por retornar uma instância do `QueryAuditPersister` (criado anteriormente). O exemplo abaixo cria o `ManagedBean` dinamicamente a partir do CDI:
 
 ```java
 public class QueryAuditPersisterFactoryImpl implements QueryAuditPersisterFactory {
@@ -181,7 +214,20 @@ No [xpert-config.xml](https://github.com/xpert-framework/xpert-framework/wiki/Ar
 
 ### Auditoria utilizando o BaseBean (CRUD)
 
--- TODO
+Em um `ManagedBean` AbstractBaseBean do CRUD é possivel definir que as consultas sejam auditadas sobrescrvendo o método `isAuditQuery()`:
+ 
+```java
+@Override
+public boolean isAuditQuery() {
+   return true;
+}
+```
+
+Com isso a auditoria será feita nos seguintes casos do CRUD:
+
+- Consulta na listagem de registros, registrando o `COUNT` e o `SELECT` que o `datatable` paginado faz (operações de exportação também serão registradas pois chamam o mesmo método
+- Consulta por id ao navegar para uma página de editar um registro.
+
 
 ### Auditoria utilizando o BaseDAO
 
