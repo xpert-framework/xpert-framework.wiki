@@ -1,6 +1,5 @@
 - [Introdução](#introdu%C3%A7%C3%A3o)
 - [Modelo de dados - AbstractQueryAuditing](#modelo-de-dados---abstractqueryauditing)
-- [Configuração](#configura%C3%A7%C3%A3o)
 - [Criação da classe QueryAudit](#cria%C3%A7%C3%A3o-da-classe-queryaudit)
 - [Criação do QueryAuditPersister](#cria%C3%A7%C3%A3o-do-queryauditpersister)
 - [Criação do QueryAuditPersisterFactoryImpl](#cria%C3%A7%C3%A3o-do-queryauditpersisterfactoryimpl)
@@ -34,8 +33,6 @@ A classe de persistência é a `AbstractQueryAuditing`, nela os seguintes campos
 | hasQueryParameter| boolean |  Indica se a consulta têm parâmetros |
 | parametersSize | Integer |  Quantidade de parâmetros da consulta |
 | auditingType| QueryAuditingType |  Tipo de auditoria, os valores possíveis são `FIND_BY_ID` (consulta pode id), `QUERY` (query JPA) e `NATIVE_QUERY` (query nativa) |
-
-## Configuração
 
 ## Criação da classe QueryAudit 
 
