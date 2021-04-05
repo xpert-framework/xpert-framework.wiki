@@ -1,10 +1,20 @@
-
+- [Introdução](#introdu%C3%A7%C3%A3o)
+- [Modelo de dados - AbstractQueryAuditing](#modelo-de-dados---abstractqueryauditing)
+- [Configuração](#configura%C3%A7%C3%A3o)
+- [Criação da classe QueryAudit](#cria%C3%A7%C3%A3o-da-classe-queryaudit)
+- [Criação do QueryAuditPersister](#cria%C3%A7%C3%A3o-do-queryauditpersister)
+- [Criação do QueryAuditPersisterFactoryImpl](#cria%C3%A7%C3%A3o-do-queryauditpersisterfactoryimpl)
+- [Configuração do xpert-config.xml](#configura%C3%A7%C3%A3o-do-xpert-configxml)
+- [Auditando uma consulta](#auditando-uma-consulta)
+  - [Auditoria utilizando o QueryBuilder](#auditoria-utilizando-o-querybuilder)
+  - [Auditoria utilizando o BaseBean (CRUD)](#auditoria-utilizando-o-basebean-crud)
+  - [Auditoria utilizando o BaseDAO](#auditoria-utilizando-o-basedao)
 
 ## Introdução
 
 A auditoria de consultas é uma funcionalidade do xpert-framework que permite o registro das consultas feitas às tabelas do sistema. Diferente da auditoria dos [eventos de Insert/Update/Delete](https://github.com/xpert-framework/xpert-framework/wiki/Auditando-as-entidades-com-o-Xpert-Audit) a auditoria de consultas não audita todas as consultas feitas a base de dados. No fluxo padrão apenas as consultas indicadas no código devem ser "auditadas", seja através do [QueryBuilder](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder) ou do [BaseDAO](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO).
 
-## Modelo de dados
+## Modelo de dados - AbstractQueryAuditing
 
 A classe de persistência é a `AbstractQueryAuditing`, nela os seguintes campos estão disponíveis:
 
