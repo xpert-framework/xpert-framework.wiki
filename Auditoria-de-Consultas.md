@@ -8,6 +8,9 @@
   - [Auditoria utilizando o QueryBuilder](#auditoria-utilizando-o-querybuilder)
   - [Auditoria utilizando o BaseBean (CRUD)](#auditoria-utilizando-o-basebean-crud)
   - [Auditoria utilizando o BaseDAO](#auditoria-utilizando-o-basedao)
+  - [Consultas JPQL/HQL e Nativas](#consultas-jpqlhql-e-nativas)
+
+
 
 ## Introdução
 
@@ -209,7 +212,13 @@ No [xpert-config.xml](https://github.com/xpert-framework/xpert-framework/wiki/Ar
 
 ### Auditoria utilizando o QueryBuilder
 
--- TODO
+No [QueryBuilder](https://github.com/xpert-framework/xpert-framework/wiki/Consultas-din%C3%A2micas-com-o-QueryBuilder) é poossível indicar que a consulta vai ser auditada através do método `audit(true)`:
+
+```java
+ dao.getQueryBuilder()
+                .from(Pessoa.class)
+                .audit(true);  
+```
 
 ### Auditoria utilizando o BaseBean (CRUD)
 
@@ -230,7 +239,45 @@ Com isso a auditoria será feita nos seguintes casos do CRUD:
 
 ### Auditoria utilizando o BaseDAO
 
--- TODO
+No [BaseDAO](https://github.com/xpert-framework/xpert-framework/wiki/DAO-Gen%C3%A9rico---BaseDAO) todos os métodos de consulta possuem uma sobrecarga que recebe o parêmetro `audit` (boolean), com esse valor igual a `true` a consulta será auditada.
+
+Abaixo alguns exemplos dos métodos:
+
+```java
+public interface BaseDAO<T> {
+
+    public List<T> listAll(String order, boolean audit);
+    
+    public T find(Object id, boolean audit);
+    
+    public T unique(List<Restriction> restrictions, boolean audit);
+
+    public List<T> list(List<Restriction> restrictions, boolean audit);
+
+}
+```
+ 
+### Consultas JPQL/HQL e Nativas
+
+Para consultas JPQL/HQL e Nativas (objecto `javax.persistence.Query` ), o BaseDAO possuim um método que retorna o `EntityManager` já com que posssui as características de auditoria:
+
+```java
+public EntityManager getEntityManager(boolean audit)
+
+public EntityManager getEntityManagerQueryAudit()
+```
+
+Exemplo de uso:
+
+```java
+
+Query query = dao.getEntityManagerQueryAudit()
+                .createNativeQuery("SELECT p.nome FROM pessoa p WHERE p.cpf = :cpf");
+        
+query.setParameter("cpf", cpf);
+
+```
+
 
 
 
