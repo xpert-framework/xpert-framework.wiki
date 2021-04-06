@@ -18,6 +18,8 @@
 - [Cláusula AVG](#cl%C3%A1usula-avg)
 - [Cláusula GROUP BY, HAVING e Agregações](#cl%C3%A1usula-group-by-having-e-agrega%C3%A7%C3%B5es)
 - [Query Nativa](#query-nativa)
+- [Auditoria de Query](#auditoria-de-query)
+
 
 ## Introdução
 
@@ -416,3 +418,16 @@ Para fazer o join é necessário indicar o critério de JOIN como mostrado abaix
 ```
 
 Isso difere um pouco do JPQL onde o o join seria apenas `innerJoin("p.perfil", "pe")`, por conta do mapeamento do JPA.
+
+## Auditoria de Query
+
+Com a [Auditoria de Query](https://github.com/xpert-framework/xpert-framework/wiki/Auditoria-de-Consultas) o QueryBuilder é poossível indicar que a consulta vai ser auditada através do método `audit(true)`:
+
+```java
+ dao.getQueryBuilder()
+                .from(Pessoa.class)
+                .audit(true);  
+```
+
+
+
