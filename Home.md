@@ -54,7 +54,7 @@ http://showcase.xpertsistemas.com.br/
 
 ## Documentation
 
-PDF Version: 
+PDF Version (legacy): 
 
 - [xpert-framework-1.8.1](https://github.com/xpert-framework/download/raw/master/docs/xpert_framework_1_8_1.pdf)
 - [xpert-framework-1.8](https://github.com/xpert-framework/download/raw/master/docs/xpert_framework_1_8.pdf)
